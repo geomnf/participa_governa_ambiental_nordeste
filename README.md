@@ -2,6 +2,10 @@
 
 Este projeto publica o arquivo `PART_GOVER_AMBIENTAL.geojson` como um painel web interativo (WebGIS) usando Leaflet, Chart.js e OpenStreetMap/Google Satélite.
 
+> **Origem dos dados:** Os dados apresentados neste painel são resultados obtidos no projeto **"PARTICIPAÇÃO E GOVERNANÇA AMBIENTAL MUNICIPAL: territórios costeiros"**, vinculado à Coordenação Geral do Centro de Estudos de Cultura, Identidade e Memória (Cecim), da Diretoria de Pesquisas Sociais, da Fundação Joaquim Nabuco Fundaj), coordenado por **Beatriz Mesquita Pedrosa Ferreira** (Dipes/Cecim) e **Verônica Soares Fernandes** (Dipes/Cecim). O projeto foi aprovado pela resolução do Conselho Diretor (Condir) N° 432, de 28 de outubro de 2021.
+>
+> **Objetivo do projeto:** *"Compreender o processo de construção da agenda ambiental e da correspondente estrutura de gestão nos municípios costeiros do Nordeste, mecanismos de controle social e participação, identificando demandas de formação relacionadas à políticas ambientais."*
+
 ## Arquivos
 - `index.html`: interface do WebGIS, filtros territoriais, indicadores, gráficos, ranking e perfil detalhado por município.
 - `PART_GOVER_AMBIENTAL.geojson`: base geoespacial dos municípios costeiros com as pontuações de Capacidade Técnico-Administrativa (CTA) e Participação, Cooperação e Articulação (CPR).
