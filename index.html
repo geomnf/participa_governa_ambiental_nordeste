@@ -392,10 +392,10 @@ const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,di
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 const BL={
 CTA:S("CTA · Capacidade técnico-administrativa","CTA"),CPR:S("CPR · Capacidade político-relacional","CPR"),
-RH:S("Recursos humanos","CTA_RH"),INSTR:S("Instrumentos de gestão","CTA_INSTR"),COF:S("Cofinanciamento e recursos","CTA_COF"),OEM:S("Operacionalização e execução (OEM)","CTA_OEM"),
-PROG:S("Operacionalização, Execução e Monitoramento · Programas e projetos","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
-FISC:S("Operacionalização, Execução e Monitoramento · Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
-DEF:S("Operacionalização, Execução e Monitoramento · Defesa civil e gestão de riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
+RH:S("Recursos humanos","CTA_RH"),INSTR:S("Instrumentos de gestão","CTA_INSTR"),COF:S("Cofinanciamento e recursos","CTA_COF"),OEM:S("Operacionalização e execução","CTA_OEM"),
+PROG:S("Programas e projetos","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
+FISC:S("Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
+DEF:S("Defesa civil e gestão de riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
 PART:S("Participação","CPR_Participa"),COOP:S("Cooperação","CPR_Coopera"),ART:S("Articulação","CPR_Articula")};
 BL.RH.qs=QS("TFT=Equipe técnica (TFT)|SERV_CONC=Servidores concursados|FORM_AMB=Formação em área ambiental|PLANO_CAR=Plano de carreira|EXP_PREV_AMB=Experiência prévia em gestão ambiental|FORM_COMPL=Formação complementar");
 BL.INSTR.qs=QS("POLITICA_MA=Política municipal de meio ambiente|PLANO_DIR=Plano diretor|USO_SOLO=Lei de uso e ocupação do solo|FUNDO_MUN_MA=Fundo municipal de meio ambiente|LICENC_AMB=Licenciamento ambiental|SANEA_BAS=Saneamento básico|RES_SOLID=Resíduos sólidos|GERCO=Gerenciamento costeiro (GERCO)");
