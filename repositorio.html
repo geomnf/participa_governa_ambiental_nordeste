@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3f6f5" id="metaTheme">
+<title>Repositório de dados · Observatório de Vulnerabilidade Socioambiental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08171d;--panel:rgba(9,26,33,.9);--raise:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--ink:#e9f2f0;--mute:#8aa4a6;--tide:#56d3c2;--soft:#c4d5d4;--onTide:#05221f;--seg:#17414a}
+[data-theme=light]{--bg:#f3f6f5;--panel:rgba(255,255,255,.92);--raise:rgba(16,52,60,.05);--line:rgba(16,52,60,.13);--ink:#16323a;--mute:#5a767c;--tide:#0f8f82;--soft:#33555c;--onTide:#fff;--seg:#d9eeea}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Figtree",sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--tide);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:stretch;min-height:64px;background:var(--panel);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top>*{display:flex;align-items:center}
+.top>*+*{border-left:1px solid var(--line)}
+.brand{flex:1;padding:8px 20px;font:800 15px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
+.navb{padding:0 18px;font-size:13px;font-weight:600;text-decoration:none;background:none}
+.navb:hover{background:var(--raise)}
+
+main{max-width:860px;margin:0 auto;padding:48px 20px 72px}
+h1{font:800 clamp(28px,5vw,40px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:0 0 12px}
+.lead{margin:0 0 40px;color:var(--soft);max-width:60ch}
+h2{font:700 18px/1.2 "Bricolage Grotesque",sans-serif;margin:36px 0 4px}
+.sub{margin:0 0 8px;color:var(--mute);font-size:13px}
+
+.file{display:grid;grid-template-columns:120px 1fr auto;gap:4px 20px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
+.file:last-of-type{border-bottom:1px solid var(--line)}
+.ext{grid-row:1/3;font:800 30px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--tide)}
+.name{font-weight:700;word-break:break-all}
+.desc{grid-column:2;margin:0;color:var(--soft);font-size:14px}
+.size{grid-row:1/3;grid-column:3;display:flex;align-items:center;gap:14px;color:var(--mute);font-size:13px;white-space:nowrap}
+.dl{display:inline-block;padding:9px 18px;border-radius:10px;background:var(--tide);color:var(--onTide);font-weight:700;font-size:14px;text-decoration:none}
+.dl:hover{filter:brightness(1.08)}
+.dl.alt{background:var(--raise);color:var(--ink);border:1px solid var(--line)}
+.dl.alt:hover{background:var(--seg)}
+.note{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.note dl{display:grid;grid-template-columns:130px 1fr;gap:6px 16px;margin:0}
+.note dt{color:var(--mute)}.note dd{margin:0;color:var(--soft)}
+.ph{background:var(--raise);border-radius:6px;padding:0 5px}
+
+@media(max-width:640px){
+  .file{grid-template-columns:1fr;gap:6px}
+  .ext{grid-row:auto}
+  .size{grid-row:auto;grid-column:1;margin-top:6px}
+  .brand{font-size:13px}
+  .top{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Observatório de Vulnerabilidade Socioambiental</div>
+  <button class="navb" id="themeBtn" aria-label="Alternar tema claro ou escuro">☾ Tema</button>
+  <a class="navb" href="./index.html">Voltar ao mapa</a>
+</header>
+
+<main>
+  <h1>Repositório de dados</h1>
+  <p class="lead">Os arquivos originais usados no observatório, para baixar e reutilizar. A base está em três formatos; o dicionário descreve os campos.</p>
+
+  <h2>Base consolidada</h2>
+  <p class="sub">Mesmos dados em formatos diferentes. Escolha o que se encaixa na sua ferramenta.</p>
+
+  <div class="file">
+    <div class="ext">.gpkg</div>
+    <div class="name">Consolidado.gpkg</div>
+    <p class="desc">Camada geográfica em GeoPackage, com geometria e atributos. Abre direto no QGIS e no ArcGIS.</p>
+    <div class="size"><span data-size="./dados/Consolidado.gpkg">—</span><a class="dl" href="./dados/Consolidado.gpkg" download>Baixar</a></div>
+  </div>
+
+  <div class="file">
+    <div class="ext">.csv</div>
+    <div class="name">Consolidado.csv</div>
+    <p class="desc">Tabela em texto delimitado, para planilhas e análise estatística.</p>
+    <div class="size"><span data-size="./dados/Consolidado.csv">—</span><a class="dl" href="./dados/Consolidado.csv" download>Baixar</a></div>
+  </div>
+
+  <div class="file">
+    <div class="ext">.geojson</div>
+    <div class="name">ConsolidadoV5.geojson</div>
+    <p class="desc">Camada geográfica em GeoJSON, para WebGIS e aplicações web.</p>
+    <div class="size"><span data-size="./dados/ConsolidadoV5.geojson">—</span><a class="dl" href="./dados/ConsolidadoV5.geojson" download>Baixar</a></div>
+  </div>
+
+  <h2>Documentação</h2>
+  <p class="sub">Leia antes de usar a base.</p>
+
+  <div class="file">
+    <div class="ext">.pdf</div>
+    <div class="name">PNUI_Mapeamento_Dicionario.pdf</div>
+    <p class="desc">Dicionário de dados: descreve cada campo da base e o significado de seus códigos.</p>
+    <div class="size"><span data-size="./dados/PNUI_Mapeamento_Dicionario.pdf">—</span>
+      <a class="dl alt" href="./dados/PNUI_Mapeamento_Dicionario.pdf" target="_blank" rel="noopener">Abrir</a>
+      <a class="dl" href="./dados/PNUI_Mapeamento_Dicionario.pdf" download>Baixar</a></div>
+  </div>
+
+  <div class="note">
+    <dl>
+      <dt>Licença de uso</dt><dd><span class="ph">[informar a licença]</span></dd>
+      <dt>Como citar</dt><dd><span class="ph">[informar a citação recomendada]</span></dd>
+      <dt>Dúvidas e correções</dt><dd><span class="ph">[e-mail de contato]</span></dd>
+    </dl>
+  </div>
+</main>
+
+<script>
+"use strict";
+let theme="light";
+try{theme=localStorage.getItem("ovs-theme")||"light"}catch(e){}
+function applyTheme(t){
+  theme=t;document.documentElement.dataset.theme=t;
+  try{localStorage.setItem("ovs-theme",t)}catch(e){}
+  document.getElementById("metaTheme").content=t==="light"?"#f3f6f5":"#08171d";
+  document.getElementById("themeBtn").textContent=t==="light"?"☾ Tema escuro":"☀ Tema claro";
+}
+document.getElementById("themeBtn").onclick=()=>applyTheme(theme==="light"?"dark":"light");
+applyTheme(theme);
+
+/* tamanho de cada arquivo (quando o servidor informa) */
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1).replace(".",",")+" MB":Math.max(1,Math.round(b/1024))+" KB";
+document.querySelectorAll("[data-size]").forEach(async el=>{
+  try{
+    const r=await fetch(el.dataset.size,{method:"HEAD"});
+    const n=+r.headers.get("content-length");
+    if(r.ok&&n)el.textContent=fmtSize(n);
+  }catch(e){}
+});
+</script>
+</body>
+</html>
