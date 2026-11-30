@@ -10,6 +10,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Estilo para alinhar a logo com o texto no topo */
+.brand {
+  display: flex;
+  flex-direction: row; /* Garante que a logo e o texto fiquem lado a lado */
+  align-items: center;
+  gap: 12px; /* Espaço entre a logo e o texto */
+}
+
+.brand-logo {
+  width: 48px; /* Tamanho controlado para a logo */
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0; /* Impede que a imagem encolha */
+}
+
+/* Pequeno ajuste no celular */
+@media(max-width: 900px) {
+  .brand {
+    padding: 8px 12px;
+  }
+  .brand-logo {
+    width: 40px; /* Reduz ligeiramente o tamanho no celular */
+    height: 40px;
+  }
+}
 :root{
   --bg:#08171d; --panel:rgba(9,26,33,.84); --raise:rgba(255,255,255,.05); --line:rgba(255,255,255,.1);
   --ink:#e9f2f0; --mute:#8aa4a6; --tide:#56d3c2; --c1:#f6e7c1; --c2:#f1be78; --c3:#e5865a; --c4:#c4503f; --c5:#7e2b3c;
@@ -252,9 +277,14 @@ summary{justify-content:flex-start;gap:10px}.sc{margin-left:auto;color:var(--mut
 
 <header class="top glass">
   <div class="brand"> 
+    <img src="./logo-projeto.png" alt="Logo do projeto" class="brand-logo">
+    <div>
+      <h1>Capacidades Institucionais para a Gestão Ambiental Costeira</h1>
+      <p id="status"><span class="dot"></span><span>Carregando base…</span></p>
     <h1>Capacidades Institucionais para a Gestão Ambiental Costeira</h1>
     <p id="status"><span class="dot"></span><span>Carregando base…</span></p>
   </div>
+    </div>
   <div class="kpis">
         <div class="kpi"><small>Municípios</small><b id="kTotal">—</b></div>
     <div class="kpi"><small>Capacidade técnico-administrativa média</small><b id="kCta">—</b></div>
