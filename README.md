@@ -1,29 +1,30 @@
-# Mapa interativo no GitHub Pages
+# Capacidades Institucionais para a Gestão Ambiental Costeira (Nordeste)
 
-Este projeto publica o arquivo `validation_test_map.geojson` como um mapa interativo usando Leaflet e OpenStreetMap.
+Este projeto publica o arquivo `PART_GOVER_AMBIENTAL.geojson` como um painel web interativo (WebGIS) usando Leaflet, Chart.js e OpenStreetMap/Google Satélite.
 
 ## Arquivos
-- `index.html`: interface do mapa, filtros e janelas de identificação.
-- `validation_test_map.geojson`: os 891 pontos geográficos originais.
+- `index.html`: interface do WebGIS, filtros territoriais, indicadores, gráficos, ranking e perfil detalhado por município.
+- `PART_GOVER_AMBIENTAL.geojson`: base geoespacial dos municípios costeiros com as pontuações de Capacidade Técnico-Administrativa (CTA) e Participação, Cooperação e Articulação (CPR).
+- `repositorio.html`: página complementar para acesso e download dos dados originais (referenciada no menu superior).
 
 ## Como publicar
-1. Entre em https://github.com e crie um repositório novo, por exemplo `mapa-interativo`.
-2. Deixe o repositório como **Public** (ou verifique as condições do seu plano/organização para Pages privado).
-3. Envie `index.html` e `validation_test_map.geojson` para a raiz do repositório. Os dois arquivos precisam ficar no mesmo nível.
+1. Acesse o repositório `participa_governa_ambiental_nordeste` no GitHub (`https://github.com/SEU-USUARIO/participa_governa_ambiental_nordeste`).
+2. Deixe o repositório como **Public** (ou verifique as condições do seu plano/organização para GitHub Pages privado).
+3. Envie `index.html`, `PART_GOVER_AMBIENTAL.geojson` e `repositorio.html` para a raiz do repositório. Todos os arquivos precisam ficar no mesmo nível.
 4. No repositório, abra **Settings → Pages**.
 5. Em **Build and deployment**, selecione **Deploy from a branch**.
-6. Em **Branch**, selecione `main` e a pasta `/(root)`; clique em **Save**.
-7. Aguarde a publicação. O endereço será semelhante a:
-   `https://SEU-USUARIO.github.io/mapa-interativo/`
+6. Em **Branch**, selecione `main` e a pasta `/ (root)`; clique em **Save**.
+7. Aguarde a publicação. O endereço será: `https://SEU-USUARIO.github.io/participa_governa_ambiental_nordeste/`
 
-## Recursos já incluídos
-- 891 pontos, com agrupamento automático em diferentes níveis de zoom.
-- Filtro por município e classificação.
-- Pesquisa por nome, endereço ou município.
-- Pop-up com os atributos disponíveis.
-- Cores lidas do campo `color` do GeoJSON.
+## Recursos incluídos
+- Mapa temático interativo com classificação por quantis, intervalos iguais ou escala contínua (e isolamento de classes ao clicar na legenda ou no gráfico).
+- Filtros por Estado (UF), Região Geográfica Intermediária, Região Geográfica Imediata e busca por município.
+- Indicadores gerais (CTA e CPR), componentes (RH, Instrumentos, Cofinanciamento, OEM, Participação, Cooperação, Articulação) e quesitos individuais.
+- Visualização por pontuação (%), pontos absolutos e percentuais de respostas (*Não*, *Não sabe* e *Sem resposta*).
+- Painel lateral com distribuição estatística, ranking dinâmico e ficha detalhada de cada município.
+- Exportação dos municípios filtrados em CSV, alternância de mapa-base (OpenStreetMap / Google Satélite) e tema claro/escuro.
 
 ## Observações
-- O mapa usa bibliotecas carregadas por CDN e os mapas-base do OpenStreetMap; é necessária conexão à internet.
+- O painel carrega bibliotecas externas (Leaflet, Chart.js e fontes) e mapas-base via internet; é necessária conexão ativa.
 - O repositório público torna o GeoJSON e seus atributos acessíveis publicamente. Verifique se os dados podem ser divulgados antes de publicar.
-- O arquivo original é mantido sem alterações.
+- Para testar localmente antes de subir ao GitHub, abra a pasta usando um servidor local (ex.: `python -m http.server`), pois navegadores bloqueiam a leitura direta do `.geojson` via `file://`.
