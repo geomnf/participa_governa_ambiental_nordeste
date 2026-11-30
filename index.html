@@ -344,9 +344,9 @@ const DIMENSIONS=[
 {id:"qrh",label:"Quesitos · Recursos humanos e estrutura",indicators:BL.RH.qs},
 {id:"qin",label:"Quesitos · Instrumentos de Gestão, Planejamento e Legislação",indicators:BL.INSTR.qs},
 {id:"qco",label:"Quesitos · Capacidade Orçamentária e Financeira (Recursos)",indicators:BL.COF.qs},
-{id:"qfi",label:"Quesitos · Programas e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
+{id:"qfi",label:"Quesitos · Programas e projetos e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
 {id:"qde",label:"Quesitos · Defesa civil e riscos",indicators:BL.DEF.qs},
-{id:"qcp",label:"Quesitos · Participação e articulação",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]},
+{id:"qcp",label:"Quesitos · Participação social e articulação intermunicipal",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]},
 {id:"sec",label:"Secretaria e território",indicators:[{label:"Tipo de secretaria",cat:"Tipo Secretaria"},{label:"Imóvel da sede",cat:"Imóvel da Sede"},{label:"Estado (UF)",cat:"SIGLA_UF"}]}];
 const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest","Tipo Secretaria","Imóvel da Sede","fid"];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
