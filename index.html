@@ -202,8 +202,8 @@ summary{justify-content:flex-start;gap:10px}.sc{margin-left:auto;color:var(--mut
   </div>
   <div class="kpis">
     <div class="kpi"><small>Municípios</small><b id="kTotal">—</b></div>
-    <div class="kpi"><small>CTA média</small><b id="kCta">—</b></div>
-    <div class="kpi"><small>CPR média</small><b id="kCpr">—</b></div>
+    <div class="kpi"><small>Capacidade técnico-administrativa média</small><b id="kCta">—</b></div>
+    <div class="kpi"><small>Capacidade político-relacional média</small><b id="kCpr">—</b></div>
     <div class="kpi"><small id="kMeanL">Média do indicador</small><b id="kMean">—</b></div>
   </div>
   <div class="tb" role="toolbar" aria-label="Controles do mapa">
@@ -318,11 +318,11 @@ const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"
 const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,dict:YN,order:YNO,colors:YNC}});
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 const BL={
-CTA:S("CTA · Capacidade técnico-administrativa","CTA"),CPR:S("CPR · Participação, cooperação e articulação","CPR"),
+CTA:S("CTA · Capacidade técnico-administrativa","CTA"),CPR:S("CPR · Capacidade político-relacional","CPR"),
 RH:S("Recursos humanos","CTA_RH"),INSTR:S("Instrumentos de gestão","CTA_INSTR"),COF:S("Cofinanciamento e recursos","CTA_COF"),OEM:S("Operacionalização e execução (OEM)","CTA_OEM"),
-PROG:S("OEM · Programas e projetos","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
-FISC:S("OEM · Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
-DEF:S("OEM · Defesa civil e gestão de riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
+PROG:S("Operacionalização, Execução e Monitoramento · Programas e projetos","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
+FISC:S("Operacionalização, Execução e Monitoramento · Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
+DEF:S("Operacionalização, Execução e Monitoramento · Defesa civil e gestão de riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
 PART:S("Participação","CPR_Participa"),COOP:S("Cooperação","CPR_Coopera"),ART:S("Articulação","CPR_Articula")};
 BL.RH.qs=QS("TFT=Equipe técnica (TFT)|SERV_CONC=Servidores concursados|FORM_AMB=Formação em área ambiental|PLANO_CAR=Plano de carreira|EXP_PREV_AMB=Experiência prévia em gestão ambiental|FORM_COMPL=Formação complementar");
 BL.INSTR.qs=QS("POLITICA_MA=Política municipal de meio ambiente|PLANO_DIR=Plano diretor|USO_SOLO=Lei de uso e ocupação do solo|FUNDO_MUN_MA=Fundo municipal de meio ambiente|LICENC_AMB=Licenciamento ambiental|SANEA_BAS=Saneamento básico|RES_SOLID=Resíduos sólidos|GERCO=Gerenciamento costeiro (GERCO)");
@@ -335,11 +335,11 @@ BL.COOP.qs=QS("CONV_GEST_AGUA=Convênio de gestão da água|CONS_PUBLICO=Consór
 BL.ART.qs=QS("ARTICULA_SECRE_MUN=Articulação com secretarias municipais|ARTICULA_SECRE_EST=Articulação com secretarias estaduais|ARTICULA_SECRE_FEDERAL=Articulação com órgãos federais");
 const DIMENSIONS=[
 {id:"geral",label:"Índices gerais",indicators:[BL.CTA,BL.CPR]},
-{id:"cta",label:"Componentes da CTA",indicators:[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF]},
-{id:"cpr",label:"Componentes da CPR",indicators:[BL.PART,BL.COOP,BL.ART]},
-{id:"qrh",label:"Quesitos · RH",indicators:BL.RH.qs},
-{id:"qin",label:"Quesitos · Instrumentos",indicators:BL.INSTR.qs},
-{id:"qco",label:"Quesitos · Recursos",indicators:BL.COF.qs},
+{id:"cta",label:"Componentes da Capacidade técnico-administrativa",indicators:[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF]},
+{id:"cpr",label:"Componentes da Capacidade político-relacional",indicators:[BL.PART,BL.COOP,BL.ART]},
+{id:"qrh",label:"Quesitos · Recursos humanos e estrutura",indicators:BL.RH.qs},
+{id:"qin",label:"Quesitos · Instrumentos de Gestão, Planejamento e Legislação",indicators:BL.INSTR.qs},
+{id:"qco",label:"Quesitos · Capacidade Orçamentária e Financeira (Recursos)",indicators:BL.COF.qs},
 {id:"qfi",label:"Quesitos · Programas e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
 {id:"qde",label:"Quesitos · Defesa civil e riscos",indicators:BL.DEF.qs},
 {id:"qcp",label:"Quesitos · Participação e articulação",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]},
