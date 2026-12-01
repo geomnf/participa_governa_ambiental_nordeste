@@ -538,7 +538,6 @@ const TERR_INDS=[
   {label:"Índice de Vulnerabilidade Climática (IVClimatica)",val:"IVClimatica",unit:"idx",dec:2},
   {label:"População (POP_2022)",val:"POP_2022",unit:"hab",dec:0},
   {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  YN_IND("Área SUDENE","AREA_SUDENE"),
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
   {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER},
@@ -951,7 +950,6 @@ const FILT_LABELS={
 const FILT_KEYS={
   fUF:"SIGLA_UF",
   fRGINT:"NM_RGINT",
-  fSUDENE:"AREA_SUDENE",
   fSEMI:"SEMIARIDO",
   fCAAT:"CAATINGA",
   fMUN:"_MUN"
@@ -1042,7 +1040,7 @@ function refresh(first){
   setPal();
   filtF=allF.filter(f=>{
     if(FILT_IDS.some(id=>$(id).value&&fv(f,FILT_KEYS[id])!==$(id).value))return false;
-    return !q||[name(f),uf(f),code(f),fv(f,"NM_RGINT"),fv(f,"AREA_SUDENE"),fv(f,"SEMIARIDO"),fv(f,"CAATINGA")].some(x=>String(x).toLowerCase().includes(q));
+    return !q||[name(f),uf(f),code(f),fv(f,"NM_RGINT"),fv(f,"SEMIARIDO"),fv(f,"CAATINGA")].some(x=>String(x).toLowerCase().includes(q));
   });
   if(sel&&!filtF.includes(sel)){sel=null;$("sheet").classList.remove("open")}
   renderActiveFilters();
