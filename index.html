@@ -112,7 +112,7 @@ input:focus,select:focus{border-color:var(--tide);background:var(--panel)}
 select option{background:var(--tipbg);color:var(--ink)}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:5px 10px;border-radius:99px;background:var(--raise);border:1px solid var(--line);font-size:11.5px;color:var(--soft);transition:.18s}
+.chip{padding:5px 10px;border-radius:99px;background:var(--raise);border:1px solid var(--line);font-size:11.5px;color:var(--soft);transition:.18s;text-align:left}
 .chip:hover{border-color:var(--tide);color:var(--ink)}
 .chip.on{background:var(--tide);color:var(--onTide);border-color:var(--tide);font-weight:700}
 
@@ -121,6 +121,8 @@ select option{background:var(--tipbg);color:var(--ink)}
 .ind:hover{background:var(--raise);color:var(--ink)}
 .ind.on{background:var(--tide-soft);color:var(--ink);font-weight:600;box-shadow:inset 3px 0 var(--tide)}
 .ind-tag{font-size:10px;padding:2px 6px;border-radius:99px;background:var(--raise);color:var(--mute);flex:none}
+
+.sub-vars{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
 
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raise);border-radius:10px;padding:3px;gap:3px}
 .seg.w{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}
@@ -294,7 +296,7 @@ body.rank-closed .sheet{right:14px}
     </div>
 
     <p class="intro-lead">
-      Esta plataforma reúne e spatializa dados sobre as capacidades institucionais, a participação social e a governança ambiental dos municípios costeiros da região Nordeste do Brasil — avaliando a <strong>Capacidade Técnico-Administrativa (CTA)</strong> e a <strong>Capacidade Político-Relacional (CPR)</strong> a partir de entrevistas com as secretarias municipais, cruzadas com indicadores territoriais e socioambientais.
+      Esta plataforma reúne e espacializa dados sobre as capacidades institucionais, a participação social e a governança ambiental dos municípios costeiros da região Nordeste do Brasil — avaliando a <strong>Capacidade Técnico-Administrativa (CTA)</strong> e a <strong>Capacidade Político-Relacional (CPR)</strong> a partir de entrevistas com as secretarias municipais, cruzadas com indicadores territoriais e socioambientais.
     </p>
 
     <div class="intro-grid">
@@ -304,7 +306,7 @@ body.rank-closed .sheet{right:14px}
       </div>
       <div class="intro-box">
         <h3>Como navegar</h3>
-        <p>Escolha um indicador, filtre por UF ou regiões geográficas, clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking para ver seu perfil completo.</p>
+        <p>Escolha um indicador, filtre por UF, região intermediária ou recortes socioambientais (SUDENE, Semiárido, Caatinga), clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking.</p>
       </div>
       <div class="intro-box">
         <h3>Equipe e transparência</h3>
@@ -360,22 +362,29 @@ body.rank-closed .sheet{right:14px}
     <input id="search" type="search" placeholder="Buscar município, UF ou região" aria-label="Buscar unidade territorial">
   </div>
   <div class="scroll">
+    <!-- Filtros territoriais -->
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
-      <span class="lab">Região Geográfica Imediata</span><select id="fRGI" aria-label="Região imediata"></select>
+      <span class="lab">Área SUDENE</span><select id="fSUDENE" aria-label="Área SUDENE"></select>
+      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
+      <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
     </div>
 
-    <!-- 1. Indicador acima de Tema -->
+    <!-- Bloco Indicador acima de Tema -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
     </div>
 
-    <!-- 2. Tema filtrado pelo indicador selecionado -->
+    <!-- Bloco Tema: exibe apenas os temas do indicador selecionado -->
     <div class="sec">
-      <div class="sec-h"><h3>Tema</h3><span id="dimHint">do indicador</span></div>
+      <div class="sec-h"><h3>Tema</h3><span id="dimHint"></span></div>
       <div class="chips" id="dims"></div>
+      <div id="subIndWrap" class="sub-vars hidden">
+        <span class="lab" id="subIndLabel">Variável / quesito do tema</span>
+        <select id="subIndSelect" aria-label="Variável ou quesito do tema"></select>
+      </div>
     </div>
 
     <div class="sec" id="mapCfgSec">
@@ -414,7 +423,7 @@ body.rank-closed .sheet{right:14px}
     <div class="chart"><canvas id="chart"></canvas></div>
   </div>
 
-  <!-- 3. Legenda visível entre o gráfico/distribuição e o Ranking -->
+  <!-- Legenda visível entre Distribuição e Ranking -->
   <div class="sec">
     <div class="sec-h"><h3>Legenda</h3><span>clique para isolar</span></div>
     <div class="legend" id="legend"></div>
@@ -454,7 +463,7 @@ body.rank-closed .sheet{right:14px}
   <h3>Dataset</h3>
   <dl id="aStats"></dl>
   <h3>Como ler o mapa</h3>
-  <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas "Quesitos" mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
+  <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas de quesitos mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
   <h3>Fontes</h3>
   <p><span class="ph">[listar as fontes dos dados, ex.: IBGE, bases municipais, sensoriamento remoto]</span></p>
   <h3>Contato e código</h3>
@@ -493,9 +502,9 @@ BL.ART.qs=QS("ARTICULA_SECRE_MUN=Articulação com secretarias municipais|ARTICU
 
 const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 const TERR_INDS=[
+  {label:"Índice de Vulnerabilidade Climática (IVClimatica)",val:"IVClimatica",unit:"idx",dec:2},
   {label:"População (POP_2022)",val:"POP_2022",unit:"hab",dec:0},
   {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  {label:"Índice de Vulnerabilidade Climática",val:"IVClimatica",unit:"idx",dec:2},
   YN_IND("Área SUDENE","AREA_SUDENE"),
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
@@ -503,18 +512,55 @@ const TERR_INDS=[
   {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER}
 ];
 
-const DIMENSIONS=[
-{id:"geral",label:"Índices gerais",indicators:[BL.CTA,BL.CPR]},
-{id:"cta",label:"Capacidade técnico-administrativa",indicators:[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF]},
-{id:"cpr",label:"Capacidade político-relacional",indicators:[BL.PART,BL.COOP,BL.ART]},
-{id:"terr",label:"Território e contexto socioambiental",indicators:TERR_INDS},
-{id:"qrh",label:"Recursos humanos e estrutura",indicators:BL.RH.qs},
-{id:"qin",label:"Gestão, Planejamento e Legislação",indicators:BL.INSTR.qs},
-{id:"qco",label:"Capacidade Orçamentária e Financeira (Recursos)",indicators:BL.COF.qs},
-{id:"qfi",label:"Programas e projetos e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
-{id:"qde",label:"Defesa civil e riscos",indicators:BL.DEF.qs},
-{id:"qcp",label:"Participação social e articulação intermunicipal",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]},
-{id:"sec",label:"Secretaria e território",indicators:[{label:"Tipo de secretaria",cat:"Tipo Secretaria"},{label:"Imóvel da sede",cat:"Imóvel da Sede"},{label:"Estado (UF)",cat:"SIGLA_UF"}]}];
+/* Hierarquia: Indicador principal -> Temas daquele indicador -> Variáveis/quesitos do tema */
+const MAIN_INDICATORS=[
+  {
+    id:"cta",
+    label:"CTA · Capacidade técnico-administrativa",
+    tag:"Bloco",
+    themes:[
+      {id:"cta_geral",label:"Índice geral CTA",indicators:[BL.CTA]},
+      {id:"cta_rh_blk",label:"Recursos humanos (bloco)",indicators:[BL.RH]},
+      {id:"cta_instr_blk",label:"Instrumentos de gestão (bloco)",indicators:[BL.INSTR]},
+      {id:"cta_cof_blk",label:"Cofinanciamento e recursos (bloco)",indicators:[BL.COF]},
+      {id:"cta_oem_blk",label:"Operacionalização e execução (bloco)",indicators:[BL.OEM]},
+      {id:"cta_prog_blk",label:"Programas e projetos (bloco)",indicators:[BL.PROG]},
+      {id:"cta_fisc_blk",label:"Fiscalização ambiental (bloco)",indicators:[BL.FISC]},
+      {id:"cta_def_blk",label:"Defesa civil e riscos (bloco)",indicators:[BL.DEF]},
+      {id:"qrh",label:"Recursos humanos e estrutura (quesitos)",indicators:BL.RH.qs},
+      {id:"qin",label:"Gestão, Planejamento e Legislação (quesitos)",indicators:BL.INSTR.qs},
+      {id:"qco",label:"Capacidade Orçamentária e Financeira (quesitos)",indicators:BL.COF.qs},
+      {id:"qfi",label:"Programas, projetos e fiscalização (quesitos)",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
+      {id:"qde",label:"Defesa civil e riscos (quesitos)",indicators:BL.DEF.qs}
+    ]
+  },
+  {
+    id:"cpr",
+    label:"CPR · Capacidade político-relacional",
+    tag:"Bloco",
+    themes:[
+      {id:"cpr_geral",label:"Índice geral CPR",indicators:[BL.CPR]},
+      {id:"cpr_part_blk",label:"Participação (bloco)",indicators:[BL.PART]},
+      {id:"cpr_coop_blk",label:"Cooperação (bloco)",indicators:[BL.COOP]},
+      {id:"cpr_art_blk",label:"Articulação (bloco)",indicators:[BL.ART]},
+      {id:"qcp",label:"Participação social e articulação intermunicipal (quesitos)",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]}
+    ]
+  },
+  {
+    id:"terr",
+    label:"Território e contexto socioambiental",
+    tag:"Contexto",
+    themes:[
+      {id:"terr_ctx",label:"Contexto socioambiental e vulnerabilidade",indicators:TERR_INDS},
+      {id:"sec",label:"Secretaria e território",indicators:[
+        {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
+        {label:"Imóvel da sede",cat:"Imóvel da Sede"},
+        {label:"Estado (UF)",cat:"SIGLA_UF"}
+      ]}
+    ]
+  }
+];
+
 const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest","Tipo Secretaria","Imóvel da Sede","POP_2022","AREA_SUDENE","SEMIARIDO","CAATINGA","REG_TUR","CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN","fid"];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
@@ -522,7 +568,7 @@ const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCas
 let NODATA="#2d434a";const PG=["#e8f5ee","#b3e0cf","#6fc2ad","#2f9488","#125c66"],PW=["#f6e7c1","#f1be78","#e5865a","#c4503f","#7e2b3c"];let PAL=PG;
 function setPal(){PAL=measure==="pct"||measure==="pts"?PG:PW;PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c))}
 const $=id=>document.getElementById(id);
-let allF=[],filtF=[],sel=null,dim=DIMENSIONS[0],ind=null,measure="pct",method="quantile",
+let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],ind=null,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
@@ -589,9 +635,9 @@ const avg=a=>{const v=a.filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,
 
 let KEYS=new Set();
 const has=i=>i.cat?KEYS.has(i.cat):i.val?KEYS.has(i.val):[i.f.pts,i.f.sim,i.f.nao].some(k=>KEYS.has(k));
-const indicators=d=>d.indicators.filter(has);
-const allAvailableIndicators=()=>DIMENSIONS.flatMap(d=>indicators(d));
-const dimsForIndicator=target=>!target?[]:DIMENSIONS.filter(d=>indicators(d).includes(target));
+const themeIndicators=t=>t?t.indicators.filter(has):[];
+const availableThemesFor=m=>!m?[]:m.themes.filter(t=>themeIndicators(t).length);
+const availableMainIndicators=()=>MAIN_INDICATORS.filter(m=>availableThemesFor(m).length);
 
 function sv(f,i,m){
   if(i&&i.val)return val(f,i.val);
@@ -608,13 +654,7 @@ const catOf=(f,i)=>{const r=props(f)[i.cat];if(r==null)return null;const t=Strin
 const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
 const valText=f=>isCat()?(catOf(f,ind)||"Sem informação"):fmtInd(getV(f),ind);
 
-function indKindTag(i){
-  if(i.cat)return "Categoria";
-  if(i.val)return i.unit==="pct"?"%":i.unit==="hab"?"Hab.":"Índice";
-  return "Bloco";
-}
-
-/* ---------- controles: Indicador acima de Tema, e Tema filtrado pelo Indicador ---------- */
+/* ---------- controles: Indicador -> Tema filtrado -> Variável ---------- */
 function syncMapControlsVisibility(){
   const cat=isCat(),single=isSingle(ind);
   $("measureBox").classList.toggle("hidden",cat||single);
@@ -623,44 +663,57 @@ function syncMapControlsVisibility(){
 }
 
 function drawInds(){
-  const list=allAvailableIndicators();
+  const list=availableMainIndicators();
   $("indCount").textContent=list.length+" disponíveis";
-  $("inds").innerHTML=list.map((i,n)=>`<button class="ind ${i===ind?"on":""}" data-i="${n}"><span>${esc(i.label)}</span><span class="ind-tag">${esc(indKindTag(i))}</span></button>`).join("")
-    ||'<p style="color:var(--mute)">Nenhum campo encontrado na base.</p>';
+  $("inds").innerHTML=list.map((m,n)=>`<button class="ind ${m===mainInd?"on":""}" data-i="${n}"><span>${esc(m.label)}</span><span class="ind-tag">${esc(m.tag)}</span></button>`).join("")
+    ||'<p style="color:var(--mute)">Nenhum indicador encontrado na base.</p>';
   $("inds").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    const nextInd=list[+b.dataset.i];
-    if(!nextInd)return;
-    ind=nextInd;
-    const matchedDims=dimsForIndicator(ind);
-    if(matchedDims.length&&!matchedDims.includes(dim)){
-      dim=matchedDims[0];
-    }
+    const chosen=list[+b.dataset.i];
+    if(!chosen)return;
+    mainInd=chosen;
+    const themes=availableThemesFor(mainInd);
+    activeTheme=themes[0]||null;
+    const vars=themeIndicators(activeTheme);
+    ind=vars[0]||null;
     activeClass=null;
     drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
 }
 
 function drawDims(){
-  const related=dimsForIndicator(ind);
-  $("dimHint").textContent=related.length===1?"1 tema vinculado":related.length+" temas vinculados";
-  $("dims").innerHTML=related.map(d=>`<button class="chip ${d===dim?"on":""}" data-d="${d.id}">${esc(d.label)}</button>`).join("")
-    ||'<p style="color:var(--mute)">Sem tema associado.</p>';
+  const themes=availableThemesFor(mainInd);
+  $("dimHint").textContent=themes.length+(themes.length===1?" tema":" temas");
+  $("dims").innerHTML=themes.map((t,n)=>`<button class="chip ${t===activeTheme?"on":""}" data-t="${n}">${esc(t.label)}</button>`).join("")
+    ||'<p style="color:var(--mute)">Nenhum tema disponível.</p>';
   $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    const chosen=related.find(d=>d.id===b.dataset.d);
-    if(!chosen||chosen===dim)return;
-    dim=chosen;
-    const dInds=indicators(dim);
-    if(dInds.length&&!dInds.includes(ind)){
-      ind=dInds[0];
-    }
+    const chosen=themes[+b.dataset.t];
+    if(!chosen)return;
+    activeTheme=chosen;
+    const vars=themeIndicators(activeTheme);
+    if(!vars.includes(ind))ind=vars[0]||null;
     activeClass=null;
-    drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
+    drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
+
+  const vars=themeIndicators(activeTheme);
+  const wrap=$("subIndWrap"),selEl=$("subIndSelect");
+  if(vars.length>1){
+    wrap.classList.remove("hidden");
+    selEl.innerHTML=vars.map((v,idx)=>`<option value="${idx}" ${v===ind?"selected":""}>${esc(v.label)}</option>`).join("");
+    selEl.onchange=()=>{
+      ind=vars[+selEl.value]||vars[0];
+      activeClass=null;
+      syncMeasure();syncMapControlsVisibility();refresh();
+    };
+  }else{
+    wrap.classList.add("hidden");
+    selEl.innerHTML="";
+  }
 }
 
 function syncMeasure(){
   const bs=[...$("measure").children],ms=[...$("method").children];
-  if(isCat()||isSingle(ind)){bs.forEach(b=>b.disabled=true);ms.forEach(b=>b.disabled=isCat());return}
+  if(!ind||isCat()||isSingle(ind)){bs.forEach(b=>b.disabled=true);ms.forEach(b=>b.disabled=isCat());return}
   ms.forEach(b=>b.disabled=false);
   const fk=m=>ind.f[m==="pct"?"pts":m];
   bs.forEach(b=>b.disabled=!KEYS.has(fk(b.dataset.v)));
@@ -853,9 +906,31 @@ function select(f,zoom){
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
 /* ---------- filtros e chips ativos ---------- */
-const FILT=[["fUF","SIGLA_UF"],["fRGINT","NM_RGINT"],["fRGI","NM_RGI"]];
-const FILT_LABELS={fUF:"UF",fRGINT:"Reg. intermediária",fRGI:"Reg. imediata"};
-const fv=(f,k)=>String(props(f)[k]??"").trim();
+const FILT=[
+  ["fUF","SIGLA_UF"],
+  ["fRGINT","NM_RGINT"],
+  ["fSUDENE","AREA_SUDENE"],
+  ["fSEMI","SEMIARIDO"],
+  ["fCAAT","CAATINGA"]
+];
+const FILT_LABELS={
+  fUF:"UF",
+  fRGINT:"Reg. intermediária",
+  fSUDENE:"Área SUDENE",
+  fSEMI:"Semiárido",
+  fCAAT:"Caatinga"
+};
+const BIN_KEYS=new Set(["AREA_SUDENE","SEMIARIDO","CAATINGA"]);
+const fv=(f,k)=>{
+  const raw=props(f)[k];
+  if(raw==null||String(raw).trim()==="")return "";
+  if(BIN_KEYS.has(k)){
+    const n=num(raw);
+    if(n===1)return "Sim";
+    if(n===0)return "Não";
+  }
+  return String(raw).trim();
+};
 function fillFilters(){
   FILT.forEach(([id,k],n)=>{
     const e=$(id),cur=e.value;
@@ -978,9 +1053,12 @@ async function load(){
     const mc={};allF.forEach(f=>{const m=uf(f)||"—";mc[m]=(mc[m]||0)+1});
     $("aStats").innerHTML=`<dt>Arquivo</dt><dd>${esc(GEOJSON_URL.replace("./",""))}</dd><dt>Total</dt><dd>${allF.length.toLocaleString("pt-BR")} municípios</dd><dt>Estados</dt><dd>${Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+" ("+v+")").join(" · ")}</dd>`;
     filtF=[...allF];
-    const avail=allAvailableIndicators();
-    ind=avail[0]||null;
-    dim=dimsForIndicator(ind)[0]||DIMENSIONS[0];
+    const availMain=availableMainIndicators();
+    mainInd=availMain[0]||MAIN_INDICATORS[0];
+    const availThemes=availableThemesFor(mainInd);
+    activeTheme=availThemes[0]||null;
+    const vars=themeIndicators(activeTheme);
+    ind=vars[0]||null;
     fillFilters();drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
