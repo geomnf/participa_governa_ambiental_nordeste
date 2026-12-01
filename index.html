@@ -538,7 +538,7 @@ const TERR_INDS=[
   {label:"Índice de Vulnerabilidade Climática (IVClimatica)",val:"IVClimatica",unit:"idx",dec:2},
   {label:"População (POP_2022)",val:"POP_2022",unit:"hab",dec:0},
   {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  
+  YN_IND("Área SUDENE","AREA_SUDENE"),
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
   {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER},
@@ -927,7 +927,7 @@ function select(f,zoom){
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    
+    R("Área SUDENE (AREA_SUDENE)",esc(cVal("AREA_SUDENE")))+
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
     `</details>`;
