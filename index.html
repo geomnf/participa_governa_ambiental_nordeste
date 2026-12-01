@@ -150,7 +150,7 @@ select option{background:var(--tipbg);color:var(--ink)}
 .grad+div{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
 
 /* Ranking */
-.chart{height:185px;position:relative}
+.chart{height:165px;position:relative}
 .row{display:grid;grid-template-columns:24px 1fr auto;gap:8px 10px;align-items:center;width:100%;padding:8px 16px;text-align:left;transition:background .15s}
 .row:hover{background:var(--raise)}
 .row.sel{background:var(--tide-soft);box-shadow:inset 3px 0 var(--tide)}
@@ -213,11 +213,44 @@ body.rank-closed .sheet{right:14px}
 }
 
 .nav{gap:2px}
-.modal{position:fixed;inset:0;z-index:950;display:grid;place-items:center;background:rgba(10,25,30,.48);padding:16px}
+.modal{position:fixed;inset:0;z-index:950;display:grid;place-items:center;background:rgba(10,25,30,.52);padding:16px}
 .box{max-width:720px;width:100%;max-height:86vh;overflow:auto;padding:24px 28px}
 .box h2{font-size:22px}.box h3{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--tide);margin:20px 0 6px;font-family:"Figtree",sans-serif}
 .box p{color:var(--soft);margin:0}.box dl{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;margin:0}.box dt{color:var(--mute)}.box dd{margin:0}
 .ph{background:var(--raise);border-radius:6px;padding:0 5px;color:var(--mute)}
+
+/* Tela inicial de apresentação do projeto */
+.intro-screen{
+  position:fixed;inset:0;z-index:980;
+  display:flex;align-items:center;justify-content:center;
+  padding:22px;overflow:auto;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(13,138,125,.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(229,134,90,.16), transparent 45%),
+    var(--bg);
+}
+.intro-card{
+  max-width:860px;width:100%;max-height:90vh;overflow:auto;
+  padding:30px 34px;border-radius:24px;
+}
+.intro-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.intro-logo{width:56px;height:56px;object-fit:contain;border-radius:14px;background:var(--raise);border:1px solid var(--line);padding:6px;flex:none}
+.intro-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--tide)}
+.intro-card h2{font-size:26px;line-height:1.15;letter-spacing:-.025em;margin-top:2px}
+.intro-lead{margin:16px 0 0;font-size:14.5px;line-height:1.6;color:var(--soft)}
+.intro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.intro-box{padding:16px;border-radius:16px;background:var(--raise);border:1px solid var(--line)}
+.intro-box h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--tide);margin:0 0 8px;font-family:"Figtree",sans-serif}
+.intro-box p{margin:0;font-size:12.5px;line-height:1.55;color:var(--soft)}
+.intro-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.intro-cta{
+  padding:12px 24px;border-radius:12px;background:var(--tide);color:var(--onTide);
+  font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;
+  box-shadow:0 10px 24px rgba(13,138,125,.28);transition:transform .16s,filter .16s
+}
+.intro-cta:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.intro-secondary{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.intro-secondary a,.intro-secondary button{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 @media(max-width:1180px){
   :root{--side-w:315px}
@@ -239,6 +272,9 @@ body.rank-closed .sheet{right:14px}
   .hero-kpis{grid-template-columns:repeat(2,1fr);gap:7px;padding:10px 12px 6px}
   .meta-strip{grid-template-columns:repeat(2,1fr);gap:6px;padding:0 12px 10px}
   .toast{top:auto;bottom:12px;left:10px;right:10px;transform:none;max-width:none}
+  .intro-card{padding:22px 20px}
+  .intro-card h2{font-size:21px}
+  .intro-grid{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -246,11 +282,51 @@ body.rank-closed .sheet{right:14px}
 <body>
 <div id="map"></div>
 
+<!-- Tela inicial sobre o projeto -->
+<section id="introScreen" class="intro-screen" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+  <div class="glass intro-card">
+    <div class="intro-head">
+      <img src="./logo-projeto.png" alt="Logo do projeto" class="intro-logo">
+      <div>
+        <div class="intro-eyebrow">WebGIS · Governança e Capacidades Institucionais</div>
+        <h2 id="introTitle">Capacidades Institucionais para a Gestão Ambiental Costeira no Nordeste</h2>
+      </div>
+    </div>
+
+    <p class="intro-lead">
+      Esta plataforma reúne e spatializa dados sobre as capacidades institucionais, a participação social e a governança ambiental dos municípios costeiros da região Nordeste do Brasil — avaliando a <strong>Capacidade Técnico-Administrativa (CTA)</strong> e a <strong>Capacidade Político-Relacional (CPR)</strong> a partir de entrevistas com as secretarias municipais, cruzadas com indicadores territoriais e socioambientais.
+    </p>
+
+    <div class="intro-grid">
+      <div class="intro-box">
+        <h3>O que você vai explorar</h3>
+        <p>Índices gerais e temáticos (recursos humanos, instrumentos de gestão, cofinanciamento, operacionalização, programas, fiscalização, defesa civil, participação, cooperação e articulação), além de quesitos detalhados e contexto territorial.</p>
+      </div>
+      <div class="intro-box">
+        <h3>Como navegar</h3>
+        <p>Escolha um indicador, filtre por UF ou regiões geográficas, clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking para ver seu perfil completo.</p>
+      </div>
+      <div class="intro-box">
+        <h3>Equipe e transparência</h3>
+        <p>Coordenação de Beatriz Mesquita Pedrosa Ferreira e Verônica Soares Fernandes, com equipe de pesquisadoras e pesquisadores da Fundaj, IFAL e UPE. Dados abertos disponíveis no repositório do projeto.</p>
+      </div>
+    </div>
+
+    <div class="intro-actions">
+      <button type="button" id="enterMapBtn" class="intro-cta">Acesse o mapa</button>
+      <div class="intro-secondary">
+        <button type="button" id="introMoreBtn">Equipe, fontes e metodologia</button>
+        <a href="./repositorio.html">Repositório de dados</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <header class="top glass">
   <div class="brand">
     <a href="https://geomnf.github.io/participa_governa_ambiental_nordeste/index.html" class="brand-link" title="Ir para a página principal">
-    <img src="./logo-projeto.png" alt="Logo do projeto" class="brand-logo">
-      </a>
+      <img src="./logo-projeto.png" alt="Logo do projeto" class="brand-logo">
+    </a>
     <div class="brand-text">
       <h1>Capacidades Institucionais para a Gestão Ambiental Costeira</h1>
       <p id="status"><span class="dot"></span><span>Carregando base…</span></p>
@@ -289,14 +365,19 @@ body.rank-closed .sheet{right:14px}
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
       <span class="lab">Região Geográfica Imediata</span><select id="fRGI" aria-label="Região imediata"></select>
     </div>
-    <div class="sec">
-      <div class="sec-h"><h3>Tema</h3></div>
-      <div class="chips" id="dims"></div>
-    </div>
+
+    <!-- 1. Indicador acima de Tema -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
     </div>
+
+    <!-- 2. Tema filtrado pelo indicador selecionado -->
+    <div class="sec">
+      <div class="sec-h"><h3>Tema</h3><span id="dimHint">do indicador</span></div>
+      <div class="chips" id="dims"></div>
+    </div>
+
     <div class="sec" id="mapCfgSec">
       <details class="map-cfg" open>
         <summary><span>Configurações do mapa</span></summary>
@@ -323,10 +404,6 @@ body.rank-closed .sheet{right:14px}
         </div>
       </details>
     </div>
-    <div class="sec">
-      <div class="sec-h"><h3>Legenda</h3><span>clique para isolar</span></div>
-      <div class="legend" id="legend"></div>
-    </div>
   </div>
   <div class="sec"><button class="btn" id="exportBtn">Exportar unidades filtradas (CSV)</button></div>
 </aside>
@@ -336,6 +413,13 @@ body.rank-closed .sheet{right:14px}
     <div class="sec-h"><h3 id="chartTitle">Distribuição</h3><span>clique numa barra para isolar</span></div>
     <div class="chart"><canvas id="chart"></canvas></div>
   </div>
+
+  <!-- 3. Legenda visível entre o gráfico/distribuição e o Ranking -->
+  <div class="sec">
+    <div class="sec-h"><h3>Legenda</h3><span>clique para isolar</span></div>
+    <div class="legend" id="legend"></div>
+  </div>
+
   <div class="sec" style="padding-bottom:6px">
     <div class="sec-h" style="margin:0"><h3 id="rankTitle">Ranking</h3>
       <button class="chip" id="sortBtn">Maior → menor</button></div>
@@ -506,6 +590,9 @@ const avg=a=>{const v=a.filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,
 let KEYS=new Set();
 const has=i=>i.cat?KEYS.has(i.cat):i.val?KEYS.has(i.val):[i.f.pts,i.f.sim,i.f.nao].some(k=>KEYS.has(k));
 const indicators=d=>d.indicators.filter(has);
+const allAvailableIndicators=()=>DIMENSIONS.flatMap(d=>indicators(d));
+const dimsForIndicator=target=>!target?[]:DIMENSIONS.filter(d=>indicators(d).includes(target));
+
 function sv(f,i,m){
   if(i&&i.val)return val(f,i.val);
   const F=i.f;if(m==="pct"){const a=val(f,F.pts),b=val(f,F.max);return a!==null&&b>0?a/b*100:val(f,F.sim)}return val(f,m==="pts"?F.pts:F[m])
@@ -527,29 +614,50 @@ function indKindTag(i){
   return "Bloco";
 }
 
-/* ---------- controles ---------- */
+/* ---------- controles: Indicador acima de Tema, e Tema filtrado pelo Indicador ---------- */
 function syncMapControlsVisibility(){
   const cat=isCat(),single=isSingle(ind);
   $("measureBox").classList.toggle("hidden",cat||single);
   $("methodBox").classList.toggle("hidden",cat);
   $("measureNote").classList.toggle("hidden",cat||single);
 }
-function drawDims(){
-  $("dims").innerHTML=DIMENSIONS.filter(d=>indicators(d).length).map(d=>`<button class="chip ${d===dim?"on":""}" data-d="${d.id}">${esc(d.label)}</button>`).join("");
-  $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    dim=DIMENSIONS.find(d=>d.id===b.dataset.d);
-    ind=indicators(dim)[0]||null;activeClass=null;drawDims();drawInds();syncMeasure();syncMapControlsVisibility();refresh();
-  });
-}
+
 function drawInds(){
-  const list=indicators(dim);
+  const list=allAvailableIndicators();
   $("indCount").textContent=list.length+" disponíveis";
   $("inds").innerHTML=list.map((i,n)=>`<button class="ind ${i===ind?"on":""}" data-i="${n}"><span>${esc(i.label)}</span><span class="ind-tag">${esc(indKindTag(i))}</span></button>`).join("")
-    ||'<p style="color:var(--mute)">Nenhum campo encontrado na base para este tema.</p>';
+    ||'<p style="color:var(--mute)">Nenhum campo encontrado na base.</p>';
   $("inds").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    ind=list[+b.dataset.i];activeClass=null;drawInds();syncMeasure();syncMapControlsVisibility();refresh();
+    const nextInd=list[+b.dataset.i];
+    if(!nextInd)return;
+    ind=nextInd;
+    const matchedDims=dimsForIndicator(ind);
+    if(matchedDims.length&&!matchedDims.includes(dim)){
+      dim=matchedDims[0];
+    }
+    activeClass=null;
+    drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
 }
+
+function drawDims(){
+  const related=dimsForIndicator(ind);
+  $("dimHint").textContent=related.length===1?"1 tema vinculado":related.length+" temas vinculados";
+  $("dims").innerHTML=related.map(d=>`<button class="chip ${d===dim?"on":""}" data-d="${d.id}">${esc(d.label)}</button>`).join("")
+    ||'<p style="color:var(--mute)">Sem tema associado.</p>';
+  $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    const chosen=related.find(d=>d.id===b.dataset.d);
+    if(!chosen||chosen===dim)return;
+    dim=chosen;
+    const dInds=indicators(dim);
+    if(dInds.length&&!dInds.includes(ind)){
+      ind=dInds[0];
+    }
+    activeClass=null;
+    drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
+  });
+}
+
 function syncMeasure(){
   const bs=[...$("measure").children],ms=[...$("method").children];
   if(isCat()||isSingle(ind)){bs.forEach(b=>b.disabled=true);ms.forEach(b=>b.disabled=isCat());return}
@@ -804,7 +912,17 @@ function refresh(first){
   drawMap(first===true);drawKPIs();drawChart();drawRank();
 }
 
-/* ---------- exportação e painéis ---------- */
+/* ---------- tela inicial, exportação e painéis ---------- */
+function closeIntro(){
+  $("introScreen").classList.add("hidden");
+  setTimeout(()=>map.invalidateSize(),120);
+}
+$("enterMapBtn").onclick=closeIntro;
+$("introMoreBtn").onclick=()=>{
+  closeIntro();
+  $("about").classList.remove("hidden");
+};
+
 function syncPanelButtons(){
   const ctrlOpen=!$("ctrl").classList.contains("closed");
   const rankOpen=!$("rank").classList.contains("closed");
@@ -860,9 +978,10 @@ async function load(){
     const mc={};allF.forEach(f=>{const m=uf(f)||"—";mc[m]=(mc[m]||0)+1});
     $("aStats").innerHTML=`<dt>Arquivo</dt><dd>${esc(GEOJSON_URL.replace("./",""))}</dd><dt>Total</dt><dd>${allF.length.toLocaleString("pt-BR")} municípios</dd><dt>Estados</dt><dd>${Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+" ("+v+")").join(" · ")}</dd>`;
     filtF=[...allF];
-    dim=DIMENSIONS.find(d=>indicators(d).length)||DIMENSIONS[0];
-    ind=indicators(dim)[0];
-    fillFilters();drawDims();drawInds();syncMeasure();syncMapControlsVisibility();refresh(true);
+    const avail=allAvailableIndicators();
+    ind=avail[0]||null;
+    dim=dimsForIndicator(ind)[0]||DIMENSIONS[0];
+    fillFilters();drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
   }catch(e){
