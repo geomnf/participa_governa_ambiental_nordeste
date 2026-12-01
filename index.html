@@ -398,8 +398,7 @@ body.rank-closed .sheet{right:14px}
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
-      <span class="lab">Área SUDENE</span><select id="fSUDENE" aria-label="Área SUDENE"></select>
-      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
+            <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
       <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
     </div>
@@ -539,7 +538,7 @@ const TERR_INDS=[
   {label:"Índice de Vulnerabilidade Climática (IVClimatica)",val:"IVClimatica",unit:"idx",dec:2},
   {label:"População (POP_2022)",val:"POP_2022",unit:"hab",dec:0},
   {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  YN_IND("Área SUDENE","AREA_SUDENE"),
+  
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
   {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER},
@@ -928,7 +927,7 @@ function select(f,zoom){
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    R("Área SUDENE (AREA_SUDENE)",esc(cVal("AREA_SUDENE")))+
+    
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
     `</details>`;
@@ -944,7 +943,7 @@ const FILT_IDS=["fUF","fRGINT","fSUDENE","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   fRGINT:"Reg. intermediária",
-  fSUDENE:"Área SUDENE",
+  
   fSEMI:"Semiárido",
   fCAAT:"Caatinga",
   fMUN:"Município"
