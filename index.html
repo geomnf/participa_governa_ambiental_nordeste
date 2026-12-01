@@ -375,9 +375,8 @@ body.rank-closed .sheet{right:14px}
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
-      <span class="lab">Área SUDENE</span><select id="fSUDENE" aria-label="Área SUDENE"></select>
-      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
-      <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
+      <span class="lab">Recorte socioambiental (SUDENE / Semiárido / Caatinga)</span><select id="fREC" aria-label="Recorte socioambiental"></select>
+      <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
     </div>
 
     <!-- Bloco Indicador acima de Tema -->
@@ -915,43 +914,67 @@ function select(f,zoom){
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
 /* ---------- filtros e chips ativos ---------- */
-const FILT=[
-  ["fUF","SIGLA_UF"],
-  ["fRGINT","NM_RGINT"],
-  ["fSUDENE","AREA_SUDENE"],
-  ["fSEMI","SEMIARIDO"],
-  ["fCAAT","CAATINGA"]
+const isYes=f=>k=>num(props(f)[k])===1;
+const REC_DEFS=[
+  {label:"Área SUDENE",match:f=>isYes(f)("AREA_SUDENE")},
+  {label:"Semiárido",match:f=>isYes(f)("SEMIARIDO")},
+  {label:"Caatinga",match:f=>isYes(f)("CAATINGA")},
+  {label:"Fora de SUDENE, Semiárido e Caatinga",match:f=>!isYes(f)("AREA_SUDENE")&&!isYes(f)("SEMIARIDO")&&!isYes(f)("CAATINGA")}
 ];
+function recOf(f){
+  const hits=REC_DEFS.slice(0,3).filter(r=>r.match(f)).map(r=>r.label);
+  if(hits.length)return hits.join(" + ");
+  return REC_DEFS[3].match(f)?REC_DEFS[3].label:"";
+}
+
+const FILT_IDS=["fUF","fRGINT","fREC","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   fRGINT:"Reg. intermediária",
-  fSUDENE:"Área SUDENE",
-  fSEMI:"Semiárido",
-  fCAAT:"Caatinga"
+  fREC:"Recorte socioambiental",
+  fMUN:"Município"
 };
-const BIN_KEYS=new Set(["AREA_SUDENE","SEMIARIDO","CAATINGA"]);
-const fv=(f,k)=>{
-  const raw=props(f)[k];
-  if(raw==null||String(raw).trim()==="")return "";
-  if(BIN_KEYS.has(k)){
-    const n=num(raw);
-    if(n===1)return "Sim";
-    if(n===0)return "Não";
-  }
-  return String(raw).trim();
-};
+function fv(f,k){
+  if(k==="SIGLA_UF")return uf(f).trim();
+  if(k==="NM_RGINT")return String(props(f).NM_RGINT??"").trim();
+  if(k==="_REC")return recOf(f);
+  if(k==="_MUN")return `${name(f)} (${uf(f)})`;
+  return String(props(f)[k]??"").trim();
+}
+const FILT_KEYS={fUF:"SIGLA_UF",fRGINT:"NM_RGINT",fREC:"_REC",fMUN:"_MUN"};
+
 function fillFilters(){
-  FILT.forEach(([id,k],n)=>{
+  FILT_IDS.forEach((id,n)=>{
     const e=$(id),cur=e.value;
-    const pool=allF.filter(f=>FILT.every(([i2,k2],m)=>m>=n||!$(i2).value||fv(f,k2)===$(i2).value));
-    const vs=[...new Set(pool.map(f=>fv(f,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    const pool=allF.filter(f=>FILT_IDS.every((i2,m)=>m>=n||!$(i2).value||fv(f,FILT_KEYS[i2])===$(i2).value));
+    const k=FILT_KEYS[id];
+    let vs;
+    if(k==="_REC"){
+      const present=new Set(pool.map(f=>fv(f,k)).filter(Boolean));
+      const base=REC_DEFS.slice(0,3).map(r=>r.label).filter(l=>pool.some(f=>fv(f,k).split(" + ").includes(l)));
+      const combos=[...present].filter(v=>!base.includes(v)).sort((a,b)=>a.localeCompare(b,"pt-BR"));
+      vs=[...base,...combos];
+    }else{
+      vs=[...new Set(pool.map(f=>fv(f,k)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    }
     e.innerHTML='<option value="">Todos</option>'+vs.map(v=>`<option>${esc(v)}</option>`).join("");
     e.value=vs.includes(cur)?cur:"";
   });
 }
+
+function matchFilter(f,id,valSel){
+  if(!valSel)return true;
+  const k=FILT_KEYS[id];
+  if(k==="_REC"){
+    const full=fv(f,k);
+    return full===valSel||full.split(" + ").includes(valSel);
+  }
+  return fv(f,k)===valSel;
+}
+
 function renderActiveFilters(){
   const pills=[];
-  FILT.forEach(([id])=>{
+  FILT_IDS.forEach(id=>{
     const v=$(id).value;
     if(v)pills.push({type:"select",id,label:FILT_LABELS[id],val:v});
   });
@@ -976,20 +999,30 @@ function renderActiveFilters(){
     };
   });
   $("clearAllFilters").onclick=()=>{
-    FILT.forEach(([id])=>$(id).value="");
+    FILT_IDS.forEach(id=>$(id).value="");
     $("search").value="";
     activeClass=null;
     fillFilters();
     refresh(true);
   };
 }
-FILT.forEach(([id])=>$(id).onchange=()=>{activeClass=null;fillFilters();refresh(true)});
+
+FILT_IDS.forEach(id=>$(id).onchange=()=>{
+  activeClass=null;
+  fillFilters();
+  refresh(true);
+  if(id==="fMUN"&&$("fMUN").value){
+    const hit=filtF.find(f=>fv(f,"_MUN")===$("fMUN").value);
+    if(hit)select(hit,true);
+  }
+});
+
 function refresh(first){
   const q=$("search").value.trim().toLowerCase();
   setPal();
   filtF=allF.filter(f=>{
-    if(FILT.some(([id,k])=>$(id).value&&fv(f,k)!==$(id).value))return false;
-    return !q||[name(f),uf(f),code(f),fv(f,"NM_RGI"),fv(f,"NM_RGINT")].some(x=>String(x).toLowerCase().includes(q));
+    if(FILT_IDS.some(id=>!matchFilter(f,id,$(id).value)))return false;
+    return !q||[name(f),uf(f),code(f),fv(f,"NM_RGINT"),fv(f,"_REC")].some(x=>String(x).toLowerCase().includes(q));
   });
   if(sel&&!filtF.includes(sel)){sel=null;$("sheet").classList.remove("open")}
   renderActiveFilters();
