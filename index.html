@@ -593,7 +593,7 @@ const MAIN_INDICATORS=[
   }
 ];
 
-const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest","Tipo Secretaria","Imóvel da Sede","POP_2022","AREA_SUDENE","SEMIARIDO","CAATINGA","REG_TUR","CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN","fid"];
+const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest","Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR","CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN","fid"];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
 
@@ -912,7 +912,7 @@ function select(f,zoom){
     ["Tipo de secretaria",p["Tipo Secretaria"]||"—"],["Imóvel da sede",p["Imóvel da Sede"]||"—"],
     ["CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022)],["IVClimatica",fmt(p.IVClimatica,2)],
     ["N_DESEN_SUSTEN",cVal("N_DESEN_SUSTEN")],["REG_TUR",cVal("REG_TUR")],
-    ["AREA_SUDENE",cVal("AREA_SUDENE")],["SEMIARIDO",cVal("SEMIARIDO")],["CAATINGA",cVal("CAATINGA")]
+    ["SEMIARIDO",cVal("SEMIARIDO")],["CAATINGA",cVal("CAATINGA")]
   ];
   $("pgrid").innerHTML=metaItems.map(([l,v])=>`<div class="mi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("");
 
@@ -926,7 +926,7 @@ function select(f,zoom){
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    R("Área SUDENE (AREA_SUDENE)",esc(cVal("AREA_SUDENE")))+
+    
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
     `</details>`;
@@ -938,7 +938,7 @@ function select(f,zoom){
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
 /* ---------- filtros e chips ativos ---------- */
-const FILT_IDS=["fUF","fRGINT","fSUDENE","fSEMI","fCAAT","fMUN"];
+const FILT_IDS=["fUF","fRGINT","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   fRGINT:"Reg. intermediária",
@@ -954,7 +954,7 @@ const FILT_KEYS={
   fCAAT:"CAATINGA",
   fMUN:"_MUN"
 };
-const BIN_KEYS=new Set(["AREA_SUDENE","SEMIARIDO","CAATINGA"]);
+const BIN_KEYS=new Set(["SEMIARIDO","CAATINGA"]);
 
 function fv(f,k){
   if(k==="SIGLA_UF")return uf(f).trim();
