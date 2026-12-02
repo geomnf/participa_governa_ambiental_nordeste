@@ -1204,7 +1204,7 @@ function geoPool(){
 
 function fillContextVars(){
   const selEl=$("ctxVar"),cur=selEl.value;
-  let html='<option value="">Nenhuma (sem filtro contextual)</option>';
+  let html='<option value="">Nenhuma</option>';
   CONTEXT_GROUPS.forEach(g=>{
     const valid=g.items.filter(has);
     if(!valid.length)return;
