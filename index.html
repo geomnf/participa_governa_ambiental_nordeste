@@ -304,31 +304,59 @@ body.rank-closed .sheet{right:14px}
   .intro-grid{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{
-  @page{margin:14mm;size:A4 portrait}
-  body{overflow:visible!important;background:#ffffff!important;color:#143038!important;height:auto!important}
-  #map,.top,.side,.active-filters,.toast,.modal,.intro-screen,#exportPdfBtn,#sClose{display:none!important}
-    <section id="sheet" class="glass sheet" aria-live="polite">
-  <div class="sheet-h">
-    <div><h2 id="sCode">—</h2><small id="sCat"></small></div>
-    <button type="button" class="chip" id="exportPdfBtn" title="Gerar ou salvar relatório em PDF do município selecionado">⇩ Exportar PDF</button>
-    <button class="x" id="sClose" aria-label="Fechar perfil">✕</button>
-  </div>
-  <div class="scroll">
-    <div class="hero-kpis" id="heroKpis"></div>
-    <div class="meta-strip" id="pgrid"></div>
-    <div id="details"></div>
-  </div>
-</section>
-  .sheet{
-    position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
-    max-height:none!important;transform:none!important;box-shadow:none!important;
-    border:0!important;border-radius:0!important;background:#ffffff!important;overflow:visible!important
-  }
-  .sheet .scroll{overflow:visible!important;max-height:none!important}
-  .sheet-h{border-bottom:2px solid #143038!important;padding-left:0!important;padding-right:0!important;background:#ffffff!important}
-  .hk,.mi,.sheet details,.dr{background:#ffffff!important;break-inside:avoid}
-  .sheet details summary::after{display:none!important}
+  @media print {
+    @page {
+        margin: 14mm;
+        size: A4 portrait;
+    }
+
+    body {
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #143038 !important;
+        height: auto !important;
+    }
+
+    #map, .top, .side, .active-filters,
+    .toast, .modal, .intro-screen,
+    #exportPdfBtn, #sClose {
+        display: none !important;
+    }
+
+    .sheet {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        max-height: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+    }
+
+    .sheet .scroll {
+        overflow: visible !important;
+        max-height: none !important;
+    }
+
+    .sheet-h {
+        border-bottom: 2px solid #143038 !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        background: #ffffff !important;
+    }
+
+    .hk, .mi, .sheet details, .dr {
+        background: #ffffff !important;
+        break-inside: avoid;
+    }
+
+    .sheet details summary::after {
+        display: none !important;
+    }
 }
 </style>
  <!-- Open Graph / WhatsApp / Facebook -->
