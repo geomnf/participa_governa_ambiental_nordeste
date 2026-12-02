@@ -415,18 +415,9 @@ body.rank-closed .sheet{right:14px}
           <select id="ctxCatVal" aria-label="Categoria da variável de contexto"></select>
         </div>
 
-        <!-- Controle para variável numérica -->
+        <!-- Controle para variável numérica: faixas dos próprios dados ou intervalo -->
         <div id="ctxNumWrap" class="hidden" style="margin-top:7px">
-          <select id="ctxNumMode" aria-label="Recorte numérico">
-            <option value="">Sem recorte de faixa</option>
-            <option value="top20">20% mais altos (≥ P80)</option>
-            <option value="top25">25% mais altos (≥ P75)</option>
-            <option value="above50">Acima da mediana (≥ P50)</option>
-            <option value="below50">Abaixo da mediana (≤ P50)</option>
-            <option value="bot25">25% mais baixos (≤ P25)</option>
-            <option value="bot20">20% mais baixos (≤ P20)</option>
-            <option value="custom">Intervalo personalizado (Mín / Máx)</option>
-          </select>
+          <select id="ctxNumRange" aria-label="Faixa nos dados"></select>
           <div id="ctxCustomWrap" class="ctx-row hidden">
             <input id="ctxMin" type="number" step="any" placeholder="Mínimo" aria-label="Valor mínimo">
             <input id="ctxMax" type="number" step="any" placeholder="Máximo" aria-label="Valor máximo">
@@ -1168,7 +1159,7 @@ function select(f,zoom){
 }
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
-/* ---------- filtros territoriais + filtro contextual dinâmico ---------- */
+/* ---------- filtros territoriais + filtro contextual dinâmico (faixas dos próprios dados) ---------- */
 const FILT_IDS=["fUF","fRGINT","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
@@ -1186,17 +1177,9 @@ const FILT_KEYS={
 };
 const BIN_KEYS=new Set(["SEMIARIDO","CAATINGA"]);
 
-const CTX_MODE_LABELS={
-  top20:"20% mais altos",
-  top25:"25% mais altos",
-  above50:"Acima da mediana",
-  below50:"Abaixo da mediana",
-  bot25:"25% mais baixos",
-  bot20:"20% mais baixos"
-};
-
 let ctxItem=null;
-let ctxBounds={lo:null,hi:null,label:""};
+let ctxDataRanges=[];
+let ctxBounds={lo:null,hi:null,label:"",inclusiveLo:false};
 
 function fv(f,k){
   if(k==="SIGLA_UF")return uf(f).trim();
@@ -1245,6 +1228,32 @@ function findContextItem(key){
   return null;
 }
 
+function formatCtxNum(v,item){
+  const d=item.dec??2;
+  if(item.unit==="pct")return pct(v);
+  if(item.unit==="hab")return fmt(v,d)+" hab.";
+  return fmt(v,d);
+}
+
+function buildDataRanges(sortedVals,item){
+  ctxDataRanges=[];
+  if(!sortedVals.length)return [];
+  const min=sortedVals[0],max=sortedVals[sortedVals.length-1];
+  if(min===max){
+    const lbl=formatCtxNum(min,item);
+    ctxDataRanges=[{id:"r0",lo:min,hi:max,inclusiveLo:true,label:lbl}];
+    return ctxDataRanges;
+  }
+  const step=(max-min)/5;
+  for(let i=0;i<5;i++){
+    const lo=min+step*i;
+    const hi=i===4?max:min+step*(i+1);
+    const label=`${formatCtxNum(lo,item)} – ${formatCtxNum(hi,item)}`;
+    ctxDataRanges.push({id:"r"+i,lo,hi,inclusiveLo:i===0,label});
+  }
+  return ctxDataRanges;
+}
+
 function syncContextControls(resetValues){
   const key=$("ctxVar").value;
   ctxItem=findContextItem(key);
@@ -1252,7 +1261,8 @@ function syncContextControls(resetValues){
   if(!ctxItem){
     catWrap.classList.add("hidden");
     numWrap.classList.add("hidden");
-    ctxBounds={lo:null,hi:null,label:""};
+    ctxDataRanges=[];
+    ctxBounds={lo:null,hi:null,label:"",inclusiveLo:false};
     return;
   }
   const pool=geoPool();
@@ -1269,54 +1279,56 @@ function syncContextControls(resetValues){
   }else{
     catWrap.classList.add("hidden");
     numWrap.classList.remove("hidden");
+    const vals=pool.map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
+    const ranges=buildDataRanges(vals,ctxItem);
+    const rangeSel=$("ctxNumRange"),curRange=resetValues?"":rangeSel.value;
     if(resetValues){
-      $("ctxNumMode").value="";
       $("ctxMin").value="";
       $("ctxMax").value="";
     }
-    const vals=pool.map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
     const d=ctxItem.dec??2;
     const minV=vals.length?vals[0]:null,maxV=vals.length?vals[vals.length-1]:null;
     $("ctxMin").placeholder=minV!==null?`Mín (${fmt(minV,d)})`:"Mínimo";
     $("ctxMax").placeholder=maxV!==null?`Máx (${fmt(maxV,d)})`:"Máximo";
+
+    rangeSel.innerHTML='<option value="">Todas as faixas (sem filtro)</option>'+
+      ranges.map(r=>`<option value="${r.id}">${esc(r.label)}</option>`).join("")+
+      '<option value="custom">Intervalo personalizado (Mín / Máx)</option>';
+    rangeSel.value=[...rangeSel.options].some(o=>o.value===curRange)?curRange:"";
     updateContextNumericBounds(vals);
   }
 }
 
 function updateContextNumericBounds(sortedVals){
-  const mode=$("ctxNumMode").value;
+  const mode=$("ctxNumRange").value;
   $("ctxCustomWrap").classList.toggle("hidden",mode!=="custom");
   if(!ctxItem||!ctxItem.val||!mode){
-    ctxBounds={lo:null,hi:null,label:""};
+    ctxBounds={lo:null,hi:null,label:"",inclusiveLo:false};
     $("ctxNumHint").textContent="";
     return;
   }
-  const d=ctxItem.dec??2;
-  const fmtV=v=>ctxItem.unit==="pct"?pct(v):ctxItem.unit==="hab"?fmt(v,d)+" hab.":fmt(v,d);
+  const s=sortedVals||geoPool().map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
+  if(!ctxDataRanges.length&&s.length)buildDataRanges(s,ctxItem);
+
   if(mode==="custom"){
     const lo=num($("ctxMin").value),hi=num($("ctxMax").value);
-    ctxBounds={lo,hi,label:""};
-    if(lo!==null&&hi!==null)ctxBounds.label=`${fmtV(lo)} a ${fmtV(hi)}`;
-    else if(lo!==null)ctxBounds.label=`≥ ${fmtV(lo)}`;
-    else if(hi!==null)ctxBounds.label=`≤ ${fmtV(hi)}`;
-    $("ctxNumHint").textContent=ctxBounds.label?`Filtro ativo: ${ctxBounds.label}`:"Informe o valor mínimo e/ou máximo.";
+    let label="";
+    if(lo!==null&&hi!==null)label=`${formatCtxNum(lo,ctxItem)} a ${formatCtxNum(hi,ctxItem)}`;
+    else if(lo!==null)label=`≥ ${formatCtxNum(lo,ctxItem)}`;
+    else if(hi!==null)label=`≤ ${formatCtxNum(hi,ctxItem)}`;
+    ctxBounds={lo,hi,label,inclusiveLo:true};
+    $("ctxNumHint").textContent=label?`Faixa selecionada: ${label}`:"Informe o mínimo e/ou máximo.";
     return;
   }
-  const s=sortedVals||geoPool().map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
-  if(!s.length){
-    ctxBounds={lo:null,hi:null,label:""};
-    $("ctxNumHint").textContent="Sem dados numéricos no recorte atual.";
+
+  const found=ctxDataRanges.find(r=>r.id===mode);
+  if(!found){
+    ctxBounds={lo:null,hi:null,label:"",inclusiveLo:false};
+    $("ctxNumHint").textContent="";
     return;
   }
-  let lo=null,hi=null,rangeTxt="";
-  if(mode==="top20"){lo=quant(s,.8);rangeTxt=`≥ ${fmtV(lo)}`}
-  else if(mode==="top25"){lo=quant(s,.75);rangeTxt=`≥ ${fmtV(lo)}`}
-  else if(mode==="above50"){lo=quant(s,.5);rangeTxt=`≥ ${fmtV(lo)}`}
-  else if(mode==="below50"){hi=quant(s,.5);rangeTxt=`≤ ${fmtV(hi)}`}
-  else if(mode==="bot25"){hi=quant(s,.25);rangeTxt=`≤ ${fmtV(hi)}`}
-  else if(mode==="bot20"){hi=quant(s,.2);rangeTxt=`≤ ${fmtV(hi)}`}
-  ctxBounds={lo,hi,label:`${CTX_MODE_LABELS[mode]} (${rangeTxt})`};
-  $("ctxNumHint").textContent=`Corte: ${rangeTxt}`;
+  ctxBounds={lo:found.lo,hi:found.hi,label:found.label,inclusiveLo:found.inclusiveLo};
+  $("ctxNumHint").textContent=`Faixa nos dados: ${found.label}`;
 }
 
 function matchesContext(f){
@@ -1326,13 +1338,15 @@ function matchesContext(f){
     if(!chosen)return true;
     return catOf(f,ctxItem)===chosen;
   }
-  const mode=$("ctxNumMode").value;
+  const mode=$("ctxNumRange").value;
   if(!mode)return true;
-  const {lo,hi}=ctxBounds;
+  const {lo,hi,inclusiveLo}=ctxBounds;
   if(lo===null&&hi===null)return true;
   const v=val(f,ctxItem.val);
   if(v===null)return false;
-  if(lo!==null&&v<lo)return false;
+  if(lo!==null){
+    if(inclusiveLo?v<lo:v<=lo)return false;
+  }
   if(hi!==null&&v>hi)return false;
   return true;
 }
@@ -1340,11 +1354,12 @@ function matchesContext(f){
 function clearContextFilter(){
   $("ctxVar").value="";
   $("ctxCatVal").value="";
-  $("ctxNumMode").value="";
+  $("ctxNumRange").value="";
   $("ctxMin").value="";
   $("ctxMax").value="";
   ctxItem=null;
-  ctxBounds={lo:null,hi:null,label:""};
+  ctxDataRanges=[];
+  ctxBounds={lo:null,hi:null,label:"",inclusiveLo:false};
   $("ctxCatWrap").classList.add("hidden");
   $("ctxNumWrap").classList.add("hidden");
 }
@@ -1376,7 +1391,7 @@ function renderActiveFilters(){
     const lbl=ctxItem.short||ctxItem.label;
     if(ctxItem.cat&&$("ctxCatVal").value){
       pills.push({type:"ctx",label:lbl,val:$("ctxCatVal").value});
-    }else if(ctxItem.val&&$("ctxNumMode").value&&ctxBounds.label){
+    }else if(ctxItem.val&&$("ctxNumRange").value&&ctxBounds.label){
       pills.push({type:"ctx",label:lbl,val:ctxBounds.label});
     }
   }
@@ -1431,7 +1446,7 @@ $("ctxCatVal").onchange=()=>{
   activeClass=null;
   refresh(true);
 };
-$("ctxNumMode").onchange=()=>{
+$("ctxNumRange").onchange=()=>{
   activeClass=null;
   updateContextNumericBounds();
   refresh(true);
