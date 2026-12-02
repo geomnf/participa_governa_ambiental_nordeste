@@ -108,9 +108,13 @@ body.rank-closed .active-filters{right:14px}
 .sec-h h3{font-size:13.5px;font-weight:700}
 .sec-h span{color:var(--mute);font-size:11px}
 .scroll{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
-input[type=search],select{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--raise);padding:0 11px;outline:none;transition:border-color .18s,background .18s}
+input[type=search],input[type=number],select{width:100%;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--raise);padding:0 11px;outline:none;transition:border-color .18s,background .18s}
 input:focus,select:focus{border-color:var(--tide);background:var(--panel)}
-select option{background:var(--tipbg);color:var(--ink)}
+select option,select optgroup{background:var(--tipbg);color:var(--ink)}
+
+.ctx-box{margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.ctx-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.ctx-hint{font-size:11px;color:var(--mute);margin-top:5px}
 
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{padding:5px 10px;border-radius:99px;background:var(--raise);border:1px solid var(--line);font-size:11.5px;color:var(--soft);transition:.18s;text-align:left}
@@ -336,7 +340,7 @@ body.rank-closed .sheet{right:14px}
       </div>
       <div class="intro-box">
         <h3>Como navegar</h3>
-        <p>Escolha um indicador, filtre por UF, região intermediária ou recortes socioambientais (SUDENE, Semiárido, Caatinga), clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking.</p>
+        <p>Escolha um indicador, filtre por UF, região intermediária ou recortes socioambientais (Semiárido, Caatinga, IVClimatica, demografia e defesa civil), clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking.</p>
       </div>
       <div class="intro-box">
         <h3>Equipe e transparência</h3>
@@ -394,13 +398,42 @@ body.rank-closed .sheet{right:14px}
     <input id="search" type="search" placeholder="Buscar município, UF ou região" aria-label="Buscar unidade territorial">
   </div>
   <div class="scroll">
-    <!-- Filtros territoriais -->
+    <!-- Filtros territoriais + filtro contextual dinâmico -->
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
       <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
       <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
+
+      <div class="ctx-box">
+        <span class="lab">Filtrar por contexto socioambiental</span>
+        <select id="ctxVar" aria-label="Variável de contexto socioambiental"></select>
+
+        <!-- Controle para variável categórica -->
+        <div id="ctxCatWrap" class="hidden" style="margin-top:7px">
+          <select id="ctxCatVal" aria-label="Categoria da variável de contexto"></select>
+        </div>
+
+        <!-- Controle para variável numérica -->
+        <div id="ctxNumWrap" class="hidden" style="margin-top:7px">
+          <select id="ctxNumMode" aria-label="Recorte numérico">
+            <option value="">Sem recorte de faixa</option>
+            <option value="top20">20% mais altos (≥ P80)</option>
+            <option value="top25">25% mais altos (≥ P75)</option>
+            <option value="above50">Acima da mediana (≥ P50)</option>
+            <option value="below50">Abaixo da mediana (≤ P50)</option>
+            <option value="bot25">25% mais baixos (≤ P25)</option>
+            <option value="bot20">20% mais baixos (≤ P20)</option>
+            <option value="custom">Intervalo personalizado (Mín / Máx)</option>
+          </select>
+          <div id="ctxCustomWrap" class="ctx-row hidden">
+            <input id="ctxMin" type="number" step="any" placeholder="Mínimo" aria-label="Valor mínimo">
+            <input id="ctxMax" type="number" step="any" placeholder="Máximo" aria-label="Valor máximo">
+          </div>
+          <div id="ctxNumHint" class="ctx-hint"></div>
+        </div>
+      </div>
     </div>
 
     <!-- 1. Indicador -->
@@ -517,7 +550,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado.geojson";
+const GEOJSON_URL="./PART_GOVER_AMBIENTAL.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -632,41 +665,49 @@ const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 
 /* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
-  {label:"Índice de Vulnerabilidade Climática",val:"IVClimatica",unit:"idx",dec:2},
-  {label:"Unidades de conservação existentes",val:"UCONS",unit:"pct",dec:2},
-  {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
+  {label:"Índice de Vulnerabilidade Climática (IVClimatica)",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2},
+  {label:"Unidades de conservação existentes (UCONS)",short:"UCONS",val:"UCONS",unit:"pct",dec:2},
+  {label:"Nível de desenvolvimento sustentável",short:"Desenv. sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
-  {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER}
+  {label:"Região turística",short:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER}
 ];
 
 const TERR_DEMO_INDS=[
-  {label:"População total (2022)",val:"POP_2022",unit:"hab",dec:0},
-  {label:"População em área urbana",val:"URBANA",unit:"pct",dec:2},
-  {label:"População em área rural",val:"RURAL",unit:"pct",dec:2},
-  {label:"População residente em favelas",val:"POP_FAVELA",unit:"pct",dec:2},
-  {label:"População branca",val:"BRANCO",unit:"pct",dec:2},
-  {label:"População negra",val:"NEGRO",unit:"pct",dec:2},
-  {label:"População amarela",val:"AMARELO",unit:"pct",dec:2},
-  {label:"População indígena",val:"INDIGENA",unit:"pct",dec:2},
-  {label:"População quilombola",val:"QUILOMBOLA",unit:"pct",dec:2}
+  {label:"População total (POP_2022)",short:"População (2022)",val:"POP_2022",unit:"hab",dec:0},
+  {label:"População em área urbana (URBANA)",short:"Pop. urbana",val:"URBANA",unit:"pct",dec:2},
+  {label:"População em área rural (RURAL)",short:"Pop. rural",val:"RURAL",unit:"pct",dec:2},
+  {label:"População residente em favelas (POP_FAVELA)",short:"Pop. em favelas",val:"POP_FAVELA",unit:"pct",dec:2},
+  {label:"População branca (BRANCO)",short:"Pop. branca",val:"BRANCO",unit:"pct",dec:2},
+  {label:"População negra (NEGRO)",short:"Pop. negra",val:"NEGRO",unit:"pct",dec:2},
+  {label:"População amarela (AMARELO)",short:"Pop. amarela",val:"AMARELO",unit:"pct",dec:2},
+  {label:"População indígena (INDIGENA)",short:"Pop. indígena",val:"INDIGENA",unit:"pct",dec:2},
+  {label:"População quilombola (QUILOMBOLA)",short:"Pop. quilombola",val:"QUILOMBOLA",unit:"pct",dec:2}
 ];
 
 const TERR_SOCIO_INDS=[
-  {label:"Taxa de alfabetização",val:"T_ALFA",unit:"pct",dec:2},
-  {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  {label:"Dependência fiscal de transferências da União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2}
+  {label:"Taxa de alfabetização (T_ALFA)",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
+  {label:"CADÚnico Censo 2022",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
+  {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2}
 ];
 
 const TERR_DEF_INDS=[
-  {label:"ICM em proteção e defesa civil (municípios prioritários)",cat:"MUN_PRIORIT"},
-  {label:"ICM em proteção e defesa civil (não prioritários < 100 mil hab.)",cat:"MUN_NAO_PRIORIT_100K"}
+  {label:"Capacidade em proteção e defesa civil (municípios prioritários)",short:"Def. civil (prioritários)",cat:"MUN_PRIORIT"},
+  {label:"Capacidade em proteção e defesa civil (não prioritários < 100 mil hab.)",short:"Def. civil (< 100k hab.)",cat:"MUN_NAO_PRIORIT_100K"}
 ];
 
 const TERR_INST_INDS=[
-  {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
-  {label:"Imóvel da sede",cat:"Imóvel da Sede"},
-  {label:"Estado (UF)",cat:"SIGLA_UF"}
+  {label:"Tipo de secretaria",short:"Tipo de secretaria",cat:"Tipo Secretaria"},
+  {label:"Imóvel da sede",short:"Imóvel da sede",cat:"Imóvel da Sede"},
+  {label:"Estado (UF)",short:"UF",cat:"SIGLA_UF"}
+];
+
+const CONTEXT_GROUPS=[
+  {group:"Vulnerabilidade e meio ambiente",items:TERR_ENV_INDS.filter(x=>x.cat!=="SEMIARIDO"&&x.cat!=="CAATINGA")},
+  {group:"Demografia e perfil racial/territorial",items:TERR_DEMO_INDS},
+  {group:"Educação, renda e finanças",items:TERR_SOCIO_INDS},
+  {group:"Proteção e defesa civil",items:TERR_DEF_INDS},
+  {group:"Secretaria e sede",items:TERR_INST_INDS.filter(x=>x.cat!=="SIGLA_UF")}
 ];
 
 /* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
@@ -1127,7 +1168,7 @@ function select(f,zoom){
 }
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
-/* ---------- filtros e chips ativos ---------- */
+/* ---------- filtros territoriais + filtro contextual dinâmico ---------- */
 const FILT_IDS=["fUF","fRGINT","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
@@ -1145,6 +1186,18 @@ const FILT_KEYS={
 };
 const BIN_KEYS=new Set(["SEMIARIDO","CAATINGA"]);
 
+const CTX_MODE_LABELS={
+  top20:"20% mais altos",
+  top25:"25% mais altos",
+  above50:"Acima da mediana",
+  below50:"Abaixo da mediana",
+  bot25:"25% mais baixos",
+  bot20:"20% mais baixos"
+};
+
+let ctxItem=null;
+let ctxBounds={lo:null,hi:null,label:""};
+
 function fv(f,k){
   if(k==="SIGLA_UF")return uf(f).trim();
   if(k==="NM_RGINT")return String(props(f).NM_RGINT??"").trim();
@@ -1160,6 +1213,140 @@ function fv(f,k){
     if(t==="não"||t==="nao"||t==="n"||t==="false")return "Não";
   }
   return String(raw).trim();
+}
+
+function geoPool(){
+  return allF.filter(f=>!FILT_IDS.some(id=>$(id).value&&fv(f,FILT_KEYS[id])!==$(id).value));
+}
+
+function fillContextVars(){
+  const selEl=$("ctxVar"),cur=selEl.value;
+  let html='<option value="">Nenhuma (sem filtro contextual)</option>';
+  CONTEXT_GROUPS.forEach(g=>{
+    const valid=g.items.filter(has);
+    if(!valid.length)return;
+    html+=`<optgroup label="${esc(g.group)}">`+
+      valid.map(it=>{
+        const key=it.cat||it.val;
+        return `<option value="${esc(key)}">${esc(it.label)}</option>`;
+      }).join("")+
+      `</optgroup>`;
+  });
+  selEl.innerHTML=html;
+  selEl.value=[...selEl.options].some(o=>o.value===cur)?cur:"";
+}
+
+function findContextItem(key){
+  if(!key)return null;
+  for(const g of CONTEXT_GROUPS){
+    const hit=g.items.find(it=>(it.cat||it.val)===key);
+    if(hit)return hit;
+  }
+  return null;
+}
+
+function syncContextControls(resetValues){
+  const key=$("ctxVar").value;
+  ctxItem=findContextItem(key);
+  const catWrap=$("ctxCatWrap"),numWrap=$("ctxNumWrap");
+  if(!ctxItem){
+    catWrap.classList.add("hidden");
+    numWrap.classList.add("hidden");
+    ctxBounds={lo:null,hi:null,label:""};
+    return;
+  }
+  const pool=geoPool();
+  if(ctxItem.cat){
+    numWrap.classList.add("hidden");
+    catWrap.classList.remove("hidden");
+    const catSel=$("ctxCatVal"),cur=resetValues?"":catSel.value;
+    const present=new Set(pool.map(f=>catOf(f,ctxItem)).filter(Boolean));
+    const ordered=(ctxItem.order||Object.values(ctxItem.dict||{})).filter(v=>present.has(v));
+    present.forEach(v=>{if(!ordered.includes(v))ordered.push(v)});
+    if(!ctxItem.order&&!ctxItem.dict)ordered.sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    catSel.innerHTML='<option value="">Todas as categorias</option>'+ordered.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    catSel.value=ordered.includes(cur)?cur:"";
+  }else{
+    catWrap.classList.add("hidden");
+    numWrap.classList.remove("hidden");
+    if(resetValues){
+      $("ctxNumMode").value="";
+      $("ctxMin").value="";
+      $("ctxMax").value="";
+    }
+    const vals=pool.map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
+    const d=ctxItem.dec??2;
+    const minV=vals.length?vals[0]:null,maxV=vals.length?vals[vals.length-1]:null;
+    $("ctxMin").placeholder=minV!==null?`Mín (${fmt(minV,d)})`:"Mínimo";
+    $("ctxMax").placeholder=maxV!==null?`Máx (${fmt(maxV,d)})`:"Máximo";
+    updateContextNumericBounds(vals);
+  }
+}
+
+function updateContextNumericBounds(sortedVals){
+  const mode=$("ctxNumMode").value;
+  $("ctxCustomWrap").classList.toggle("hidden",mode!=="custom");
+  if(!ctxItem||!ctxItem.val||!mode){
+    ctxBounds={lo:null,hi:null,label:""};
+    $("ctxNumHint").textContent="";
+    return;
+  }
+  const d=ctxItem.dec??2;
+  const fmtV=v=>ctxItem.unit==="pct"?pct(v):ctxItem.unit==="hab"?fmt(v,d)+" hab.":fmt(v,d);
+  if(mode==="custom"){
+    const lo=num($("ctxMin").value),hi=num($("ctxMax").value);
+    ctxBounds={lo,hi,label:""};
+    if(lo!==null&&hi!==null)ctxBounds.label=`${fmtV(lo)} a ${fmtV(hi)}`;
+    else if(lo!==null)ctxBounds.label=`≥ ${fmtV(lo)}`;
+    else if(hi!==null)ctxBounds.label=`≤ ${fmtV(hi)}`;
+    $("ctxNumHint").textContent=ctxBounds.label?`Filtro ativo: ${ctxBounds.label}`:"Informe o valor mínimo e/ou máximo.";
+    return;
+  }
+  const s=sortedVals||geoPool().map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
+  if(!s.length){
+    ctxBounds={lo:null,hi:null,label:""};
+    $("ctxNumHint").textContent="Sem dados numéricos no recorte atual.";
+    return;
+  }
+  let lo=null,hi=null,rangeTxt="";
+  if(mode==="top20"){lo=quant(s,.8);rangeTxt=`≥ ${fmtV(lo)}`}
+  else if(mode==="top25"){lo=quant(s,.75);rangeTxt=`≥ ${fmtV(lo)}`}
+  else if(mode==="above50"){lo=quant(s,.5);rangeTxt=`≥ ${fmtV(lo)}`}
+  else if(mode==="below50"){hi=quant(s,.5);rangeTxt=`≤ ${fmtV(hi)}`}
+  else if(mode==="bot25"){hi=quant(s,.25);rangeTxt=`≤ ${fmtV(hi)}`}
+  else if(mode==="bot20"){hi=quant(s,.2);rangeTxt=`≤ ${fmtV(hi)}`}
+  ctxBounds={lo,hi,label:`${CTX_MODE_LABELS[mode]} (${rangeTxt})`};
+  $("ctxNumHint").textContent=`Corte: ${rangeTxt}`;
+}
+
+function matchesContext(f){
+  if(!ctxItem)return true;
+  if(ctxItem.cat){
+    const chosen=$("ctxCatVal").value;
+    if(!chosen)return true;
+    return catOf(f,ctxItem)===chosen;
+  }
+  const mode=$("ctxNumMode").value;
+  if(!mode)return true;
+  const {lo,hi}=ctxBounds;
+  if(lo===null&&hi===null)return true;
+  const v=val(f,ctxItem.val);
+  if(v===null)return false;
+  if(lo!==null&&v<lo)return false;
+  if(hi!==null&&v>hi)return false;
+  return true;
+}
+
+function clearContextFilter(){
+  $("ctxVar").value="";
+  $("ctxCatVal").value="";
+  $("ctxNumMode").value="";
+  $("ctxMin").value="";
+  $("ctxMax").value="";
+  ctxItem=null;
+  ctxBounds={lo:null,hi:null,label:""};
+  $("ctxCatWrap").classList.add("hidden");
+  $("ctxNumWrap").classList.add("hidden");
 }
 
 function fillFilters(){
@@ -1185,6 +1372,14 @@ function renderActiveFilters(){
     const v=$(id).value;
     if(v)pills.push({type:"select",id,label:FILT_LABELS[id],val:v});
   });
+  if(ctxItem){
+    const lbl=ctxItem.short||ctxItem.label;
+    if(ctxItem.cat&&$("ctxCatVal").value){
+      pills.push({type:"ctx",label:lbl,val:$("ctxCatVal").value});
+    }else if(ctxItem.val&&$("ctxNumMode").value&&ctxBounds.label){
+      pills.push({type:"ctx",label:lbl,val:ctxBounds.label});
+    }
+  }
   const q=$("search").value.trim();
   if(q)pills.push({type:"search",label:"Busca",val:q});
   if(activeClass!==null){
@@ -1200,13 +1395,15 @@ function renderActiveFilters(){
     b.onclick=()=>{
       const item=pills[+b.dataset.i];
       if(!item)return;
-      if(item.type==="select"){$(item.id).value="";fillFilters();refresh(true)}
+      if(item.type==="select"){$(item.id).value="";fillFilters();syncContextControls(false);refresh(true)}
+      else if(item.type==="ctx"){clearContextFilter();refresh(true)}
       else if(item.type==="search"){$("search").value="";refresh(true)}
       else if(item.type==="class"){activeClass=null;refresh()}
     };
   });
   $("clearAllFilters").onclick=()=>{
     FILT_IDS.forEach(id=>$(id).value="");
+    clearContextFilter();
     $("search").value="";
     activeClass=null;
     fillFilters();
@@ -1217,6 +1414,7 @@ function renderActiveFilters(){
 FILT_IDS.forEach(id=>$(id).onchange=()=>{
   activeClass=null;
   fillFilters();
+  syncContextControls(false);
   refresh(true);
   if(id==="fMUN"&&$("fMUN").value){
     const hit=filtF.find(f=>fv(f,"_MUN")===$("fMUN").value);
@@ -1224,11 +1422,37 @@ FILT_IDS.forEach(id=>$(id).onchange=()=>{
   }
 });
 
+$("ctxVar").onchange=()=>{
+  activeClass=null;
+  syncContextControls(true);
+  refresh(true);
+};
+$("ctxCatVal").onchange=()=>{
+  activeClass=null;
+  refresh(true);
+};
+$("ctxNumMode").onchange=()=>{
+  activeClass=null;
+  updateContextNumericBounds();
+  refresh(true);
+};
+$("ctxMin").oninput=()=>{
+  activeClass=null;
+  updateContextNumericBounds();
+  refresh(true);
+};
+$("ctxMax").oninput=()=>{
+  activeClass=null;
+  updateContextNumericBounds();
+  refresh(true);
+};
+
 function refresh(first){
   const q=$("search").value.trim().toLowerCase();
   setPal();
   filtF=allF.filter(f=>{
     if(FILT_IDS.some(id=>$(id).value&&fv(f,FILT_KEYS[id])!==$(id).value))return false;
+    if(!matchesContext(f))return false;
     return !q||[name(f),uf(f),code(f),fv(f,"NM_RGINT"),fv(f,"SEMIARIDO"),fv(f,"CAATINGA")].some(x=>String(x).toLowerCase().includes(q));
   });
   if(sel&&!filtF.includes(sel)){sel=null;$("sheet").classList.remove("open")}
@@ -1275,7 +1499,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="PART_GOVER_AMBIENTAL_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
@@ -1306,7 +1530,7 @@ async function load(){
     mainInd=availMain[0]||MAIN_INDICATORS[0];
     activeTheme=availableThemesFor(mainInd)[0]||null;
     detailMode="block";
-    fillFilters();drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
+    fillFilters();fillContextVars();syncContextControls(true);drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
   }catch(e){
