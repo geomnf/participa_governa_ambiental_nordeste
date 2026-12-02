@@ -304,19 +304,263 @@ body.rank-closed .sheet{right:14px}
   .intro-grid{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  @media print{
-  @page{margin:14mm;size:A4 portrait}
-  body{overflow:visible!important;background:#ffffff!important;color:#143038!important;height:auto!important}
-  #map,.top,.side,.active-filters,.toast,.modal,.intro-screen,#exportPdfBtn,#sClose{display:none!important}
-  .sheet{
-    position:static!important;left:auto!important;right:auto!important;bottom:auto!important;
-    max-height:none!important;transform:none!important;box-shadow:none!important;
-    border:0!important;border-radius:0!important;background:#ffffff!important;overflow:visible!important
+  /* =========================================================
+   RELATÓRIO MUNICIPAL — FORMATAÇÃO PARA IMPRESSÃO
+   ========================================================= */
+
+#printReport {
+  display: none;
+}
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 18mm 17mm 20mm 17mm;
   }
-  .sheet .scroll{overflow:visible!important;max-height:none!important}
-  .sheet-h{border-bottom:2px solid #143038!important;padding-left:0!important;padding-right:0!important;background:#ffffff!important}
-  .hk,.mi,.sheet details,.dr{background:#ffffff!important;break-inside:avoid}
-  .sheet details summary::after{display:none!important}
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #26383c !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 10pt !important;
+    line-height: 1.5 !important;
+  }
+
+  body > *:not(#printReport) {
+    display: none !important;
+  }
+
+  #printReport {
+    display: block !important;
+    width: 100% !important;
+    color: #26383c !important;
+    background: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  #printReport * {
+    box-sizing: border-box;
+  }
+
+  .report-header {
+    border-bottom: 3px solid #167c72;
+    padding-bottom: 15px;
+    margin-bottom: 22px;
+  }
+
+  .report-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .report-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+  }
+
+  .report-brand-text {
+    font-size: 9pt;
+    color: #58747a;
+    line-height: 1.4;
+  }
+
+  .report-brand-text strong {
+    display: block;
+    color: #143038;
+    font-size: 11pt;
+  }
+
+  .report-kicker {
+    color: #167c72;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+  }
+
+  .report-title {
+    color: #143038;
+    font-family: Georgia, serif;
+    font-size: 23pt;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+
+  .report-subtitle {
+    color: #58747a;
+    font-size: 10pt;
+    margin: 0;
+  }
+
+  .report-section {
+    margin: 23px 0 12px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  .report-section h2 {
+    color: #143038;
+    font-family: Georgia, serif;
+    font-size: 15pt;
+    border-bottom: 1px solid #cbd9d6;
+    padding-bottom: 7px;
+    margin: 0 0 12px;
+  }
+
+  .report-section h3 {
+    color: #167c72;
+    font-size: 11pt;
+    margin: 17px 0 8px;
+  }
+
+  .report-intro {
+    text-align: justify;
+    margin: 10px 0 15px;
+  }
+
+  .report-meta {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 9pt;
+  }
+
+  .report-meta td {
+    width: 50%;
+    border: 1px solid #dce5e2;
+    padding: 8px 10px;
+    vertical-align: top;
+  }
+
+  .report-meta strong {
+    display: block;
+    color: #58747a;
+    font-size: 8pt;
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .report-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin: 14px 0 18px;
+  }
+
+  .report-kpi {
+    border: 1px solid #dce5e2;
+    border-left: 4px solid #167c72;
+    padding: 10px 12px;
+    break-inside: avoid;
+  }
+
+  .report-kpi small {
+    display: block;
+    color: #58747a;
+    font-size: 8pt;
+    margin-bottom: 5px;
+  }
+
+  .report-kpi strong {
+    display: block;
+    color: #143038;
+    font-size: 15pt;
+  }
+
+  .report-details details {
+    display: block !important;
+    border: 1px solid #dce5e2;
+    border-radius: 3px;
+    padding: 9px 11px;
+    margin: 9px 0;
+    background: #ffffff !important;
+    break-inside: avoid;
+  }
+
+  .report-details summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #143038 !important;
+    font-weight: 700;
+    font-size: 9.5pt;
+    list-style: none;
+    cursor: default;
+  }
+
+  .report-details summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .report-details summary::after {
+    display: none !important;
+  }
+
+  .report-details .dr {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 5px 2px;
+    border-top: 1px solid #edf1ef;
+    font-size: 8.5pt;
+    color: #35494d;
+  }
+
+  .report-details .dr b {
+    color: #143038;
+    text-align: right;
+  }
+
+  .report-details .sb {
+    margin: 7px 0;
+  }
+
+  .report-details .tg {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 8pt;
+    color: #143038 !important;
+    background: #e8efed !important;
+  }
+
+  .report-note {
+    margin-top: 22px;
+    padding: 11px 13px;
+    border-left: 3px solid #167c72;
+    background: #f3f7f6 !important;
+    color: #52676a;
+    font-size: 8.5pt;
+    text-align: justify;
+  }
+
+  .report-footer {
+    border-top: 1px solid #cbd9d6;
+    margin-top: 25px;
+    padding-top: 9px;
+    color: #718487;
+    font-size: 8pt;
+    text-align: center;
+  }
+
+  .report-section,
+  .report-meta,
+  .report-kpi,
+  .report-note {
+    break-inside: avoid;
+  }
 }
 </style>
  <!-- Open Graph / WhatsApp / Facebook -->
@@ -371,7 +615,8 @@ body.rank-closed .sheet{right:14px}
     </div>
   </div>
 </section>
-
+<!-- Área exclusiva para impressão do relatório municipal -->
+<div id="printReport"></div>
 <header class="top glass">
   <div class="brand">
     <a href="https://geomnf.github.io/participa_governa_ambiental_nordeste/index.html" class="brand-link" title="Ir para a página principal">
@@ -1176,25 +1421,247 @@ function select(f,zoom){
   drawRank();
 }
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
-const _expBtn=$("exportPdfBtn");
-if(_expBtn)_expBtn.onclick=()=>{
-  if(!sel)return;
-  const origTitle=document.title;
-  const dets=[...$("details").querySelectorAll("details")];
-  const prevOpen=dets.map(d=>d.open);
-  dets.forEach(d=>d.open=true);
-  document.title=`Relatorio_${name(sel)}_${uf(sel)}`.replace(/\s+/g,"_");
-  let restored=false;
-  const restore=()=>{
-    if(restored)return;
-    restored=true;
-    document.title=origTitle;
-    dets.forEach((d,i)=>{d.open=prevOpen[i]});
+/* =========================================================
+   EXPORTAÇÃO DO RELATÓRIO TÉCNICO MUNICIPAL
+   ========================================================= */
+
+const _expBtn = $("exportPdfBtn");
+
+function buildMunicipalReport() {
+  if (!sel) return;
+
+  const p = props(sel);
+  const report = $("printReport");
+
+  const municipality = name(sel);
+  const municipalityUF = uf(sel);
+  const municipalityCode = code(sel);
+
+  const today = new Date().toLocaleDateString("pt-BR");
+
+  // Identificação municipal
+  const metaItems = [...$("pgrid").querySelectorAll(".mi")];
+
+  const metaRows = [];
+
+  for (let i = 0; i < metaItems.length; i += 2) {
+    const a = metaItems[i];
+    const b = metaItems[i + 1];
+
+    metaRows.push(`
+      <tr>
+        <td>
+          <strong>${a?.querySelector("small")?.textContent || ""}</strong>
+          ${a?.querySelector("b")?.textContent || "—"}
+        </td>
+        <td>
+          <strong>${b?.querySelector("small")?.textContent || ""}</strong>
+          ${b?.querySelector("b")?.textContent || "—"}
+        </td>
+      </tr>
+    `);
+  }
+
+  // Indicadores de síntese
+  const kpis = [...$("heroKpis").querySelectorAll(".hk")];
+
+  const kpiHTML = kpis.map(k => `
+    <div class="report-kpi">
+      <small>${k.querySelector("small")?.textContent || ""}</small>
+      <strong>${k.querySelector("b")?.textContent || "—"}</strong>
+    </div>
+  `).join("");
+
+  // Conteúdo detalhado
+  const detailNodes = [...$("details").children];
+
+  const detailClones = detailNodes.map(node => {
+    const clone = node.cloneNode(true);
+
+    clone.querySelectorAll("details").forEach(d => {
+      d.open = true;
+    });
+
+    if (clone.tagName === "DETAILS") {
+      clone.open = true;
+    }
+
+    return clone.outerHTML;
+  });
+
+  const capacityHTML = detailClones.slice(0, 2).join("");
+  const territoryHTML = detailClones.slice(2, 3).join("");
+  const questionnaireHTML = detailClones.slice(3).join("");
+
+  // Montagem do relatório
+  report.innerHTML = `
+    <header class="report-header">
+
+      <div class="report-brand">
+        <img src="./logo-projeto.png" alt="Logo do projeto">
+
+        <div class="report-brand-text">
+          <strong>Participação e governança ambiental municipal</strong>
+          Territórios costeiros na região Nordeste do Brasil
+        </div>
+      </div>
+
+      <div class="report-kicker">
+        Relatório técnico municipal
+      </div>
+
+      <h1 class="report-title">
+        ${municipality} (${municipalityUF})
+      </h1>
+
+      <p class="report-subtitle">
+        Caracterização das capacidades institucionais,
+        participação social e governança ambiental
+      </p>
+
+    </header>
+
+    <section class="report-section">
+
+      <h2>Identificação e caracterização municipal</h2>
+
+      <p class="report-intro">
+        Este relatório apresenta a sistematização dos indicadores
+        de governança ambiental e capacidades institucionais
+        referentes ao município de ${municipality}, no estado
+        de ${municipalityUF}. São considerados aspectos
+        técnico-administrativos, político-relacionais e
+        características territoriais e socioambientais.
+      </p>
+
+      <table class="report-meta">
+        ${metaRows.join("")}
+      </table>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>Síntese dos indicadores</h2>
+
+      <p class="report-intro">
+        A síntese apresenta os resultados dos indicadores
+        gerais de capacidade técnico-administrativa e
+        capacidade político-relacional, acompanhados
+        de informações populacionais e do indicador
+        selecionado na plataforma.
+      </p>
+
+      <div class="report-kpis">
+        ${kpiHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>1. Capacidades institucionais</h2>
+
+      <p class="report-intro">
+        Esta seção reúne os resultados referentes às dimensões
+        de capacidade técnico-administrativa (CTA) e capacidade
+        político-relacional (CPR), incluindo seus respectivos
+        componentes e resultados.
+      </p>
+
+      <div class="report-details">
+        ${capacityHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>2. Território e contexto socioambiental</h2>
+
+      <p class="report-intro">
+        São apresentados indicadores demográficos,
+        socioeconômicos, ambientais e institucionais
+        utilizados para caracterizar o contexto municipal.
+      </p>
+
+      <div class="report-details">
+        ${territoryHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>3. Detalhamento dos quesitos</h2>
+
+      <p class="report-intro">
+        Esta seção apresenta os resultados dos quesitos
+        que compõem as dimensões de governança ambiental,
+        permitindo examinar os componentes específicos
+        considerados na avaliação municipal.
+      </p>
+
+      <div class="report-details">
+        ${questionnaireHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>4. Considerações metodológicas</h2>
+
+      <div class="report-note">
+        Os resultados apresentados correspondem aos dados
+        disponíveis na base utilizada pela plataforma e aos
+        indicadores associados ao município selecionado.
+        Os valores devem ser interpretados considerando
+        a natureza, a escala e as limitações das respectivas
+        variáveis e fontes de informação. A ausência de
+        informação não deve ser interpretada automaticamente
+        como inexistência da estrutura, política ou instrumento
+        avaliado.
+      </div>
+
+    </section>
+
+    <footer class="report-footer">
+      Participação e governança ambiental municipal em territórios
+      costeiros na região Nordeste do Brasil
+      <br>
+      Código municipal: ${municipalityCode}
+      &nbsp; | &nbsp;
+      Relatório gerado em ${today}
+    </footer>
+  `;
+}
+
+if (_expBtn) {
+  _expBtn.onclick = () => {
+    if (!sel) return;
+
+    const originalTitle = document.title;
+
+    buildMunicipalReport();
+
+    document.title = (
+      "Relatorio_Tecnico_" +
+      name(sel) + "_" +
+      uf(sel)
+    ).replace(/\s+/g, "_");
+
+    const restore = () => {
+      document.title = originalTitle;
+    };
+
+    window.addEventListener("afterprint", restore, { once: true });
+
+    window.print();
+
+    setTimeout(restore, 1500);
   };
-  window.addEventListener("afterprint",restore,{once:true});
-  window.print();
-  setTimeout(restore,1200);
-};
+}
 /* ---------- filtros territoriais + filtro contextual dinâmico (faixas dos próprios dados) ---------- */
 const FILT_IDS=["fUF","fMUN"];
 const FILT_LABELS={
