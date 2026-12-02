@@ -596,8 +596,8 @@ BL.COF.qs=QS(
   "ROYA_PETR=Royalties de petróleo|"+
   "ICMS_AMB_MUN=ICMS ambiental municipal|"+
   "ICMS_ECOL=Recebe ICMS Ecológico|"+
-  "SUBM_PROJ_CAPT=Submissão de projetos captação?|"+
-  "ST_PROP_SECRET=Setor próprio de projetos na secretaria?"
+  "SUBM_PROJ_CAPT=Submissão de projetos captação|"+
+  "ST_PROP_SECRET=Setor próprio de projetos na secretaria"
 );
 
 /* 1.4 Operacionalização, execução e monitoramento */
@@ -624,17 +624,17 @@ BL.FISC.qs=QS(
 
 /* 1.4 Defesa civil e prevenção a riscos */
 BL.DEF.qs=QS(
-  "DEF_CIV_ESTRU=Defesa Civil Estruturada?|"+
-  "PLAN_DEF_CIV=Plano de Defesa Civil?|"+
-  "PREV_DESAS_CLIM=Prevenção Desastres & Clima?|"+
-  "PLA_CONT_ORLA=Plano Contingência Orla?|"+
-  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas?"
+  "DEF_CIV_ESTRU=Defesa Civil Estruturada|"+
+  "PLAN_DEF_CIV=Plano de Defesa Civil|"+
+  "PREV_DESAS_CLIM=Prevenção Desastres & Clima|"+
+  "PLA_CONT_ORLA=Plano Contingência Orla|"+
+  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas"
 );
 
 /* 2.1 Participação Social e Controle Democrático */
 BL.PART.qs=QS(
   "CONSEL_AMB_ATV=Conselhos Ambientais Ativos|"+
-  "CONSEL_AMB=Conselho Ambiental no Município?|"+
+  "CONSEL_AMB=Conselho Ambiental no Município|"+
   "PAUT_AMB_CONSEL=Pautas Ambientais Tratadas no Conselho"
 );
 
@@ -656,8 +656,8 @@ const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 
 /* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
-  {label:"Índice de Vulnerabilidade Climática (IVClimatica)",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2},
-  {label:"Unidades de conservação existentes (UCONS)",short:"UCONS",val:"UCONS",unit:"pct",dec:2},
+  {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2},
+  {label:"Unidades de conservação existentes",short:"UCONS",val:"UCONS",unit:"pct",dec:2},
   {label:"Nível de desenvolvimento sustentável",short:"Desenv. sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
@@ -665,20 +665,20 @@ const TERR_ENV_INDS=[
 ];
 
 const TERR_DEMO_INDS=[
-  {label:"População total (POP_2022)",short:"População (2022)",val:"POP_2022",unit:"hab",dec:0},
-  {label:"População em área urbana (URBANA)",short:"Pop. urbana",val:"URBANA",unit:"pct",dec:2},
-  {label:"População em área rural (RURAL)",short:"Pop. rural",val:"RURAL",unit:"pct",dec:2},
-  {label:"População residente em favelas (POP_FAVELA)",short:"Pop. em favelas",val:"POP_FAVELA",unit:"pct",dec:2},
-  {label:"População branca (BRANCO)",short:"Pop. branca",val:"BRANCO",unit:"pct",dec:2},
-  {label:"População negra (NEGRO)",short:"Pop. negra",val:"NEGRO",unit:"pct",dec:2},
-  {label:"População amarela (AMARELO)",short:"Pop. amarela",val:"AMARELO",unit:"pct",dec:2},
-  {label:"População indígena (INDIGENA)",short:"Pop. indígena",val:"INDIGENA",unit:"pct",dec:2},
-  {label:"População quilombola (QUILOMBOLA)",short:"Pop. quilombola",val:"QUILOMBOLA",unit:"pct",dec:2}
+  {label:"População total",short:"População (2022)",val:"POP_2022",unit:"hab",dec:0},
+  {label:"População em área urbana",short:"Pop. urbana",val:"URBANA",unit:"pct",dec:2},
+  {label:"População em área rural",short:"Pop. rural",val:"RURAL",unit:"pct",dec:2},
+  {label:"População residente em favelas",short:"Pop. em favelas",val:"POP_FAVELA",unit:"pct",dec:2},
+  {label:"População branca",short:"Pop. branca",val:"BRANCO",unit:"pct",dec:2},
+  {label:"População negra",short:"Pop. negra",val:"NEGRO",unit:"pct",dec:2},
+  {label:"População amarela",short:"Pop. amarela",val:"AMARELO",unit:"pct",dec:2},
+  {label:"População indígena",short:"Pop. indígena",val:"INDIGENA",unit:"pct",dec:2},
+  {label:"População quilombola",short:"Pop. quilombola",val:"QUILOMBOLA",unit:"pct",dec:2}
 ];
 
 const TERR_SOCIO_INDS=[
-  {label:"Taxa de alfabetização (T_ALFA)",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
-  {label:"CADÚnico Censo 2022",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
+  {label:"Taxa de alfabetização",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
+  {label:"% de pessoas no CADÚnico",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
   {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2}
 ];
 
