@@ -155,6 +155,9 @@ select option,select optgroup{background:var(--tipbg);color:var(--ink)}
 .lg em{font-style:normal;margin-left:auto;color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
 .grad{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5))}
 .grad+div{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
+.legend-note,.grad-labels{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:10.5px;margin:3px 2px 6px;line-height:1.35}
+.legend-note span:first-child,.grad-labels span:first-child{text-align:left}
+.legend-note span:last-child,.grad-labels span:last-child{text-align:right}
 
 /* Ranking */
 .chart{height:165px;position:relative}
@@ -698,8 +701,9 @@ const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 
 /* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
-  {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2},
-  {label:"Unidades de conservação existentes",short:"UCONS",val:"UCONS",unit:"pct",dec:2},
+  {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2,polarity:"high-bad"},
+  // A presença de UCs é apresentada como contexto territorial, não como desempenho municipal.
+  {label:"Unidades de conservação existentes",short:"UCONS",val:"UCONS",unit:"pct",dec:2,polarity:"neutral"},
   {label:"Nível de desenvolvimento sustentável",short:"Desenv. sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
@@ -707,21 +711,21 @@ const TERR_ENV_INDS=[
 ];
 
 const TERR_DEMO_INDS=[
-  {label:"População total",short:"População (2022)",val:"POP_2022",unit:"hab",dec:0},
-  {label:"População em área urbana",short:"Pop. urbana",val:"URBANA",unit:"pct",dec:2},
-  {label:"População em área rural",short:"Pop. rural",val:"RURAL",unit:"pct",dec:2},
-  {label:"População residente em favelas",short:"Pop. em favelas",val:"POP_FAVELA",unit:"pct",dec:2},
-  {label:"População branca",short:"Pop. branca",val:"BRANCO",unit:"pct",dec:2},
-  {label:"População negra",short:"Pop. negra",val:"NEGRO",unit:"pct",dec:2},
-  {label:"População amarela",short:"Pop. amarela",val:"AMARELO",unit:"pct",dec:2},
-  {label:"População indígena",short:"Pop. indígena",val:"INDIGENA",unit:"pct",dec:2},
-  {label:"População quilombola",short:"Pop. quilombola",val:"QUILOMBOLA",unit:"pct",dec:2}
+  {label:"População total",short:"População (2022)",val:"POP_2022",unit:"hab",dec:0,polarity:"neutral"},
+  {label:"População em área urbana",short:"Pop. urbana",val:"URBANA",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População em área rural",short:"Pop. rural",val:"RURAL",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População residente em favelas",short:"Pop. em favelas",val:"POP_FAVELA",unit:"pct",dec:2,polarity:"high-bad"},
+  {label:"População branca",short:"Pop. branca",val:"BRANCO",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População negra",short:"Pop. negra",val:"NEGRO",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População amarela",short:"Pop. amarela",val:"AMARELO",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População indígena",short:"Pop. indígena",val:"INDIGENA",unit:"pct",dec:2,polarity:"neutral"},
+  {label:"População quilombola",short:"Pop. quilombola",val:"QUILOMBOLA",unit:"pct",dec:2,polarity:"neutral"}
 ];
 
 const TERR_SOCIO_INDS=[
-  {label:"Taxa de alfabetização",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
-  {label:"% de pessoas no CADÚnico",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2},
+  {label:"Taxa de alfabetização",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2,polarity:"high-good"},
+  {label:"% de pessoas no CADÚnico",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2,polarity:"high-bad"},
+  {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2,polarity:"high-bad"},
   {label:"Capacidade de pagamento (CAPAG)",short:"CAPAG",cat:"CAPAG",order:CAPAG_ORDER}
 ];
 
@@ -797,8 +801,34 @@ const META=[
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
 
-let NODATA="#2d434a";const PG=["#e8f5ee","#b3e0cf","#6fc2ad","#2f9488","#125c66"],PW=["#f6e7c1","#f1be78","#e5865a","#c4503f","#7e2b3c"];let PAL=PG;
-function setPal(){PAL=measure==="pct"||measure==="pts"?PG:PW;PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c))}
+let NODATA="#2d434a";
+// Escalas divergentes por sentido interpretativo do indicador.
+// Verde = condição relativamente favorável; vermelho = condição desfavorável.
+const PAL_GOOD=["#b42318","#e76f51","#f4d35e","#9bcf8a","#238b45"];
+const PAL_BAD=["#238b45","#9bcf8a","#f4d35e","#e76f51","#b42318"];
+// Variáveis contextuais sem polaridade recebem uma escala sequencial azul.
+const PAL_NEUTRAL=["#eff3f8","#bdd7e7","#6baed6","#3182bd","#08519c"];
+let PAL=PAL_NEUTRAL;
+function paletteDirection(){
+  if(!ind)return "neutral";
+  if(ind.polarity==="high-good"||ind.polarity==="high-bad"||ind.polarity==="neutral")return ind.polarity;
+  // Nos blocos institucionais, pontuação e pontos maiores indicam maior capacidade.
+  if(!isSingle(ind)&&!isCat()&&(measure==="pct"||measure==="pts"))return "high-good";
+  // Maior participação de respostas negativas ou sem informação é sinal de alerta.
+  if(!isSingle(ind)&&!isCat()&&["nao","ns","sr"].includes(measure))return "high-bad";
+  return "neutral";
+}
+function setPal(){
+  const direction=paletteDirection();
+  PAL=direction==="high-good"?PAL_GOOD:direction==="high-bad"?PAL_BAD:PAL_NEUTRAL;
+  PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
+}
+function paletteDescription(){
+  const direction=paletteDirection();
+  if(direction==="high-good")return {low:"Pior condição",high:"Melhor condição"};
+  if(direction==="high-bad")return {low:"Melhor condição",high:"Pior condição"};
+  return {low:"Menor valor",high:"Maior valor"};
+}
 const $=id=>document.getElementById(id);
 let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=null,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
@@ -1070,12 +1100,15 @@ function drawLegend(){
     el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));return;
   }
   if(!breaks.length){el.innerHTML='<p style="color:var(--mute)">Sem valores para classificar.</p>';return}
+  const desc=paletteDescription();
   if(method==="continuous"||breaks.length<3){
-    el.innerHTML=`<div class="grad"></div><div><span>${fmt(breaks[0])}</span><span>${fmt(breaks[breaks.length-1])}</span></div>`;return;
+    el.innerHTML=`<div class="grad"></div><div class="grad-labels"><span>${desc.low}: ${fmt(breaks[0])}</span><span>${desc.high}: ${fmt(breaks[breaks.length-1])}</span></div>`;
+    return;
   }
   const counts=[0,0,0,0,0];
   filtF.forEach(f=>{const v=getV(f);if(v!==null)counts[classOf(v)]++});
-  el.innerHTML=PAL.map((c,i)=>`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${c}"></i>${fmt(breaks[i])} – ${fmt(breaks[i+1])}<em>${counts[i]}</em></button>`).join("");
+  el.innerHTML=`<div class="legend-note"><span>${desc.low}</span><span>${desc.high}</span></div>`+
+    PAL.map((c,i)=>`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${c}"></i>${fmt(breaks[i])} – ${fmt(breaks[i+1])}<em>${counts[i]}</em></button>`).join("");
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
 }
 function toggleClass(i){activeClass=activeClass===i?null:i;layer.setStyle(style);drawLegend();drawChart();drawRank()}
