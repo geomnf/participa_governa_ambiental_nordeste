@@ -1124,7 +1124,7 @@ function select(f,zoom){
     ["Tipo de secretaria",p["Tipo Secretaria"]||"—"],["Imóvel da sede",p["Imóvel da Sede"]||"—"],
     ["CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022)],["IVClimatica",fmt(p.IVClimatica,2)],
     ["N_DESEN_SUSTEN",cVal("N_DESEN_SUSTEN")],["REG_TUR",cVal("REG_TUR")],
-    ["SEMIARIDO",cVal("SEMIARIDO")],["CAATINGA",cVal("CAATINGA")]
+    ["CAATINGA",cVal("CAATINGA")]
   ];
   $("pgrid").innerHTML=metaItems.map(([l,v])=>`<div class="mi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("");
 
