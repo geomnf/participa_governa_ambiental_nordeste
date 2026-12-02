@@ -544,14 +544,14 @@ const TERR_INDS=[
   {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER}
 ];
 
-/* Hierarquia: Indicador principal -> Temas daquele indicador -> Variáveis/quesitos do tema */
+/* Hierarquia: Indicador principal -> Temas sem repetição de rótulo -> Variáveis/quesitos */
 const MAIN_INDICATORS=[
   {
     id:"cta",
     label:"CTA · Capacidade técnico-administrativa",
     tag:"Bloco",
     themes:[
-      {id:"cta_geral",label:"Índice geral CTA",indicators:[BL.CTA]},
+      {id:"cta_geral",label:"Índice geral",indicators:[BL.CTA]},
       {id:"cta_rh_blk",label:"Recursos humanos",indicators:[BL.RH]},
       {id:"cta_instr_blk",label:"Instrumentos de gestão",indicators:[BL.INSTR]},
       {id:"cta_cof_blk",label:"Cofinanciamento e recursos",indicators:[BL.COF]},
@@ -559,11 +559,11 @@ const MAIN_INDICATORS=[
       {id:"cta_prog_blk",label:"Programas e projetos",indicators:[BL.PROG]},
       {id:"cta_fisc_blk",label:"Fiscalização ambiental",indicators:[BL.FISC]},
       {id:"cta_def_blk",label:"Defesa civil e riscos",indicators:[BL.DEF]},
-      {id:"qrh",label:"Recursos humanos e estrutura",indicators:BL.RH.qs},
-      {id:"qin",label:"Gestão, Planejamento e Legislação",indicators:BL.INSTR.qs},
-      {id:"qco",label:"Capacidade Orçamentária e Financeira",indicators:BL.COF.qs},
-      {id:"qfi",label:"Programas, projetos e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
-      {id:"qde",label:"Defesa civil e riscos",indicators:BL.DEF.qs}
+      {id:"qrh",label:"Quesitos · RH e estrutura",indicators:BL.RH.qs},
+      {id:"qin",label:"Quesitos · Gestão e legislação",indicators:BL.INSTR.qs},
+      {id:"qco",label:"Quesitos · Cofinanciamento",indicators:BL.COF.qs},
+      {id:"qfi",label:"Quesitos · Programas e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
+      {id:"qde",label:"Quesitos · Defesa civil e riscos",indicators:BL.DEF.qs}
     ]
   },
   {
@@ -571,11 +571,11 @@ const MAIN_INDICATORS=[
     label:"CPR · Capacidade político-relacional",
     tag:"Bloco",
     themes:[
-      {id:"cpr_geral",label:"Índice geral CPR",indicators:[BL.CPR]},
+      {id:"cpr_geral",label:"Índice geral",indicators:[BL.CPR]},
       {id:"cpr_part_blk",label:"Participação",indicators:[BL.PART]},
       {id:"cpr_coop_blk",label:"Cooperação",indicators:[BL.COOP]},
       {id:"cpr_art_blk",label:"Articulação",indicators:[BL.ART]},
-      {id:"qcp",label:"Participação social e articulação intermunicipal",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]}
+      {id:"qcp",label:"Quesitos · Participação, cooperação e articulação",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]}
     ]
   },
   {
@@ -583,8 +583,8 @@ const MAIN_INDICATORS=[
     label:"Território e contexto socioambiental",
     tag:"Contexto",
     themes:[
-      {id:"terr_ctx",label:"Contexto socioambiental e vulnerabilidade",indicators:TERR_INDS},
-      {id:"sec",label:"Secretaria e território",indicators:[
+      {id:"terr_ctx",label:"Vulnerabilidade e recorte socioambiental",indicators:TERR_INDS},
+      {id:"sec",label:"Secretaria e recorte institucional",indicators:[
         {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
         {label:"Imóvel da sede",cat:"Imóvel da Sede"},
         {label:"Estado (UF)",cat:"SIGLA_UF"}
@@ -731,6 +731,9 @@ function drawDims(){
   const wrap=$("subIndWrap"),selEl=$("subIndSelect");
   if(vars.length>1){
     wrap.classList.remove("hidden");
+    $("subIndLabel").textContent=activeTheme&&String(activeTheme.id).startsWith("q")
+      ?"Quesito do tema"
+      :"Variável / indicador do tema";
     selEl.innerHTML=vars.map((v,idx)=>`<option value="${idx}" ${v===ind?"selected":""}>${esc(v.label)}</option>`).join("");
     selEl.onchange=()=>{
       ind=vars[+selEl.value]||vars[0];
