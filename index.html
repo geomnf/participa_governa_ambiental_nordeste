@@ -523,50 +523,6 @@ body.rank-closed .sheet{right:14px}
     text-align: right;
   }
 
-  .report-analysis {
-  margin: 10px 0 3px;
-  padding: 9px 11px;
-  border-left: 3px solid #8aa9a3;
-  background: #f4f7f6 !important;
-  color: #40565a;
-  font-size: 8.5pt;
-  line-height: 1.55;
-  text-align: justify;
-}
-
-.report-analysis strong {
-  color: #143038;
-}
-
-.report-recommendations {
-  margin: 12px 0;
-  padding-left: 22px;
-}
-
-.report-recommendations li {
-  margin-bottom: 12px;
-  padding-left: 4px;
-  text-align: justify;
-  break-inside: avoid;
-}
-
-.report-recommendations li strong {
-  display: block;
-  color: #167c72;
-  margin-bottom: 3px;
-}
-
-.report-priority {
-  display: inline-block;
-  margin-bottom: 4px;
-  padding: 2px 6px;
-  background: #e8efed !important;
-  color: #31535a;
-  font-size: 7.5pt;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-  
   .report-details .sb {
     margin: 7px 0;
   }
@@ -1471,337 +1427,6 @@ $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)l
 
 const _expBtn = $("exportPdfBtn");
 
-/* =========================================================
-   ANÁLISE AUTOMÁTICA DOS RESULTADOS MUNICIPAIS
-   ========================================================= */
-
-// Retorna a pontuação percentual de um componente.
-function reportScore(f, block) {
-  const score = sv(f, block, "pct");
-  return score === null ? null : score;
-}
-
-// Analisa um componente a partir da pontuação e das respostas.
-function analyzeBlock(f, block, parentBlock = null) {
-  const score = reportScore(f, block);
-  const responses = (block.qs || []).map(q => ({
-    label: q.label,
-    value: catOf(f, q)
-  }));
-
-  const yes = responses.filter(x => x.value === "Sim").length;
-  const no = responses.filter(x => x.value === "Não").length;
-  const unknown = responses.filter(x =>
-    x.value === "Não sabe" || x.value === "Sem resposta"
-  ).length;
-
-  const missing = responses.filter(x =>
-    x.value === null || x.value === "—"
-  ).length;
-
-  let text = "";
-
-  if (score !== null) {
-    text += `O componente apresenta pontuação de ${fmt(score, 1)}% ` +
-      `em relação ao máximo previsto na metodologia. `;
-
-    if (parentBlock) {
-      const parentScore = reportScore(f, parentBlock);
-
-      if (parentScore !== null) {
-        const difference = score - parentScore;
-
-        if (difference > 0.05) {
-          text += `O resultado está ${fmt(Math.abs(difference), 1)} ` +
-            `pontos percentuais acima do índice geral da dimensão. `;
-        } else if (difference < -0.05) {
-          text += `O resultado está ${fmt(Math.abs(difference), 1)} ` +
-            `pontos percentuais abaixo do índice geral da dimensão. `;
-        } else {
-          text += `O resultado é próximo ao índice geral da dimensão. `;
-        }
-      }
-    }
-  } else {
-    text += "Não foi possível calcular a pontuação deste componente " +
-      "com os dados disponíveis. ";
-  }
-
-  if (responses.length) {
-    text += `Entre os ${responses.length} quesitos apresentados, ` +
-      `${yes} possuem resposta afirmativa e ${no} resposta negativa. `;
-
-    if (unknown) {
-      text += `${unknown} apresentam respostas classificadas como ` +
-        `"Não sabe" ou "Sem resposta". `;
-    }
-
-    if (missing) {
-      text += `${missing} quesitos não possuem informação identificada. `;
-    }
-
-    if (no > 0) {
-      const negativeItems = responses
-        .filter(x => x.value === "Não")
-        .map(x => x.label);
-
-      text += `As respostas negativas concentram-se em: ` +
-        `${negativeItems.join("; ")}. `;
-    }
-
-    if (yes === responses.length && responses.length > 0) {
-      text += "Todos os quesitos apresentam respostas afirmativas. ";
-    }
-  }
-
-  return text.trim();
-}
-
-
-// Analisa a dimensão geral a partir dos seus componentes.
-function analyzeAggregate(f, block, components) {
-  const score = reportScore(f, block);
-
-  const available = components
-    .map(b => ({
-      label: b.label,
-      score: reportScore(f, b)
-    }))
-    .filter(x => x.score !== null);
-
-  if (score === null && !available.length) {
-    return "Não há informações suficientes para produzir uma " +
-      "interpretação da dimensão.";
-  }
-
-  let text = score !== null
-    ? `A dimensão apresenta resultado de ${fmt(score, 1)}% ` +
-      "em relação ao máximo previsto na metodologia. "
-    : "O índice geral não pôde ser calculado com os dados disponíveis. ";
-
-  if (available.length) {
-    const ordered = [...available].sort((a, b) => a.score - b.score);
-    const lowest = ordered[0];
-    const highest = ordered[ordered.length - 1];
-
-    text += `Entre os componentes avaliados, "${highest.label}" ` +
-      `apresenta a maior pontuação (${fmt(highest.score, 1)}%), ` +
-      `enquanto "${lowest.label}" apresenta a menor ` +
-      `(${fmt(lowest.score, 1)}%). `;
-
-    if (available.length > 1) {
-      text += "Essa diferença permite identificar componentes " +
-        "com desempenhos distintos dentro da dimensão, " +
-        "orientando a definição de prioridades de gestão. ";
-    }
-  }
-
-  return text.trim();
-}
-
-
-// Análise descritiva do contexto territorial.
-function analyzeTerritory(f) {
-  const p = props(f);
-  const observations = [];
-
-  const population = val(f, "POP_2022");
-  const urban = val(f, "URBANA");
-  const rural = val(f, "RURAL");
-  const favela = val(f, "POP_FAVELA");
-  const climate = val(f, "IVClimatica");
-  const cad = val(f, "CADUNICO_Censo2022");
-  const fiscal = val(f, "DEP_FISC_UNIAO");
-
-  if (population !== null) {
-    observations.push(
-      `O município possui população de ${fmt(population, 0)} habitantes, ` +
-      "conforme o Censo Demográfico de 2022."
-    );
-  }
-
-  if (urban !== null && rural !== null) {
-    observations.push(
-      `A distribuição territorial da população registra ` +
-      `${pct(urban)} em área urbana e ${pct(rural)} em área rural.`
-    );
-  }
-
-  if (favela !== null) {
-    observations.push(
-      `${pct(favela)} da população reside em favelas, ` +
-      "indicador relevante para a análise das condições " +
-      "de infraestrutura e desigualdades territoriais."
-    );
-  }
-
-  if (climate !== null) {
-    observations.push(
-      `O Índice de Vulnerabilidade Climática apresenta valor ` +
-      `${fmt(climate, 2)}. Esse resultado deve ser interpretado ` +
-      "considerando a escala e os critérios de construção do indicador."
-    );
-  }
-
-  if (cad !== null) {
-    observations.push(
-      `${pct(cad)} da população está registrada no CADÚnico, ` +
-      "informação que contribui para contextualizar as condições " +
-      "de vulnerabilidade socioeconômica."
-    );
-  }
-
-  if (fiscal !== null) {
-    observations.push(
-      `A dependência fiscal de transferências da União corresponde ` +
-      `a ${pct(fiscal)}, aspecto relevante para a compreensão ` +
-      "das condições de financiamento da administração municipal."
-    );
-  }
-
-  if (!observations.length) {
-    return "Os dados disponíveis não permitem elaborar uma " +
-      "caracterização territorial suficientemente detalhada.";
-  }
-
-  return observations.join(" ");
-}
-
-
-// Recomendações associadas às respostas negativas.
-function buildRecommendations(f) {
-  const rules = [
-    {
-      block: BL.RH,
-      title: "Fortalecimento dos recursos humanos",
-      priority: "Estrutura administrativa",
-      text: "Avaliar a composição e a qualificação da equipe, " +
-        "promover formação continuada e estruturar mecanismos " +
-        "de valorização e continuidade dos profissionais."
-    },
-    {
-      block: BL.INSTR,
-      title: "Atualização dos instrumentos de gestão ambiental",
-      priority: "Planejamento e regulação",
-      text: "Priorizar a elaboração, atualização ou implementação " +
-        "dos instrumentos de política ambiental, planejamento " +
-        "territorial, saneamento e gestão de resíduos, conforme " +
-        "as lacunas identificadas."
-    },
-    {
-      block: BL.COF,
-      title: "Ampliação da capacidade de financiamento",
-      priority: "Orçamento e recursos",
-      text: "Aprimorar o planejamento orçamentário, identificar " +
-        "fontes de financiamento compatíveis com as atribuições " +
-        "municipais e fortalecer a capacidade de elaboração " +
-        "e submissão de projetos."
-    },
-    {
-      block: BL.OEM,
-      title: "Monitoramento e avaliação da gestão",
-      priority: "Gestão e execução",
-      text: "Instituir rotinas de monitoramento e avaliação, " +
-        "com metas, indicadores, responsáveis e periodicidade " +
-        "definida para acompanhar a execução das políticas."
-    },
-    {
-      block: BL.PROG,
-      title: "Continuidade de programas e projetos",
-      priority: "Implementação",
-      text: "Estruturar uma carteira de programas e projetos, " +
-        "com planejamento, cronograma, previsão orçamentária " +
-        "e mecanismos de acompanhamento e continuidade."
-    },
-    {
-      block: BL.FISC,
-      title: "Fortalecimento da fiscalização ambiental",
-      priority: "Fiscalização e controle",
-      text: "Avaliar a necessidade de estruturar equipe ou setor " +
-        "responsável, estabelecer procedimentos de fiscalização " +
-        "e definir critérios de regularidade e aplicação de medidas."
-    },
-    {
-      block: BL.DEF,
-      title: "Integração entre gestão ambiental e defesa civil",
-      priority: "Prevenção de riscos",
-      text: "Fortalecer a estrutura municipal de proteção e defesa " +
-        "civil, elaborar ou atualizar planos de contingência e " +
-        "incorporar a prevenção de riscos climáticos ao planejamento."
-    },
-    {
-      block: BL.PART,
-      title: "Fortalecimento da participação e do controle social",
-      priority: "Participação social",
-      text: "Promover o funcionamento regular do conselho ambiental, " +
-        "ampliar a participação da sociedade civil e assegurar " +
-        "que as pautas ambientais sejam incorporadas às deliberações."
-    },
-    {
-      block: BL.COOP,
-      title: "Ampliação da cooperação intermunicipal",
-      priority: "Cooperação federativa",
-      text: "Identificar oportunidades de cooperação com municípios " +
-        "vizinhos e avaliar a participação em consórcios públicos, " +
-        "convênios e arranjos compartilhados de gestão ambiental."
-    },
-    {
-      block: BL.ART,
-      title: "Aprimoramento da articulação intergovernamental",
-      priority: "Governança multinível",
-      text: "Estabelecer canais permanentes de articulação com " +
-        "secretarias municipais, órgãos estaduais e instituições " +
-        "federais, com definição de agendas e responsabilidades."
-    }
-  ];
-
-  const recommendations = [];
-  let totalMissing = 0;
-  let totalNegative = 0;
-
-  rules.forEach(rule => {
-    const qs = rule.block.qs || [];
-
-    const negatives = qs.filter(q => catOf(f, q) === "Não");
-    const missing = qs.filter(q => {
-      const v = catOf(f, q);
-      return v === null || v === "—" ||
-        v === "Não sabe" || v === "Sem resposta";
-    });
-
-    totalNegative += negatives.length;
-    totalMissing += missing.length;
-
-    if (negatives.length) {
-      recommendations.push({
-        ...rule,
-        evidence: negatives.map(q => q.label)
-      });
-    }
-  });
-
-  // As lacunas de informação são tratadas separadamente
-  // e não como evidência de inexistência de políticas.
-  if (totalMissing > 0) {
-    recommendations.push({
-      title: "Qualificação das informações institucionais",
-      priority: "Informação e transparência",
-      text: "Revisar os registros administrativos e instituir " +
-        "procedimentos periódicos de atualização das informações " +
-        "sobre estrutura, instrumentos, programas e ações ambientais.",
-      evidence: [
-        `${totalMissing} quesitos com informação ausente, "Não sabe" ou "Sem resposta"`
-      ]
-    });
-  }
-
-  return {
-    items: recommendations,
-    totalNegative,
-    totalMissing
-  };
-}
-  
 function buildMunicipalReport() {
   if (!sel) return;
 
@@ -1848,156 +1473,143 @@ function buildMunicipalReport() {
   `).join("");
 
   // Conteúdo detalhado
-  
-// Conteúdo detalhado e análises interpretativas
-const detailNodes = [...$("details").children];
+  const detailNodes = [...$("details").children];
 
-function decorateDetail(node, block, childBlocks = [], parentBlock = null) {
-  const clone = node.cloneNode(true);
+  const detailClones = detailNodes.map(node => {
+    const clone = node.cloneNode(true);
 
-  const allDetails = [
-    clone,
-    ...clone.querySelectorAll("details")
-  ];
+    clone.querySelectorAll("details").forEach(d => {
+      d.open = true;
+    });
 
-  allDetails.forEach((detail, i) => {
-    detail.open = true;
+    if (clone.tagName === "DETAILS") {
+      clone.open = true;
+    }
 
-    const currentBlock = i === 0 ? block : childBlocks[i - 1];
-
-    if (!currentBlock) return;
-
-    const analysis = document.createElement("p");
-    analysis.className = "report-analysis";
-
-    analysis.innerHTML =
-      "<strong>Análise dos resultados:</strong> ";
-
-    analysis.textContent =
-      "Análise dos resultados: " +
-      analyzeBlock(sel, currentBlock, parentBlock);
-
-    detail.appendChild(analysis);
+    return clone.outerHTML;
   });
 
-  return clone.outerHTML;
-}
+  const capacityHTML = detailClones.slice(0, 2).join("");
+  const territoryHTML = detailClones.slice(2, 3).join("");
+  const questionnaireHTML = detailClones.slice(3).join("");
 
+  // Montagem do relatório
+  report.innerHTML = `
+    <header class="report-header">
 
-// Capacidade técnico-administrativa
-const ctaHTML = decorateDetail(
-  detailNodes[0],
-  BL.CTA,
-  [BL.RH, BL.INSTR, BL.COF, BL.OEM]
-);
+      <div class="report-brand">
+        <img src="./logo-projeto.png" alt="Logo do projeto">
 
-// Capacidade político-relacional
-const cprHTML = decorateDetail(
-  detailNodes[1],
-  BL.CPR,
-  [BL.PART, BL.COOP, BL.ART]
-);
+        <div class="report-brand-text">
+          <strong>Participação e governança ambiental municipal</strong>
+          Territórios costeiros na região Nordeste do Brasil
+        </div>
+      </div>
 
-// Território e contexto
-const territoryClone = detailNodes[2].cloneNode(true);
-territoryClone.open = true;
+      <div class="report-kicker">
+        Relatório técnico municipal
+      </div>
 
-const territoryAnalysis = document.createElement("p");
-territoryAnalysis.className = "report-analysis";
-territoryAnalysis.textContent =
-  "Análise do contexto territorial: " + analyzeTerritory(sel);
+      <h1 class="report-title">
+        ${municipality} (${municipalityUF})
+      </h1>
 
-territoryClone.appendChild(territoryAnalysis);
+      <p class="report-subtitle">
+        Caracterização das capacidades institucionais,
+        participação social e governança ambiental
+      </p>
 
-const territoryHTML = territoryClone.outerHTML;
+    </header>
 
+    <section class="report-section">
 
-// Detalhamento individual dos quesitos
-const individualBlocks = [
-  BL.RH, BL.INSTR, BL.COF, BL.OEM, BL.PROG,
-  BL.FISC, BL.DEF, BL.PART, BL.COOP, BL.ART
-];
+      <h2>Identificação e caracterização municipal</h2>
 
-const questionnaireHTML = detailNodes
-  .slice(3)
-  .map((node, i) => decorateDetail(
-    node,
-    individualBlocks[i]
-  ))
-  .join("");
+      <p class="report-intro">
+        Este relatório apresenta a sistematização dos indicadores
+        de governança ambiental e capacidades institucionais
+        referentes ao município de ${municipality}, no estado
+        de ${municipalityUF}. São considerados aspectos
+        técnico-administrativos, político-relacionais e
+        características territoriais e socioambientais.
+      </p>
 
+      <table class="report-meta">
+        ${metaRows.join("")}
+      </table>
 
-// Recomendações derivadas dos resultados
-const recommendationData = buildRecommendations(sel);
+    </section>
 
-const recommendationsHTML = recommendationData.items.length
-  ? recommendationData.items.map((r, i) => `
-      <li>
-        <span class="report-priority">${esc(r.priority)}</span>
-        <strong>${i + 1}. ${esc(r.title)}</strong>
-        ${esc(r.text)}
-        <br>
-        <small>
-          <b>Elementos que fundamentam a recomendação:</b>
-          ${esc(r.evidence.join("; "))}
-        </small>
-      </li>
-    `).join("")
-  : `
-      <li>
-        Não foram identificadas respostas negativas ou lacunas
-        de informação nos quesitos considerados para esta
-        sistematização. Recomenda-se manter o acompanhamento
-        periódico dos indicadores e a atualização dos registros.
-      </li>
-    `;
-  
+    <section class="report-section">
+
+      <h2>Síntese dos indicadores</h2>
+
+      <p class="report-intro">
+        A síntese apresenta os resultados dos indicadores
+        gerais de capacidade técnico-administrativa e
+        capacidade político-relacional, acompanhados
+        de informações populacionais e do indicador
+        selecionado na plataforma.
+      </p>
+
+      <div class="report-kpis">
+        ${kpiHTML}
       </div>
 
     </section>
 
     <section class="report-section">
 
-<section class="report-section">
+      <h2>1. Capacidades institucionais</h2>
 
-  <h2>4. Análise integrada e recomendações ao poder público</h2>
+      <p class="report-intro">
+        Esta seção reúne os resultados referentes às dimensões
+        de capacidade técnico-administrativa (CTA) e capacidade
+        político-relacional (CPR), incluindo seus respectivos
+        componentes e resultados.
+      </p>
 
-  <p class="report-intro">
-    Com base nos resultados dos indicadores de capacidade
-    técnico-administrativa, capacidade político-relacional
-    e contexto territorial, são apresentadas recomendações
-    orientadas ao aprimoramento da gestão ambiental municipal.
-    Os encaminhamentos abaixo consideram as respostas
-    negativas e as lacunas de informação identificadas
-    nos quesitos avaliados.
-  </p>
+      <div class="report-details">
+        ${capacityHTML}
+      </div>
 
-  <div class="report-note">
-    Foram identificadas
-    <strong>${recommendationData.totalNegative}</strong>
-    respostas negativas e
-    <strong>${recommendationData.totalMissing}</strong>
-    quesitos com informação ausente, "Não sabe" ou
-    "Sem resposta". Esses resultados fundamentam a
-    identificação de prioridades, sem pressupor que
-    a ausência de registro represente necessariamente
-    a inexistência de uma ação ou estrutura.
-  </div>
+    </section>
 
-  <ol class="report-recommendations">
-    ${recommendationsHTML}
-  </ol>
+    <section class="report-section">
 
-  <p class="report-intro">
-    As recomendações devem ser consideradas como subsídios
-    ao planejamento municipal e precisam ser avaliadas
-    pelas equipes responsáveis, considerando as competências
-    legais, as condições administrativas, a disponibilidade
-    orçamentária e as especificidades territoriais.
-  </p>
+      <h2>2. Território e contexto socioambiental</h2>
 
-</section>
-        
+      <p class="report-intro">
+        São apresentados indicadores demográficos,
+        socioeconômicos, ambientais e institucionais
+        utilizados para caracterizar o contexto municipal.
+      </p>
+
+      <div class="report-details">
+        ${territoryHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
+      <h2>3. Detalhamento dos quesitos</h2>
+
+      <p class="report-intro">
+        Esta seção apresenta os resultados dos quesitos
+        que compõem as dimensões de governança ambiental,
+        permitindo examinar os componentes específicos
+        considerados na avaliação municipal.
+      </p>
+
+      <div class="report-details">
+        ${questionnaireHTML}
+      </div>
+
+    </section>
+
+    <section class="report-section">
+
       <h2>4. Considerações metodológicas</h2>
 
       <div class="report-note">
