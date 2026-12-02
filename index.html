@@ -1114,7 +1114,7 @@ function select(f,zoom){
   $("heroKpis").innerHTML=`
     <div class="hk accent"><small>Capacidade técnico-administrativa (CTA)</small><b>${esc(sc(f,BL.CTA))}</b><div class="meter"><i style="width:${ctaPct}%"></i></div></div>
     <div class="hk accent"><small>Capacidade político-relacional (CPR)</small><b>${esc(sc(f,BL.CPR))}</b><div class="meter"><i style="width:${cprPct}%"></i></div></div>
-    <div class="hk"><small>População (POP_2022)</small><b>${esc(fmt(p.POP_2022,0))}</b></div>
+    <div class="hk"><small>População (2022)</small><b>${esc(fmt(p.POP_2022,0))}</b></div>
     <div class="hk"><small>${esc(ind?ind.label:"Indicador selecionado")}</small><b>${esc(valText(f))}</b></div>
   `;
 
@@ -1133,26 +1133,26 @@ function select(f,zoom){
   const sub=(b,l)=>`<details open>${head(b)}${l.map(x=>R(x.label,sc(f,x))).join("")}</details>`;
   const blk=b=>`<details>${head(b)}${b.qs.map(q=>R(q.label,catOf(f,q)?TG(catOf(f,q)):"—")).join("")}</details>`;
   const terrBlock=`<details><summary><span>Território e contexto socioambiental</span></summary>`+
-    R("População total (POP_2022)",fmt(p.POP_2022,0))+
-    R("População em área urbana (URBANA)",pct(p.URBANA))+
-    R("População em área rural (RURAL)",pct(p.RURAL))+
-    R("População residente em favelas (POP_FAVELA)",pct(p.POP_FAVELA))+
-    R("População branca (BRANCO)",pct(p.BRANCO))+
-    R("População negra (NEGRO)",pct(p.NEGRO))+
-    R("População amarela (AMARELO)",pct(p.AMARELO))+
-    R("População indígena (INDIGENA)",pct(p.INDIGENA))+
-    R("População quilombola (QUILOMBOLA)",pct(p.QUILOMBOLA))+
-    R("Taxa de alfabetização (T_ALFA)",pct(p.T_ALFA))+
-    R("CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022))+
+    R("População total (2022)",fmt(p.POP_2022,0))+
+    R("População em área urbana",pct(p.URBANA))+
+    R("População em área rural",pct(p.RURAL))+
+    R("População residente em favelas",pct(p.POP_FAVELA))+
+    R("População branca",pct(p.BRANCO))+
+    R("População negra",pct(p.NEGRO))+
+    R("População amarela",pct(p.AMARELO))+
+    R("População indígena",pct(p.INDIGENA))+
+    R("População quilombola",pct(p.QUILOMBOLA))+
+    R("Taxa de alfabetização",pct(p.T_ALFA))+
+    R("% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022))+
     R("Dependência fiscal de transferências da União",pct(p.DEP_FISC_UNIAO))+
     R("Capacidade de pagamento (CAPAG)",esc(cVal("CAPAG")))+
-    R("Unidades de conservação existentes (UCONS)",pct(p.UCONS))+
-    R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
-    R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
-    R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
-    R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
-    R("Defesa civil · municípios prioritários (MUN_PRIORIT)",esc(cVal("MUN_PRIORIT")))+
+    R("Unidades de conservação existentes",pct(p.UCONS))+
+    R("Índice de Vulnerabilidade Climática",fmt(p.IVClimatica,2))+
+    R("Nível de desenvolvimento sustentável",esc(cVal("N_DESEN_SUSTEN")))+
+    R("Região turística",esc(cVal("REG_TUR")))+
+    R("Semiárido",esc(cVal("SEMIARIDO")))+
+    R("Caatinga",esc(cVal("CAATINGA")))+
+    R("Defesa civil · municípios prioritários",esc(cVal("MUN_PRIORIT")))+
     R("Defesa civil · não prioritários < 100 mil hab.",esc(cVal("MUN_NAO_PRIORIT_100K")))+
     `</details>`;
   $("details").innerHTML=sub(BL.CTA,[BL.RH,BL.INSTR,BL.COF,BL.OEM])+sub(BL.CPR,[BL.PART,BL.COOP,BL.ART])+terrBlock+[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF,BL.PART,BL.COOP,BL.ART].map(blk).join("");
