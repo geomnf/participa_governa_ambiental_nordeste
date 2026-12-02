@@ -1,6 +1,6 @@
 # Capacidades Institucionais para a Gestão Ambiental Costeira (Nordeste)
 
-Este projeto publica o arquivo `PART_GOVER_AMBIENTAL.geojson` como um painel web interativo (WebGIS) usando Leaflet, Chart.js e OpenStreetMap/Google Satélite.
+Este projeto consiste em um painel web interativo (WebGIS) usando Leaflet, Chart.js e OpenStreetMap/Google Satélite.
 
 > **Origem dos dados:** Os dados apresentados neste painel são resultados obtidos no projeto **"PARTICIPAÇÃO E GOVERNANÇA AMBIENTAL MUNICIPAL: territórios costeiros"**, vinculado à Coordenação Geral do Centro de Estudos de Cultura, Identidade e Memória (Cecim), da Diretoria de Pesquisas Sociais, da Fundação Joaquim Nabuco Fundaj), coordenado por **Beatriz Mesquita Pedrosa Ferreira** (Dipes/Cecim) e **Verônica Soares Fernandes** (Dipes/Cecim). O projeto foi aprovado pela resolução do Conselho Diretor (Condir) N° 432, de 28 de outubro de 2021.
 >
@@ -14,7 +14,7 @@ Este projeto publica o arquivo `PART_GOVER_AMBIENTAL.geojson` como um painel web
 ## Como publicar
 1. Acesse o repositório `participa_governa_ambiental_nordeste` no GitHub (`https://github.com/SEU-USUARIO/participa_governa_ambiental_nordeste`).
 2. Deixe o repositório como **Public** (ou verifique as condições do seu plano/organização para GitHub Pages privado).
-3. Envie `index.html`, `PART_GOVER_AMBIENTAL.geojson` e `repositorio.html` para a raiz do repositório. Todos os arquivos precisam ficar no mesmo nível.
+3. Envie `index.html`, `Consolidado.geojson` e `repositorio.html` para a raiz do repositório. Todos os arquivos precisam ficar no mesmo nível.
 4. No repositório, abra **Settings → Pages**.
 5. Em **Build and deployment**, selecione **Deploy from a branch**.
 6. Em **Branch**, selecione `main` e a pasta `/ (root)`; clique em **Save**.
@@ -27,6 +27,18 @@ Este projeto publica o arquivo `PART_GOVER_AMBIENTAL.geojson` como um painel web
 - Visualização por pontuação (%), pontos absolutos e percentuais de respostas (*Não*, *Não sabe* e *Sem resposta*).
 - Painel lateral com distribuição estatística, ranking dinâmico e ficha detalhada de cada município.
 - Exportação dos municípios filtrados em CSV, alternância de mapa-base (OpenStreetMap / Google Satélite) e tema claro/escuro.
+
+## Equipe
+
+Coordenação: Beatriz Mesquita Pedrosa Ferreira e Verônica Soares Fernandes
+Pesquisadores: Edneida Rabêlo Cavalcanti (Fundaj) · Maira Egito Alves de Lima (IFAL) · Simone Ferreira Teixeira (UPE) · Larissa Rodrigues de Menezes (Fundaj) · Murilo Noli da Fonseca (Fundaj)
+Design: Murilo Noli da Fonseca
+
+Citação
+FONSECA, Murilo Noli et al. Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil. Versão 5. DOI: . Recife: Cecim/Cedist/DIPES, 2026. Disponível em: https://geomnf.github.io/participa_governa_ambiental_nordeste/index.html.
+
+Responsabilidade
+Projeto "Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil" (Cecim, Cedist/Fundaj). Contato: ambiental@fundaj.gov.br
 
 ## Observações
 - O painel carrega bibliotecas externas (Leaflet, Chart.js e fontes) e mapas-base via internet; é necessária conexão ativa.
