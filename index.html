@@ -215,7 +215,7 @@ body.rank-closed .sheet{right:14px}
   body.rank-closed .leaflet-control-attribution{margin-right:10px!important}
 }
 
-  @media(min-width:901px){
+@media(min-width:901px){
   .top .brand{
     flex:0 0 var(--side-w);
     width:var(--side-w);
@@ -398,24 +398,33 @@ body.rank-closed .sheet{right:14px}
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
-            <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
+      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
       <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
     </div>
 
-    <!-- Bloco Indicador acima de Tema -->
+    <!-- 1. Indicador -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
     </div>
 
-    <!-- Bloco Tema: exibe apenas os temas do indicador selecionado -->
+    <!-- 2. Tema -->
     <div class="sec">
       <div class="sec-h"><h3>Tema</h3><span id="dimHint"></span></div>
       <div class="chips" id="dims"></div>
+    </div>
+
+    <!-- 3. Detalhamento / Quesitos do tema -->
+    <div class="sec hidden" id="detailSec">
+      <div class="sec-h"><h3>Detalhamento</h3><span id="detailHint"></span></div>
+      <div class="seg" id="detailMode">
+        <button type="button" data-m="block" class="on">Índice do tema</button>
+        <button type="button" data-m="qs">Quesitos</button>
+      </div>
       <div id="subIndWrap" class="sub-vars hidden">
-        <span class="lab" id="subIndLabel">Variável / quesito do tema</span>
-        <select id="subIndSelect" aria-label="Variável ou quesito do tema"></select>
+        <span class="lab" id="subIndLabel">Escolha o quesito ou variável</span>
+        <select id="subIndSelect" aria-label="Quesito ou variável do tema"></select>
       </div>
     </div>
 
@@ -516,22 +525,100 @@ const REG_TUR_ORDER=["Município turístico","Município com oferta turística c
 const SUSTEN_ORDER=["Baixo","Médio"];
 const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,dict:YN,order:YNO,colors:YNC}});
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
+
 const BL={
-CTA:S("CTA · Capacidade técnico-administrativa","CTA"),CPR:S("CPR · Capacidade político-relacional","CPR"),
-RH:S("Recursos humanos","CTA_RH"),INSTR:S("Instrumentos de gestão","CTA_INSTR"),COF:S("Cofinanciamento e recursos","CTA_COF"),OEM:S("Operacionalização e execução","CTA_OEM"),
-PROG:S("Programas e projetos","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
-FISC:S("Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
-DEF:S("Defesa civil e gestão de riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
-PART:S("Participação","CPR_Participa"),COOP:S("Cooperação","CPR_Coopera"),ART:S("Articulação","CPR_Articula")};
-BL.RH.qs=QS("TFT=Equipe técnica (TFT)|SERV_CONC=Servidores concursados|FORM_AMB=Formação em área ambiental|PLANO_CAR=Plano de carreira|EXP_PREV_AMB=Experiência prévia em gestão ambiental|FORM_COMPL=Formação complementar");
-BL.INSTR.qs=QS("POLITICA_MA=Política municipal de meio ambiente|PLANO_DIR=Plano diretor|USO_SOLO=Lei de uso e ocupação do solo|FUNDO_MUN_MA=Fundo municipal de meio ambiente|LICENC_AMB=Licenciamento ambiental|SANEA_BAS=Saneamento básico|RES_SOLID=Resíduos sólidos|GERCO=Gerenciamento costeiro (GERCO)");
-BL.COF.qs=QS("RECUR_PROPR=Recursos próprios|FUND_NAC_MA=Fundo Nacional de Meio Ambiente|CAPT_ESTRA=Captação estratégica de recursos|ROYA_PETR=Royalties de petróleo|ICMS_AMB_MUN=ICMS ambiental municipal|ICMS_ECOL=ICMS ecológico");
-BL.PROG.qs=QS("PROG_PROJ_VIG=Programas/projetos vigentes|PROG_PROJ_VIG_V1=Programas/projetos vigentes (V1)|PROG_PROJ_VIG_V2=Programas/projetos vigentes (V2)|ATIV_ACOES=Atividades e ações");
-BL.FISC.qs=QS("FISC_AMB=Fiscalização ambiental|ST_FISC_PROP=Setor de fiscalização próprio|REGUL_FREQ=Fiscalização regular e frequente|PENALIDADES=Aplicação de penalidades");
-BL.DEF.qs=QS("DEF_CIV_ESTRU=Estrutura de defesa civil|PLAN_DEF_CIV=Plano de defesa civil|PREV_DESAS_CLIM=Prevenção de desastres climáticos|PLA_CONT_ORLA=Plano de contingência da orla|PREV_AGUA_ENCH=Prevenção de enchentes|SUBM_PROJ_CAPT=Submissão de projetos para captação|ST_PROP_SECRET=Setor próprio na secretaria|PROGRM_CONTINU=Programas contínuos|AUTON_GEST_AGUA=Autonomia na gestão da água|MEC_MONITOR=Mecanismos de monitoramento");
-BL.PART.qs=QS("CONSEL_AMB_ATV=Conselho de meio ambiente ativo|CONSEL_AMB=Conselho de meio ambiente|PAUT_AMB_CONSEL=Pauta ambiental no conselho");
-BL.COOP.qs=QS("CONV_GEST_AGUA=Convênio de gestão da água|CONS_PUBLICO=Consórcio público|OUTRO_MUN_AMB=Cooperação com outros municípios");
-BL.ART.qs=QS("ARTICULA_SECRE_MUN=Articulação com secretarias municipais|ARTICULA_SECRE_EST=Articulação com secretarias estaduais|ARTICULA_SECRE_FEDERAL=Articulação com órgãos federais");
+  CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
+  CPR:S("CPR · Capacidade político-relacional","CPR"),
+  RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
+  INSTR:S("1.2 Instrumentos de Gestão, Planejamento e Legislação","CTA_INSTR"),
+  COF:S("1.3 Capacidade Orçamentária e Financeira (Recursos)","CTA_COF"),
+  OEM:S("1.4 Operacionalização e execução (geral)","CTA_OEM"),
+  PROG:S("Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
+  FISC:S("Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
+  DEF:S("Defesa civil, clima e monitoramento","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
+  PART:S("2.1 Participação Social e Controle Democrático","CPR_Participa"),
+  COOP:S("2.2 Cooperação Intermunicipal e Arranjos Associativos","CPR_Coopera"),
+  ART:S("2.3 Articulação Intergovernamental e Governança Multinível","CPR_Articula")
+};
+
+/* 1.1 Recursos humanos e estrutura */
+BL.RH.qs=QS(
+  "TFT=Total Força Trabalho|"+
+  "SERV_CONC=Servidores Concursados|"+
+  "FORM_AMB=Formação Ambiental|"+
+  "PLANO_CAR=Plano de Carreira|"+
+  "EXP_PREV_AMB=Exp. Prévia Gestão Ambiental|"+
+  "FORM_COMPL=Formação Complementar"
+);
+
+/* 1.2 Instrumentos de Gestão, Planejamento e Legislação */
+BL.INSTR.qs=QS(
+  "POLITICA_MA=Política de Meio Ambiente|"+
+  "PLANO_DIR=Plano Diretor|"+
+  "USO_SOLO=Uso e ocupação do solo|"+
+  "FUNDO_MUN_MA=Fundo Municipal de MA|"+
+  "LICENC_AMB=Licenciamento Ambiental|"+
+  "SANEA_BAS=Saneamento Básico|"+
+  "RES_SOLID=Resíduos Sólidos|"+
+  "GERCO=GERCO Costeiro"
+);
+
+/* 1.3 Capacidade Orçamentária e Financeira (Recursos) */
+BL.COF.qs=QS(
+  "RECUR_PROPR=Recurso próprio|"+
+  "FUND_NAC_MA=Fundo Nacional MA|"+
+  "CAPT_ESTRA=Captação Estrangeira|"+
+  "ROYA_PETR=Royalties de petróleo|"+
+  "ICMS_AMB_MUN=ICMS ambiental municipal|"+
+  "ICMS_ECOL=Recebe ICMS Ecológico"
+);
+
+/* 1.4 Operacionalização, Execução e Monitoramento (subdividido em 3 temas com quesitos) */
+BL.PROG.qs=QS(
+  "PROG_PROJ_VIG=Programas e Projetos em Vigência|"+
+  "PROG_PROJ_VIG_V1=Detalhamento Programa/Projeto 1|"+
+  "PROG_PROJ_VIG_V2=Detalhamento Programa/Projeto 2|"+
+  "ATIV_ACOES=Principais Atividades/Ações Desempenhadas"
+);
+BL.FISC.qs=QS(
+  "FISC_AMB=Realiza Fiscalização Ambiental|"+
+  "ST_FISC_PROP=Setor Próprio de Fiscalização|"+
+  "REGUL_FREQ=Regularidade/Frequência|"+
+  "PENALIDADES=Penalidades Definidas"
+);
+BL.DEF.qs=QS(
+  "DEF_CIV_ESTRU=Defesa Civil Estruturada?|"+
+  "PLAN_DEF_CIV=Plano de Defesa Civil?|"+
+  "PREV_DESAS_CLIM=Prevenção Desastres & Clima?|"+
+  "PLA_CONT_ORLA=Plano Contingência Orla?|"+
+  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas?|"+
+  "SUBM_PROJ_CAPT=Submissão de projetos captação?|"+
+  "ST_PROP_SECRET=Setor próprio de projetos na secretaria?|"+
+  "PROGRM_CONTINU=Programas em continuidade/ativos|"+
+  "AUTON_GEST_AGUA=Grau de autonomia na gestão de águas|"+
+  "MEC_MONITOR=Mecanismos de Monitoramento/Avaliação Formal"
+);
+
+/* 2.1 Participação Social e Controle Democrático */
+BL.PART.qs=QS(
+  "CONSEL_AMB_ATV=Conselhos Ambientais Ativos|"+
+  "CONSEL_AMB=Conselho Ambiental no Município?|"+
+  "PAUT_AMB_CONSEL=Pautas Ambientais Tratadas no Conselho"
+);
+
+/* 2.2 Cooperação Intermunicipal e Arranjos Associativos */
+BL.COOP.qs=QS(
+  "CONV_GEST_AGUA=Convênio Gestão de Águas|"+
+  "CONS_PUBLICO=Inserido em Consórcio Público|"+
+  "OUTRO_MUN_AMB=Outros municípios as atividades relativas às questões ambientais são tratadas"
+);
+
+/* 2.3 Articulação Intergovernamental e Governança Multinível */
+BL.ART.qs=QS(
+  "ARTICULA_SECRE_MUN=Articulação com Secretarias Municipais|"+
+  "ARTICULA_SECRE_EST=Articulação com Órgãos Estaduais|"+
+  "ARTICULA_SECRE_FEDERAL=Articulação com Ministérios Federais"
+);
 
 const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 const TERR_INDS=[
@@ -544,38 +631,32 @@ const TERR_INDS=[
   {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER}
 ];
 
-/* Hierarquia: Indicador principal -> Temas daquele indicador -> Variáveis/quesitos do tema */
+/* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
 const MAIN_INDICATORS=[
   {
     id:"cta",
-    label:"CTA · Capacidade técnico-administrativa",
-    tag:"Bloco",
+    label:"1. Capacidade Técnico-Administrativa",
+    tag:"CTA",
     themes:[
-      {id:"cta_geral",label:"Índice geral CTA",indicators:[BL.CTA]},
-      {id:"cta_rh_blk",label:"Recursos humanos",indicators:[BL.RH]},
-      {id:"cta_instr_blk",label:"Instrumentos de gestão",indicators:[BL.INSTR]},
-      {id:"cta_cof_blk",label:"Cofinanciamento e recursos",indicators:[BL.COF]},
-      {id:"cta_oem_blk",label:"Operacionalização e execução",indicators:[BL.OEM]},
-      {id:"cta_prog_blk",label:"Programas e projetos",indicators:[BL.PROG]},
-      {id:"cta_fisc_blk",label:"Fiscalização ambiental",indicators:[BL.FISC]},
-      {id:"cta_def_blk",label:"Defesa civil e riscos",indicators:[BL.DEF]},
-      {id:"qrh",label:"Recursos humanos e estrutura",indicators:BL.RH.qs},
-      {id:"qin",label:"Gestão, Planejamento e Legislação",indicators:BL.INSTR.qs},
-      {id:"qco",label:"Capacidade Orçamentária e Financeira",indicators:BL.COF.qs},
-      {id:"qfi",label:"Programas, projetos e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
-      {id:"qde",label:"Defesa civil e riscos",indicators:BL.DEF.qs}
+      {id:"cta_geral",label:"Índice geral (CTA)",block:BL.CTA},
+      {id:"cta_rh",label:"1.1 Recursos humanos e estrutura",block:BL.RH,qs:BL.RH.qs},
+      {id:"cta_instr",label:"1.2 Instrumentos de Gestão, Planejamento e Legislação",block:BL.INSTR,qs:BL.INSTR.qs},
+      {id:"cta_cof",label:"1.3 Capacidade Orçamentária e Financeira (Recursos)",block:BL.COF,qs:BL.COF.qs},
+      {id:"cta_oem",label:"1.4 Operacionalização e execução (geral)",block:BL.OEM},
+      {id:"cta_prog",label:"1.4 Programas, projetos e execução",block:BL.PROG,qs:BL.PROG.qs},
+      {id:"cta_fisc",label:"1.4 Fiscalização ambiental",block:BL.FISC,qs:BL.FISC.qs},
+      {id:"cta_def",label:"1.4 Defesa civil, clima e monitoramento",block:BL.DEF,qs:BL.DEF.qs}
     ]
   },
   {
     id:"cpr",
-    label:"CPR · Capacidade político-relacional",
-    tag:"Bloco",
+    label:"2. Capacidade Político-Relacional",
+    tag:"CPR",
     themes:[
-      {id:"cpr_geral",label:"Índice geral CPR",indicators:[BL.CPR]},
-      {id:"cpr_part_blk",label:"Participação",indicators:[BL.PART]},
-      {id:"cpr_coop_blk",label:"Cooperação",indicators:[BL.COOP]},
-      {id:"cpr_art_blk",label:"Articulação",indicators:[BL.ART]},
-      {id:"qcp",label:"Participação social e articulação intermunicipal",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]}
+      {id:"cpr_geral",label:"Índice geral (CPR)",block:BL.CPR},
+      {id:"cpr_part",label:"2.1 Participação Social e Controle Democrático",block:BL.PART,qs:BL.PART.qs},
+      {id:"cpr_coop",label:"2.2 Cooperação Intermunicipal e Arranjos Associativos",block:BL.COOP,qs:BL.COOP.qs},
+      {id:"cpr_art",label:"2.3 Articulação Intergovernamental e Governança Multinível",block:BL.ART,qs:BL.ART.qs}
     ]
   },
   {
@@ -583,8 +664,8 @@ const MAIN_INDICATORS=[
     label:"Território e contexto socioambiental",
     tag:"Contexto",
     themes:[
-      {id:"terr_ctx",label:"Contexto socioambiental e vulnerabilidade",indicators:TERR_INDS},
-      {id:"sec",label:"Secretaria e território",indicators:[
+      {id:"terr_ctx",label:"Vulnerabilidade e recortes",qs:TERR_INDS},
+      {id:"sec",label:"Secretaria e sede",qs:[
         {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
         {label:"Imóvel da sede",cat:"Imóvel da Sede"},
         {label:"Estado (UF)",cat:"SIGLA_UF"}
@@ -600,7 +681,7 @@ const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCas
 let NODATA="#2d434a";const PG=["#e8f5ee","#b3e0cf","#6fc2ad","#2f9488","#125c66"],PW=["#f6e7c1","#f1be78","#e5865a","#c4503f","#7e2b3c"];let PAL=PG;
 function setPal(){PAL=measure==="pct"||measure==="pts"?PG:PW;PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c))}
 const $=id=>document.getElementById(id);
-let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],ind=null,measure="pct",method="quantile",
+let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=null,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
@@ -667,8 +748,9 @@ const avg=a=>{const v=a.filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,
 
 let KEYS=new Set();
 const has=i=>i.cat?KEYS.has(i.cat):i.val?KEYS.has(i.val):[i.f.pts,i.f.sim,i.f.nao].some(k=>KEYS.has(k));
-const themeIndicators=t=>t?t.indicators.filter(has):[];
-const availableThemesFor=m=>!m?[]:m.themes.filter(t=>themeIndicators(t).length);
+const themeBlock=t=>t&&t.block&&has(t.block)?t.block:null;
+const themeQs=t=>t&&Array.isArray(t.qs)?t.qs.filter(has):[];
+const availableThemesFor=m=>!m?[]:m.themes.filter(t=>themeBlock(t)||themeQs(t).length);
 const availableMainIndicators=()=>MAIN_INDICATORS.filter(m=>availableThemesFor(m).length);
 
 function sv(f,i,m){
@@ -686,12 +768,32 @@ const catOf=(f,i)=>{const r=props(f)[i.cat];if(r==null)return null;const t=Strin
 const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
 const valText=f=>isCat()?(catOf(f,ind)||"Sem informação"):fmtInd(getV(f),ind);
 
-/* ---------- controles: Indicador -> Tema filtrado -> Variável ---------- */
+/* ---------- controles: 1. Indicador -> 2. Tema -> 3. Detalhamento ---------- */
 function syncMapControlsVisibility(){
   const cat=isCat(),single=isSingle(ind);
   $("measureBox").classList.toggle("hidden",cat||single);
   $("methodBox").classList.toggle("hidden",cat);
   $("measureNote").classList.toggle("hidden",cat||single);
+}
+
+function resolveActiveIndicator(){
+  const blk=themeBlock(activeTheme);
+  const qs=themeQs(activeTheme);
+  if(blk&&qs.length){
+    if(detailMode==="qs"){
+      if(!qs.includes(ind))ind=qs[0];
+    }else{
+      ind=blk;
+    }
+  }else if(blk){
+    detailMode="block";
+    ind=blk;
+  }else if(qs.length){
+    detailMode="qs";
+    if(!qs.includes(ind))ind=qs[0];
+  }else{
+    ind=null;
+  }
 }
 
 function drawInds(){
@@ -703,10 +805,8 @@ function drawInds(){
     const chosen=list[+b.dataset.i];
     if(!chosen)return;
     mainInd=chosen;
-    const themes=availableThemesFor(mainInd);
-    activeTheme=themes[0]||null;
-    const vars=themeIndicators(activeTheme);
-    ind=vars[0]||null;
+    activeTheme=availableThemesFor(mainInd)[0]||null;
+    detailMode="block";
     activeClass=null;
     drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
@@ -721,19 +821,52 @@ function drawDims(){
     const chosen=themes[+b.dataset.t];
     if(!chosen)return;
     activeTheme=chosen;
-    const vars=themeIndicators(activeTheme);
-    if(!vars.includes(ind))ind=vars[0]||null;
     activeClass=null;
     drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
 
-  const vars=themeIndicators(activeTheme);
-  const wrap=$("subIndWrap"),selEl=$("subIndSelect");
-  if(vars.length>1){
+  resolveActiveIndicator();
+  drawDetail();
+}
+
+function drawDetail(){
+  const blk=themeBlock(activeTheme);
+  const qs=themeQs(activeTheme);
+  const sec=$("detailSec"),modeBox=$("detailMode"),wrap=$("subIndWrap"),selEl=$("subIndSelect");
+
+  if((!blk&&!qs.length)||(blk&&!qs.length)){
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+
+  const hasBoth=!!(blk&&qs.length);
+  modeBox.classList.toggle("hidden",!hasBoth);
+  $("detailHint").textContent=hasBoth
+    ?(detailMode==="block"?"Pontuação agregada":qs.length+" quesitos")
+    :(qs.length+" variáveis");
+
+  if(hasBoth){
+    [...modeBox.children].forEach(b=>b.classList.toggle("on",b.dataset.m===detailMode));
+    modeBox.onclick=e=>{
+      const b=e.target.closest("button");
+      if(!b)return;
+      detailMode=b.dataset.m;
+      activeClass=null;
+      resolveActiveIndicator();
+      drawDetail();syncMeasure();syncMapControlsVisibility();refresh();
+    };
+  }
+
+  if(detailMode==="qs"&&qs.length){
     wrap.classList.remove("hidden");
-    selEl.innerHTML=vars.map((v,idx)=>`<option value="${idx}" ${v===ind?"selected":""}>${esc(v.label)}</option>`).join("");
+    wrap.style.marginTop=hasBoth?"11px":"0";
+    wrap.style.paddingTop=hasBoth?"10px":"0";
+    wrap.style.borderTop=hasBoth?"1px dashed var(--line)":"0";
+    $("subIndLabel").textContent=blk?"Pergunta / quesito do tema":"Variável do tema";
+    selEl.innerHTML=qs.map((q,idx)=>`<option value="${idx}" ${q===ind?"selected":""}>${esc(q.label)}</option>`).join("");
     selEl.onchange=()=>{
-      ind=vars[+selEl.value]||vars[0];
+      ind=qs[+selEl.value]||qs[0];
       activeClass=null;
       syncMeasure();syncMapControlsVisibility();refresh();
     };
@@ -926,7 +1059,6 @@ function select(f,zoom){
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
     `</details>`;
@@ -942,7 +1074,6 @@ const FILT_IDS=["fUF","fRGINT","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   fRGINT:"Reg. intermediária",
-  
   fSEMI:"Semiárido",
   fCAAT:"Caatinga",
   fMUN:"Município"
@@ -1115,10 +1246,8 @@ async function load(){
     filtF=[...allF];
     const availMain=availableMainIndicators();
     mainInd=availMain[0]||MAIN_INDICATORS[0];
-    const availThemes=availableThemesFor(mainInd);
-    activeTheme=availThemes[0]||null;
-    const vars=themeIndicators(activeTheme);
-    ind=vars[0]||null;
+    activeTheme=availableThemesFor(mainInd)[0]||null;
+    detailMode="block";
     fillFilters();drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
