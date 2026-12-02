@@ -1122,9 +1122,9 @@ function select(f,zoom){
     ["UF",uf(f)||"—"],["Região intermediária",p.NM_RGINT||"—"],["Região imediata",p.NM_RGI||"—"],
     ["Área (km²)",fmt(p.AREA_KM2,1)],
     ["Tipo de secretaria",p["Tipo Secretaria"]||"—"],["Imóvel da sede",p["Imóvel da Sede"]||"—"],
-    ["CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022)],["IVClimatica",fmt(p.IVClimatica,2)],
-    ["N_DESEN_SUSTEN",cVal("N_DESEN_SUSTEN")],["REG_TUR",cVal("REG_TUR")],
-    ["SEMIARIDO",cVal("SEMIARIDO")], ["CAATINGA",cVal("CAATINGA")]
+    ["% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022)],["Índice de Vulnerábilidade Climática",fmt(p.IVClimatica,2)],
+    ["Nível de desenvolvimento sustentável",cVal("N_DESEN_SUSTEN")],["Região Turística",cVal("REG_TUR")],
+    ["Semiárido",cVal("SEMIARIDO")], ["Caatinga",cVal("CAATINGA")]
   ];
   $("pgrid").innerHTML=metaItems.map(([l,v])=>`<div class="mi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join("");
 
