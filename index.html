@@ -532,10 +532,10 @@ const BL={
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
   INSTR:S("1.2 Instrumentos de Gestão, Planejamento e Legislação","CTA_INSTR"),
   COF:S("1.3 Capacidade Orçamentária e Financeira (Recursos)","CTA_COF"),
-  OEM:S("1.4 Operacionalização e execução (geral)","CTA_OEM"),
-  PROG:S("Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
-  FISC:S("Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
-  DEF:S("Defesa civil, clima e monitoramento","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
+  OEM:S("1.4 Operacionalização, execução e monitoramento","CTA_OEM"),
+  PROG:S("1.4 Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
+  FISC:S("1.4 Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
+  DEF:S("1.4 Defesa civil, clima e orla","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
   PART:S("2.1 Participação Social e Controle Democrático","CPR_Participa"),
   COOP:S("2.2 Cooperação Intermunicipal e Arranjos Associativos","CPR_Coopera"),
   ART:S("2.3 Articulação Intergovernamental e Governança Multinível","CPR_Articula")
@@ -551,7 +551,7 @@ BL.RH.qs=QS(
   "FORM_COMPL=Formação Complementar"
 );
 
-/* 1.2 Instrumentos de Gestão, Planejamento e Legislação */
+/* 1.2 Instrumentos de Gestão, Planejamento e Legislação (+ autonomia na gestão de águas) */
 BL.INSTR.qs=QS(
   "POLITICA_MA=Política de Meio Ambiente|"+
   "PLANO_DIR=Plano Diretor|"+
@@ -560,43 +560,51 @@ BL.INSTR.qs=QS(
   "LICENC_AMB=Licenciamento Ambiental|"+
   "SANEA_BAS=Saneamento Básico|"+
   "RES_SOLID=Resíduos Sólidos|"+
-  "GERCO=GERCO Costeiro"
+  "GERCO=GERCO Costeiro|"+
+  "AUTON_GEST_AGUA=Grau de autonomia na gestão de águas"
 );
 
-/* 1.3 Capacidade Orçamentária e Financeira (Recursos) */
+/* 1.3 Capacidade Orçamentária e Financeira (+ submissão e setor próprio de projetos para captação) */
 BL.COF.qs=QS(
   "RECUR_PROPR=Recurso próprio|"+
   "FUND_NAC_MA=Fundo Nacional MA|"+
   "CAPT_ESTRA=Captação Estrangeira|"+
   "ROYA_PETR=Royalties de petróleo|"+
   "ICMS_AMB_MUN=ICMS ambiental municipal|"+
-  "ICMS_ECOL=Recebe ICMS Ecológico"
+  "ICMS_ECOL=Recebe ICMS Ecológico|"+
+  "SUBM_PROJ_CAPT=Submissão de projetos captação?|"+
+  "ST_PROP_SECRET=Setor próprio de projetos na secretaria?"
 );
 
-/* 1.4 Operacionalização, Execução e Monitoramento (subdividido em 3 temas com quesitos) */
+/* 1.4 Operacionalização, execução e monitoramento (monitoramento/avaliação formal) */
+BL.OEM.qs=QS(
+  "MEC_MONITOR=Mecanismos de Monitoramento/Avaliação Formal"
+);
+
+/* 1.4 Programas, projetos e execução (+ programas em continuidade/ativos) */
 BL.PROG.qs=QS(
   "PROG_PROJ_VIG=Programas e Projetos em Vigência|"+
   "PROG_PROJ_VIG_V1=Detalhamento Programa/Projeto 1|"+
   "PROG_PROJ_VIG_V2=Detalhamento Programa/Projeto 2|"+
+  "PROGRM_CONTINU=Programas em continuidade/ativos|"+
   "ATIV_ACOES=Principais Atividades/Ações Desempenhadas"
 );
+
+/* 1.4 Fiscalização ambiental */
 BL.FISC.qs=QS(
   "FISC_AMB=Realiza Fiscalização Ambiental|"+
   "ST_FISC_PROP=Setor Próprio de Fiscalização|"+
   "REGUL_FREQ=Regularidade/Frequência|"+
   "PENALIDADES=Penalidades Definidas"
 );
+
+/* 1.4 Defesa civil, clima e orla (enxuto nos quesitos de defesa civil e prevenção) */
 BL.DEF.qs=QS(
   "DEF_CIV_ESTRU=Defesa Civil Estruturada?|"+
   "PLAN_DEF_CIV=Plano de Defesa Civil?|"+
   "PREV_DESAS_CLIM=Prevenção Desastres & Clima?|"+
   "PLA_CONT_ORLA=Plano Contingência Orla?|"+
-  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas?|"+
-  "SUBM_PROJ_CAPT=Submissão de projetos captação?|"+
-  "ST_PROP_SECRET=Setor próprio de projetos na secretaria?|"+
-  "PROGRM_CONTINU=Programas em continuidade/ativos|"+
-  "AUTON_GEST_AGUA=Grau de autonomia na gestão de águas|"+
-  "MEC_MONITOR=Mecanismos de Monitoramento/Avaliação Formal"
+  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas?"
 );
 
 /* 2.1 Participação Social e Controle Democrático */
@@ -642,10 +650,10 @@ const MAIN_INDICATORS=[
       {id:"cta_rh",label:"1.1 Recursos humanos e estrutura",block:BL.RH,qs:BL.RH.qs},
       {id:"cta_instr",label:"1.2 Instrumentos de Gestão, Planejamento e Legislação",block:BL.INSTR,qs:BL.INSTR.qs},
       {id:"cta_cof",label:"1.3 Capacidade Orçamentária e Financeira (Recursos)",block:BL.COF,qs:BL.COF.qs},
-      {id:"cta_oem",label:"1.4 Operacionalização e execução (geral)",block:BL.OEM},
+      {id:"cta_oem",label:"1.4 Operacionalização, execução e monitoramento",block:BL.OEM,qs:BL.OEM.qs},
       {id:"cta_prog",label:"1.4 Programas, projetos e execução",block:BL.PROG,qs:BL.PROG.qs},
       {id:"cta_fisc",label:"1.4 Fiscalização ambiental",block:BL.FISC,qs:BL.FISC.qs},
-      {id:"cta_def",label:"1.4 Defesa civil, clima e monitoramento",block:BL.DEF,qs:BL.DEF.qs}
+      {id:"cta_def",label:"1.4 Defesa civil, clima e orla",block:BL.DEF,qs:BL.DEF.qs}
     ]
   },
   {
