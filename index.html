@@ -517,7 +517,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./PART_GOVER_AMBIENTAL.geojson";
+const GEOJSON_URL="./Consolidado.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -530,58 +530,58 @@ const BL={
   CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
   CPR:S("CPR · Capacidade político-relacional","CPR"),
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
-  INSTR:S("1.2 Gestão, Planejamento e Legislação","CTA_INSTR"),
-  COF:S("1.3 Capacidade Orçamentária e Financeira","CTA_COF"),
+  INSTR:S("1.2 Instrumentos de Gestão, Planejamento e Legislação","CTA_INSTR"),
+  COF:S("1.3 Capacidade Orçamentária e Financeira (Recursos)","CTA_COF"),
   OEM:S("1.4 Operacionalização, execução e monitoramento","CTA_OEM"),
-  PROG:S("1.4 Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Sim",nao:"Não",ns:"Não sabe",sr:"Sem resposta"}),
-  FISC:S("1.4 Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Sim",nao:"Não_1",ns:"Não sabe_1",sr:"Sem resposta_1"}),
-  DEF:S("1.4 Defesa civil, clima e orla","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Sim_1",nao:"Não_2",ns:"Não sabe_2",sr:"Sem resposta_2"}),
+  PROG:S("1.4 Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
+  FISC:S("1.4 Fiscalização ambiental","FISC",{pts:"Pontos_1",max:"Máximo_1",sim:"Pontos%",nao:"Não%_1",ns:"Não sabe%_1",sr:"Sem resposta%_1"}),
+  DEF:S("1.4 Defesa civil e prevenção a riscos","DEF",{pts:"Pontos_2",max:"Máximo_2",sim:"Pontos%_1",nao:"Não%_2",ns:"Não sabe%_2",sr:"Sem resposta%_2"}),
   PART:S("2.1 Participação Social e Controle Democrático","CPR_Participa"),
   COOP:S("2.2 Cooperação Intermunicipal e Arranjos Associativos","CPR_Coopera"),
   ART:S("2.3 Articulação Intergovernamental e Governança Multinível","CPR_Articula")
 };
 
-/* Recursos humanos e estrutura */
+/* 1.1 Recursos humanos e estrutura */
 BL.RH.qs=QS(
-  "TFT=Total Força Trabalho existente|"+
+  "TFT=Total Força Trabalho|"+
   "SERV_CONC=Servidores Concursados|"+
-  "FORM_AMB=Servidores com Formação Ambiental|"+
+  "FORM_AMB=Formação Ambiental|"+
   "PLANO_CAR=Plano de Carreira|"+
-  "EXP_PREV_AMB=Exp. Prévia Gestão Ambiental do Gestor|"+
-  "FORM_COMPL=Formação Complementar do Gestor"
+  "EXP_PREV_AMB=Exp. Prévia Gestão Ambiental|"+
+  "FORM_COMPL=Formação Complementar"
 );
 
-/* Gestão, Planejamento e Legislação (+ autonomia na gestão de águas) */
+/* 1.2 Instrumentos de Gestão, Planejamento e Legislação */
 BL.INSTR.qs=QS(
-  "POLITICA_MA=Política Municipal de Meio Ambiente|"+
-  "PLANO_DIR=Plano Diretor Municipal|"+
+  "POLITICA_MA=Política de Meio Ambiente|"+
+  "PLANO_DIR=Plano Diretor|"+
   "USO_SOLO=Uso e ocupação do solo|"+
-  "FUNDO_MUN_MA=Fundo Municipal de Meio Ambiente|"+
+  "FUNDO_MUN_MA=Fundo Municipal de MA|"+
   "LICENC_AMB=Licenciamento Ambiental|"+
-  "SANEA_BAS=Plano de Saneamento Básico|"+
-  "RES_SOLID=Plano de Resíduos Sólidos|"+
+  "SANEA_BAS=Saneamento Básico|"+
+  "RES_SOLID=Resíduos Sólidos|"+
   "GERCO=GERCO Costeiro|"+
   "AUTON_GEST_AGUA=Grau de autonomia na gestão de águas"
 );
 
-/* Capacidade Orçamentária e Financeira (+ submissão e setor próprio de projetos para captação) */
+/* 1.3 Capacidade Orçamentária e Financeira (Recursos) */
 BL.COF.qs=QS(
   "RECUR_PROPR=Recurso próprio|"+
-  "FUND_NAC_MA=Fundo Nacional de Meio Ambiente|"+
+  "FUND_NAC_MA=Fundo Nacional MA|"+
   "CAPT_ESTRA=Captação Estrangeira|"+
   "ROYA_PETR=Royalties de petróleo|"+
   "ICMS_AMB_MUN=ICMS ambiental municipal|"+
   "ICMS_ECOL=Recebe ICMS Ecológico|"+
-  "SUBM_PROJ_CAPT=Submissão de projetos captação|"+
-  "ST_PROP_SECRET=Setor próprio de projetos na secretaria"
+  "SUBM_PROJ_CAPT=Submissão de projetos captação?|"+
+  "ST_PROP_SECRET=Setor próprio de projetos na secretaria?"
 );
 
-/* Operacionalização, execução e monitoramento (monitoramento/avaliação formal) */
+/* 1.4 Operacionalização, execução e monitoramento */
 BL.OEM.qs=QS(
   "MEC_MONITOR=Mecanismos de Monitoramento/Avaliação Formal"
 );
 
-/* Programas, projetos e execução (+ programas em continuidade/ativos) */
+/* 1.4 Programas, projetos e execução */
 BL.PROG.qs=QS(
   "PROG_PROJ_VIG=Programas e Projetos em Vigência|"+
   "PROG_PROJ_VIG_V1=Detalhamento Programa/Projeto 1|"+
@@ -590,7 +590,7 @@ BL.PROG.qs=QS(
   "ATIV_ACOES=Principais Atividades/Ações Desempenhadas"
 );
 
-/* Fiscalização ambiental */
+/* 1.4 Fiscalização ambiental */
 BL.FISC.qs=QS(
   "FISC_AMB=Realiza Fiscalização Ambiental|"+
   "ST_FISC_PROP=Setor Próprio de Fiscalização|"+
@@ -598,30 +598,30 @@ BL.FISC.qs=QS(
   "PENALIDADES=Penalidades Definidas"
 );
 
-/* Defesa civil e gestão de riscos (enxuto nos quesitos de defesa civil e prevenção) */
+/* 1.4 Defesa civil e prevenção a riscos */
 BL.DEF.qs=QS(
-  "DEF_CIV_ESTRU=Defesa Civil Estruturada|"+
-  "PLAN_DEF_CIV=Plano de Defesa Civil|"+
-  "PREV_DESAS_CLIM=Prevenção Desastres & Clima|"+
-  "PLA_CONT_ORLA=Plano Contingência Orla|"+
-  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas"
+  "DEF_CIV_ESTRU=Defesa Civil Estruturada?|"+
+  "PLAN_DEF_CIV=Plano de Defesa Civil?|"+
+  "PREV_DESAS_CLIM=Prevenção Desastres & Clima?|"+
+  "PLA_CONT_ORLA=Plano Contingência Orla?|"+
+  "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas?"
 );
 
-/* Participação Social e Controle Democrático */
+/* 2.1 Participação Social e Controle Democrático */
 BL.PART.qs=QS(
   "CONSEL_AMB_ATV=Conselhos Ambientais Ativos|"+
-  "CONSEL_AMB=Conselho Ambiental no Município|"+
+  "CONSEL_AMB=Conselho Ambiental no Município?|"+
   "PAUT_AMB_CONSEL=Pautas Ambientais Tratadas no Conselho"
 );
 
-/* Cooperação Intermunicipal e Arranjos Associativos */
+/* 2.2 Cooperação Intermunicipal e Arranjos Associativos */
 BL.COOP.qs=QS(
   "CONV_GEST_AGUA=Convênio Gestão de Águas|"+
   "CONS_PUBLICO=Inserido em Consórcio Público|"+
   "OUTRO_MUN_AMB=Outros municípios as atividades relativas às questões ambientais são tratadas"
 );
 
-/* Articulação Intergovernamental e Governança Multinível */
+/* 2.3 Articulação Intergovernamental e Governança Multinível */
 BL.ART.qs=QS(
   "ARTICULA_SECRE_MUN=Articulação com Secretarias Municipais|"+
   "ARTICULA_SECRE_EST=Articulação com Órgãos Estaduais|"+
@@ -629,14 +629,44 @@ BL.ART.qs=QS(
 );
 
 const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
-const TERR_INDS=[
-  {label:"Índice de Vulnerabilidade Climática",val:"IVClimatica",unit:"idx",dec:2},
-  {label:"População (2022)",val:"POP_2022",unit:"hab",dec:0},
-  {label:"% de pessoas no CADÚnico",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
+
+/* Variáveis de Território e contexto socioambiental organizadas por temas */
+const TERR_ENV_INDS=[
+  {label:"Índice de Vulnerabilidade Climática (IVClimatica)",val:"IVClimatica",unit:"idx",dec:2},
+  {label:"Unidades de conservação existentes (UCONS)",val:"UCONS",unit:"pct",dec:2},
+  {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
-  {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER},
-  {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER}
+  {label:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER}
+];
+
+const TERR_DEMO_INDS=[
+  {label:"População total (POP_2022)",val:"POP_2022",unit:"hab",dec:0},
+  {label:"População em área urbana (URBANA)",val:"URBANA",unit:"pct",dec:2},
+  {label:"População em área rural (RURAL)",val:"RURAL",unit:"pct",dec:2},
+  {label:"População residente em favelas (POP_FAVELA)",val:"POP_FAVELA",unit:"pct",dec:2},
+  {label:"População branca (BRANCO)",val:"BRANCO",unit:"pct",dec:2},
+  {label:"População negra (NEGRO)",val:"NEGRO",unit:"pct",dec:2},
+  {label:"População amarela (AMARELO)",val:"AMARELO",unit:"pct",dec:2},
+  {label:"População indígena (INDIGENA)",val:"INDIGENA",unit:"pct",dec:2},
+  {label:"População quilombola (QUILOMBOLA)",val:"QUILOMBOLA",unit:"pct",dec:2}
+];
+
+const TERR_SOCIO_INDS=[
+  {label:"Taxa de alfabetização (T_ALFA)",val:"T_ALFA",unit:"pct",dec:2},
+  {label:"CADÚnico Censo 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
+  {label:"Dependência fiscal de transferências da União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2}
+];
+
+const TERR_DEF_INDS=[
+  {label:"Capacidade em proteção e defesa civil (municípios prioritários)",cat:"MUN_PRIORIT"},
+  {label:"Capacidade em proteção e defesa civil (não prioritários < 100 mil hab.)",cat:"MUN_NAO_PRIORIT_100K"}
+];
+
+const TERR_INST_INDS=[
+  {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
+  {label:"Imóvel da sede",cat:"Imóvel da Sede"},
+  {label:"Estado (UF)",cat:"SIGLA_UF"}
 ];
 
 /* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
@@ -647,13 +677,13 @@ const MAIN_INDICATORS=[
     tag:"CTA",
     themes:[
       {id:"cta_geral",label:"Índice geral (CTA)",block:BL.CTA},
-      {id:"cta_rh",label:"Recursos humanos e estrutura",block:BL.RH,qs:BL.RH.qs},
-      {id:"cta_instr",label:"Gestão, Planejamento e Legislação",block:BL.INSTR,qs:BL.INSTR.qs},
-      {id:"cta_cof",label:"Capacidade Orçamentária e Financeira",block:BL.COF,qs:BL.COF.qs},
-      {id:"cta_oem",label:"Operacionalização, execução e monitoramento",block:BL.OEM,qs:BL.OEM.qs},
-      {id:"cta_prog",label:"Programas, projetos e execução",block:BL.PROG,qs:BL.PROG.qs},
-      {id:"cta_fisc",label:"Fiscalização ambiental",block:BL.FISC,qs:BL.FISC.qs},
-      {id:"cta_def",label:"Defesa civil e gestão de riscos",block:BL.DEF,qs:BL.DEF.qs}
+      {id:"cta_rh",label:"1.1 Recursos humanos e estrutura",block:BL.RH,qs:BL.RH.qs},
+      {id:"cta_instr",label:"1.2 Instrumentos de Gestão, Planejamento e Legislação",block:BL.INSTR,qs:BL.INSTR.qs},
+      {id:"cta_cof",label:"1.3 Capacidade Orçamentária e Financeira (Recursos)",block:BL.COF,qs:BL.COF.qs},
+      {id:"cta_oem",label:"1.4 Operacionalização, execução e monitoramento",block:BL.OEM,qs:BL.OEM.qs},
+      {id:"cta_prog",label:"1.4 Programas, projetos e execução",block:BL.PROG,qs:BL.PROG.qs},
+      {id:"cta_fisc",label:"1.4 Fiscalização ambiental",block:BL.FISC,qs:BL.FISC.qs},
+      {id:"cta_def",label:"1.4 Defesa civil e prevenção a riscos",block:BL.DEF,qs:BL.DEF.qs}
     ]
   },
   {
@@ -662,9 +692,9 @@ const MAIN_INDICATORS=[
     tag:"CPR",
     themes:[
       {id:"cpr_geral",label:"Índice geral (CPR)",block:BL.CPR},
-      {id:"cpr_part",label:"Participação Social e Controle Democrático",block:BL.PART,qs:BL.PART.qs},
-      {id:"cpr_coop",label:"Cooperação Intermunicipal e Arranjos Associativos",block:BL.COOP,qs:BL.COOP.qs},
-      {id:"cpr_art",label:"Articulação Intergovernamental e Governança Multinível",block:BL.ART,qs:BL.ART.qs}
+      {id:"cpr_part",label:"2.1 Participação Social e Controle Democrático",block:BL.PART,qs:BL.PART.qs},
+      {id:"cpr_coop",label:"2.2 Cooperação Intermunicipal e Arranjos Associativos",block:BL.COOP,qs:BL.COOP.qs},
+      {id:"cpr_art",label:"2.3 Articulação Intergovernamental e Governança Multinível",block:BL.ART,qs:BL.ART.qs}
     ]
   },
   {
@@ -672,17 +702,23 @@ const MAIN_INDICATORS=[
     label:"Território e contexto socioambiental",
     tag:"Contexto",
     themes:[
-      {id:"terr_ctx",label:"Vulnerabilidade e recortes",qs:TERR_INDS},
-      {id:"sec",label:"Secretaria e sede",qs:[
-        {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
-        {label:"Imóvel da sede",cat:"Imóvel da Sede"},
-        {label:"Estado (UF)",cat:"SIGLA_UF"}
-      ]}
+      {id:"terr_env",label:"Vulnerabilidade e meio ambiente",qs:TERR_ENV_INDS},
+      {id:"terr_demo",label:"Demografia e perfil racial/territorial",qs:TERR_DEMO_INDS},
+      {id:"terr_socio",label:"Educação, renda e finanças",qs:TERR_SOCIO_INDS},
+      {id:"terr_def",label:"Proteção e defesa civil (classificação)",qs:TERR_DEF_INDS},
+      {id:"sec",label:"Secretaria e sede",qs:TERR_INST_INDS}
     ]
   }
 ];
 
-const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest","Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR","CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN","fid"];
+const META=[
+  "Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest",
+  "Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR",
+  "CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN",
+  "UCONS","BRANCO","NEGRO","AMARELO","INDIGENA","QUILOMBOLA","POP_FAVELA",
+  "URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO",
+  "fid"
+];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
 
@@ -1037,7 +1073,8 @@ function select(f,zoom){
   sel=f;const p=props(f);
   $("sCode").textContent=name(f);
   $("sCat").textContent=[uf(f),p.NM_RGINT,p.NM_RGI,code(f)].filter(Boolean).join(" · ");
-  const cVal=k=>catOf(f,TERR_INDS.find(x=>x.cat===k)||{cat:k})||"—";
+  const allTerrCat=[...TERR_ENV_INDS,...TERR_DEF_INDS,...TERR_INST_INDS];
+  const cVal=k=>catOf(f,allTerrCat.find(x=>x.cat===k)||{cat:k})||"—";
   const ctaPct=pctNum(f,BL.CTA),cprPct=pctNum(f,BL.CPR);
 
   $("heroKpis").innerHTML=`
@@ -1062,15 +1099,28 @@ function select(f,zoom){
   const sub=(b,l)=>`<details open>${head(b)}${l.map(x=>R(x.label,sc(f,x))).join("")}</details>`;
   const blk=b=>`<details>${head(b)}${b.qs.map(q=>R(q.label,catOf(f,q)?TG(catOf(f,q)):"—")).join("")}</details>`;
   const terrBlock=`<details><summary><span>Território e contexto socioambiental</span></summary>`+
-    R("População (POP_2022)",fmt(p.POP_2022,0))+
+    R("População total (POP_2022)",fmt(p.POP_2022,0))+
+    R("População em área urbana (URBANA)",pct(p.URBANA))+
+    R("População em área rural (RURAL)",pct(p.RURAL))+
+    R("População residente em favelas (POP_FAVELA)",pct(p.POP_FAVELA))+
+    R("População branca (BRANCO)",pct(p.BRANCO))+
+    R("População negra (NEGRO)",pct(p.NEGRO))+
+    R("População amarela (AMARELO)",pct(p.AMARELO))+
+    R("População indígena (INDIGENA)",pct(p.INDIGENA))+
+    R("População quilombola (QUILOMBOLA)",pct(p.QUILOMBOLA))+
+    R("Taxa de alfabetização (T_ALFA)",pct(p.T_ALFA))+
     R("CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022))+
+    R("Dependência fiscal de transferências da União",pct(p.DEP_FISC_UNIAO))+
+    R("Unidades de conservação existentes (UCONS)",pct(p.UCONS))+
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
+    R("Defesa civil · municípios prioritários (MUN_PRIORIT)",esc(cVal("MUN_PRIORIT")))+
+    R("Defesa civil · não prioritários < 100 mil hab.",esc(cVal("MUN_NAO_PRIORIT_100K")))+
     `</details>`;
-  $("details").innerHTML=sub(BL.CTA,[BL.RH,BL.INSTR,BL.COF,BL.OEM])+sub(BL.CPR,[BL.PART,BL.COOP,BL.ART])+terrBlock+[BL.RH,BL.INSTR,BL.COF,BL.PROG,BL.FISC,BL.DEF,BL.PART,BL.COOP,BL.ART].map(blk).join("");
+  $("details").innerHTML=sub(BL.CTA,[BL.RH,BL.INSTR,BL.COF,BL.OEM])+sub(BL.CPR,[BL.PART,BL.COOP,BL.ART])+terrBlock+[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF,BL.PART,BL.COOP,BL.ART].map(blk).join("");
   $("sheet").classList.add("open");
   if(layer){layer.setStyle(style);layer.eachLayer(l=>{if(l.feature===f){l.bringToFront();if(zoom)map.flyToBounds(l.getBounds(),{padding:[80,80],maxZoom:16,duration:.9})}})}
   drawRank();
@@ -1225,7 +1275,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="PART_GOVER_AMBIENTAL_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
