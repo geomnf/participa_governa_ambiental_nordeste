@@ -541,12 +541,13 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado.geojson";
+const GEOJSON_URL="./Consolidado2.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
 const REG_TUR_ORDER=["Município turístico","Município com oferta turística complementar","Município de apoio ao turismo","Não"];
 const SUSTEN_ORDER=["Baixo","Médio"];
+const CAPAG_ORDER=["A","B","C","D","n.d.","n.e"];
 const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,dict:YN,order:YNO,colors:YNC}});
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 
@@ -677,9 +678,10 @@ const TERR_DEMO_INDS=[
 ];
 
 const TERR_SOCIO_INDS=[
-  {label:"Taxa de alfabetização",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
-  {label:"% de pessoas no CADÚnico",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
-  {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2}
+  {label:"Taxa de alfabetização (T_ALFA)",short:"Taxa alfabetização",val:"T_ALFA",unit:"pct",dec:2},
+  {label:"CADÚnico Censo 2022",short:"CADÚnico 2022",val:"CADUNICO_Censo2022",unit:"pct",dec:2},
+  {label:"Dependência fiscal de transferências da União",short:"Dep. fiscal União",val:"DEP_FISC_UNIAO",unit:"pct",dec:2},
+  {label:"Capacidade de pagamento (CAPAG)",short:"CAPAG",cat:"CAPAG",order:CAPAG_ORDER}
 ];
 
 const TERR_DEF_INDS=[
@@ -748,7 +750,7 @@ const META=[
   "Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR",
   "CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN",
   "UCONS","BRANCO","NEGRO","AMARELO","INDIGENA","QUILOMBOLA","POP_FAVELA",
-  "URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO",
+  "URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO","CAPAG",
   "fid"
 ];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
@@ -1143,6 +1145,7 @@ function select(f,zoom){
     R("Taxa de alfabetização (T_ALFA)",pct(p.T_ALFA))+
     R("CADÚnico Censo 2022",pct(p.CADUNICO_Censo2022))+
     R("Dependência fiscal de transferências da União",pct(p.DEP_FISC_UNIAO))+
+    R("Capacidade de pagamento (CAPAG)",esc(cVal("CAPAG")))+
     R("Unidades de conservação existentes (UCONS)",pct(p.UCONS))+
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
@@ -1514,7 +1517,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado2_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
