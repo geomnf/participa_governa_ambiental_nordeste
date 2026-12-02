@@ -215,7 +215,7 @@ body.rank-closed .sheet{right:14px}
   body.rank-closed .leaflet-control-attribution{margin-right:10px!important}
 }
 
-  @media(min-width:901px){
+@media(min-width:901px){
   .top .brand{
     flex:0 0 var(--side-w);
     width:var(--side-w);
@@ -398,24 +398,33 @@ body.rank-closed .sheet{right:14px}
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Região Geográfica Intermediária</span><select id="fRGINT" aria-label="Região intermediária"></select>
-            <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
+      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
       <span class="lab">Caatinga</span><select id="fCAAT" aria-label="Caatinga"></select>
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
     </div>
 
-    <!-- Bloco Indicador acima de Tema -->
+    <!-- 1. Indicador -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
     </div>
 
-    <!-- Bloco Tema: exibe apenas os temas do indicador selecionado -->
+    <!-- 2. Tema (apenas temas únicos) -->
     <div class="sec">
       <div class="sec-h"><h3>Tema</h3><span id="dimHint"></span></div>
       <div class="chips" id="dims"></div>
+    </div>
+
+    <!-- 3. Detalhamento / Quesitos do tema -->
+    <div class="sec hidden" id="detailSec">
+      <div class="sec-h"><h3>Detalhamento</h3><span id="detailHint"></span></div>
+      <div class="seg" id="detailMode">
+        <button type="button" data-m="block" class="on">Índice do tema</button>
+        <button type="button" data-m="qs">Quesitos</button>
+      </div>
       <div id="subIndWrap" class="sub-vars hidden">
-        <span class="lab" id="subIndLabel">Variável / quesito do tema</span>
-        <select id="subIndSelect" aria-label="Variável ou quesito do tema"></select>
+        <span class="lab" id="subIndLabel">Escolha o quesito ou variável</span>
+        <select id="subIndSelect" aria-label="Quesito ou variável do tema"></select>
       </div>
     </div>
 
@@ -544,26 +553,21 @@ const TERR_INDS=[
   {label:"Nível de desenvolvimento sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER}
 ];
 
-/* Hierarquia: Indicador principal -> Temas sem repetição de rótulo -> Variáveis/quesitos */
+/* Hierarquia em 3 níveis: Indicador -> Tema único -> Detalhamento (Índice do tema | Quesitos) */
 const MAIN_INDICATORS=[
   {
     id:"cta",
     label:"CTA · Capacidade técnico-administrativa",
     tag:"Bloco",
     themes:[
-      {id:"cta_geral",label:"Índice geral",indicators:[BL.CTA]},
-      {id:"cta_rh_blk",label:"Recursos humanos",indicators:[BL.RH]},
-      {id:"cta_instr_blk",label:"Instrumentos de gestão",indicators:[BL.INSTR]},
-      {id:"cta_cof_blk",label:"Cofinanciamento e recursos",indicators:[BL.COF]},
-      {id:"cta_oem_blk",label:"Operacionalização e execução",indicators:[BL.OEM]},
-      {id:"cta_prog_blk",label:"Programas e projetos",indicators:[BL.PROG]},
-      {id:"cta_fisc_blk",label:"Fiscalização ambiental",indicators:[BL.FISC]},
-      {id:"cta_def_blk",label:"Defesa civil e riscos",indicators:[BL.DEF]},
-      {id:"qrh",label:"Quesitos · RH e estrutura",indicators:BL.RH.qs},
-      {id:"qin",label:"Quesitos · Gestão e legislação",indicators:BL.INSTR.qs},
-      {id:"qco",label:"Quesitos · Cofinanciamento",indicators:BL.COF.qs},
-      {id:"qfi",label:"Quesitos · Programas e fiscalização",indicators:[...BL.PROG.qs,...BL.FISC.qs]},
-      {id:"qde",label:"Quesitos · Defesa civil e riscos",indicators:BL.DEF.qs}
+      {id:"cta_geral",label:"Índice geral",block:BL.CTA},
+      {id:"cta_rh",label:"Recursos humanos",block:BL.RH,qs:BL.RH.qs},
+      {id:"cta_instr",label:"Instrumentos de gestão",block:BL.INSTR,qs:BL.INSTR.qs},
+      {id:"cta_cof",label:"Cofinanciamento e recursos",block:BL.COF,qs:BL.COF.qs},
+      {id:"cta_oem",label:"Operacionalização e execução",block:BL.OEM},
+      {id:"cta_prog",label:"Programas e projetos",block:BL.PROG,qs:BL.PROG.qs},
+      {id:"cta_fisc",label:"Fiscalização ambiental",block:BL.FISC,qs:BL.FISC.qs},
+      {id:"cta_def",label:"Defesa civil e riscos",block:BL.DEF,qs:BL.DEF.qs}
     ]
   },
   {
@@ -571,11 +575,10 @@ const MAIN_INDICATORS=[
     label:"CPR · Capacidade político-relacional",
     tag:"Bloco",
     themes:[
-      {id:"cpr_geral",label:"Índice geral",indicators:[BL.CPR]},
-      {id:"cpr_part_blk",label:"Participação",indicators:[BL.PART]},
-      {id:"cpr_coop_blk",label:"Cooperação",indicators:[BL.COOP]},
-      {id:"cpr_art_blk",label:"Articulação",indicators:[BL.ART]},
-      {id:"qcp",label:"Quesitos · Participação, cooperação e articulação",indicators:[...BL.PART.qs,...BL.COOP.qs,...BL.ART.qs]}
+      {id:"cpr_geral",label:"Índice geral",block:BL.CPR},
+      {id:"cpr_part",label:"Participação",block:BL.PART,qs:BL.PART.qs},
+      {id:"cpr_coop",label:"Cooperação",block:BL.COOP,qs:BL.COOP.qs},
+      {id:"cpr_art",label:"Articulação",block:BL.ART,qs:BL.ART.qs}
     ]
   },
   {
@@ -583,8 +586,8 @@ const MAIN_INDICATORS=[
     label:"Território e contexto socioambiental",
     tag:"Contexto",
     themes:[
-      {id:"terr_ctx",label:"Vulnerabilidade e recorte socioambiental",indicators:TERR_INDS},
-      {id:"sec",label:"Secretaria e recorte institucional",indicators:[
+      {id:"terr_ctx",label:"Vulnerabilidade e recortes",qs:TERR_INDS},
+      {id:"sec",label:"Secretaria e sede",qs:[
         {label:"Tipo de secretaria",cat:"Tipo Secretaria"},
         {label:"Imóvel da sede",cat:"Imóvel da Sede"},
         {label:"Estado (UF)",cat:"SIGLA_UF"}
@@ -600,7 +603,7 @@ const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCas
 let NODATA="#2d434a";const PG=["#e8f5ee","#b3e0cf","#6fc2ad","#2f9488","#125c66"],PW=["#f6e7c1","#f1be78","#e5865a","#c4503f","#7e2b3c"];let PAL=PG;
 function setPal(){PAL=measure==="pct"||measure==="pts"?PG:PW;PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c))}
 const $=id=>document.getElementById(id);
-let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],ind=null,measure="pct",method="quantile",
+let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=null,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
@@ -667,8 +670,9 @@ const avg=a=>{const v=a.filter(x=>x!==null);return v.length?v.reduce((s,x)=>s+x,
 
 let KEYS=new Set();
 const has=i=>i.cat?KEYS.has(i.cat):i.val?KEYS.has(i.val):[i.f.pts,i.f.sim,i.f.nao].some(k=>KEYS.has(k));
-const themeIndicators=t=>t?t.indicators.filter(has):[];
-const availableThemesFor=m=>!m?[]:m.themes.filter(t=>themeIndicators(t).length);
+const themeBlock=t=>t&&t.block&&has(t.block)?t.block:null;
+const themeQs=t=>t&&Array.isArray(t.qs)?t.qs.filter(has):[];
+const availableThemesFor=m=>!m?[]:m.themes.filter(t=>themeBlock(t)||themeQs(t).length);
 const availableMainIndicators=()=>MAIN_INDICATORS.filter(m=>availableThemesFor(m).length);
 
 function sv(f,i,m){
@@ -686,12 +690,32 @@ const catOf=(f,i)=>{const r=props(f)[i.cat];if(r==null)return null;const t=Strin
 const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
 const valText=f=>isCat()?(catOf(f,ind)||"Sem informação"):fmtInd(getV(f),ind);
 
-/* ---------- controles: Indicador -> Tema filtrado -> Variável ---------- */
+/* ---------- controles: 1. Indicador -> 2. Tema único -> 3. Detalhamento ---------- */
 function syncMapControlsVisibility(){
   const cat=isCat(),single=isSingle(ind);
   $("measureBox").classList.toggle("hidden",cat||single);
   $("methodBox").classList.toggle("hidden",cat);
   $("measureNote").classList.toggle("hidden",cat||single);
+}
+
+function resolveActiveIndicator(){
+  const blk=themeBlock(activeTheme);
+  const qs=themeQs(activeTheme);
+  if(blk&&qs.length){
+    if(detailMode==="qs"){
+      if(!qs.includes(ind))ind=qs[0];
+    }else{
+      ind=blk;
+    }
+  }else if(blk){
+    detailMode="block";
+    ind=blk;
+  }else if(qs.length){
+    detailMode="qs";
+    if(!qs.includes(ind))ind=qs[0];
+  }else{
+    ind=null;
+  }
 }
 
 function drawInds(){
@@ -703,10 +727,8 @@ function drawInds(){
     const chosen=list[+b.dataset.i];
     if(!chosen)return;
     mainInd=chosen;
-    const themes=availableThemesFor(mainInd);
-    activeTheme=themes[0]||null;
-    const vars=themeIndicators(activeTheme);
-    ind=vars[0]||null;
+    activeTheme=availableThemesFor(mainInd)[0]||null;
+    detailMode="block";
     activeClass=null;
     drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
@@ -721,22 +743,52 @@ function drawDims(){
     const chosen=themes[+b.dataset.t];
     if(!chosen)return;
     activeTheme=chosen;
-    const vars=themeIndicators(activeTheme);
-    if(!vars.includes(ind))ind=vars[0]||null;
     activeClass=null;
     drawDims();syncMeasure();syncMapControlsVisibility();refresh();
   });
 
-  const vars=themeIndicators(activeTheme);
-  const wrap=$("subIndWrap"),selEl=$("subIndSelect");
-  if(vars.length>1){
+  resolveActiveIndicator();
+  drawDetail();
+}
+
+function drawDetail(){
+  const blk=themeBlock(activeTheme);
+  const qs=themeQs(activeTheme);
+  const sec=$("detailSec"),modeBox=$("detailMode"),wrap=$("subIndWrap"),selEl=$("subIndSelect");
+
+  if((!blk&&!qs.length)||(blk&&!qs.length)){
+    sec.classList.add("hidden");
+    return;
+  }
+  sec.classList.remove("hidden");
+
+  const hasBoth=!!(blk&&qs.length);
+  modeBox.classList.toggle("hidden",!hasBoth);
+  $("detailHint").textContent=hasBoth
+    ?(detailMode==="block"?"Pontuação agregada":qs.length+" quesitos")
+    :(qs.length+" variáveis");
+
+  if(hasBoth){
+    [...modeBox.children].forEach(b=>b.classList.toggle("on",b.dataset.m===detailMode));
+    modeBox.onclick=e=>{
+      const b=e.target.closest("button");
+      if(!b)return;
+      detailMode=b.dataset.m;
+      activeClass=null;
+      resolveActiveIndicator();
+      drawDetail();syncMeasure();syncMapControlsVisibility();refresh();
+    };
+  }
+
+  if(detailMode==="qs"&&qs.length){
     wrap.classList.remove("hidden");
-    $("subIndLabel").textContent=activeTheme&&String(activeTheme.id).startsWith("q")
-      ?"Quesito do tema"
-      :"Variável / indicador do tema";
-    selEl.innerHTML=vars.map((v,idx)=>`<option value="${idx}" ${v===ind?"selected":""}>${esc(v.label)}</option>`).join("");
+    wrap.style.marginTop=hasBoth?"11px":"0";
+    wrap.style.paddingTop=hasBoth?"10px":"0";
+    wrap.style.borderTop=hasBoth?"1px dashed var(--line)":"0";
+    $("subIndLabel").textContent=blk?"Pergunta / quesito do tema":"Variável do tema";
+    selEl.innerHTML=qs.map((q,idx)=>`<option value="${idx}" ${q===ind?"selected":""}>${esc(q.label)}</option>`).join("");
     selEl.onchange=()=>{
-      ind=vars[+selEl.value]||vars[0];
+      ind=qs[+selEl.value]||qs[0];
       activeClass=null;
       syncMeasure();syncMapControlsVisibility();refresh();
     };
@@ -929,7 +981,6 @@ function select(f,zoom){
     R("Índice de Vulnerabilidade Climática (IVClimatica)",fmt(p.IVClimatica,2))+
     R("Nível de desenvolvimento sustentável (N_DESEN_SUSTEN)",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística (REG_TUR)",esc(cVal("REG_TUR")))+
-    
     R("Semiárido (SEMIARIDO)",esc(cVal("SEMIARIDO")))+
     R("Caatinga (CAATINGA)",esc(cVal("CAATINGA")))+
     `</details>`;
@@ -945,7 +996,6 @@ const FILT_IDS=["fUF","fRGINT","fSEMI","fCAAT","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   fRGINT:"Reg. intermediária",
-  
   fSEMI:"Semiárido",
   fCAAT:"Caatinga",
   fMUN:"Município"
@@ -1118,10 +1168,8 @@ async function load(){
     filtF=[...allF];
     const availMain=availableMainIndicators();
     mainInd=availMain[0]||MAIN_INDICATORS[0];
-    const availThemes=availableThemesFor(mainInd);
-    activeTheme=availThemes[0]||null;
-    const vars=themeIndicators(activeTheme);
-    ind=vars[0]||null;
+    activeTheme=availableThemesFor(mainInd)[0]||null;
+    detailMode="block";
     fillFilters();drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
