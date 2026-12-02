@@ -402,7 +402,7 @@ body.rank-closed .sheet{right:14px}
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       
-      <span class="lab">Semiárido</span><select id="fSEMI" aria-label="Semiárido"></select>
+      
       
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
 
@@ -1160,18 +1160,18 @@ function select(f,zoom){
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
 
 /* ---------- filtros territoriais + filtro contextual dinâmico (faixas dos próprios dados) ---------- */
-const FILT_IDS=["fUF","fSEMI","fMUN"];
+const FILT_IDS=["fUF","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
   
-  fSEMI:"Semiárido",
+  
   
   fMUN:"Município"
 };
 const FILT_KEYS={
   fUF:"SIGLA_UF",
   
-  fSEMI:"SEMIARIDO",
+  
   
   fMUN:"_MUN"
 };
