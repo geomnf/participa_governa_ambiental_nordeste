@@ -761,7 +761,7 @@ const RISK_IND=(label,short,cat)=>({label,short,cat,order:RISK_ORDER,colors:RISK
 /* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
   {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2,polarity:"high-bad"},
-  {label:"IVCAD · Índice de Vulnerabilidade das Famílias do Cadastro Único",short:"IVCAD",val:"IVCAD",unit:"idx",dec:2,polarity:"high-bad"},
+  {label:"Índice de Vulnerabilidade das Famílias do Cadastro Único",short:"IVCAD",val:"IVCAD",unit:"idx",dec:2,polarity:"high-bad"},
   {label:"Unidades de conservação existentes",short:"UCONS",val:"UCONS",unit:"pct",dec:2,polarity:"neutral"},
   {label:"Nível de desenvolvimento sustentável",short:"Desenv. sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
@@ -770,13 +770,13 @@ const TERR_ENV_INDS=[
 ];
 
 const TERR_RISK_INDS=[
-  RISK_IND("I_RISCO_DISP_ALIMENT · Índice de risco de impacto da instabilidade na disponibilidade de alimentos para o acesso e consumo","Risco disp. alimentos","I_RISCO_DISP_ALIMENT"),
-  RISK_IND("I_RISCO_DENGUE · Índice de risco para ocorrência das arboviroses dengue, zika e chikungunya","Risco dengue/zika/chik.","I_RISCO_DENGUE"),
-  RISK_IND("I_RISCO_MALARIA · Índice de risco para ocorrência de malária","Risco malária","I_RISCO_MALARIA"),
-  RISK_IND("I_RISCO_DESLIZA · Índice de risco para deslizamento de terra","Risco deslizamento","I_RISCO_DESLIZA"),
-  RISK_IND("I_RISCO_INUNDA · Índice de risco para inundações, enxurradas e alagamentos","Risco inundações","I_RISCO_INUNDA"),
-  RISK_IND("I_RISCO_INTEG_BIOMA · Índice de risco à integridade do bioma","Risco integridade bioma","I_RISCO_INTEG_BIOMA"),
-  RISK_IND("I_RISCO_ESTRESSE_HID · Índice de risco de impacto do estresse hídrico","Risco estresse hídrico","I_RISCO_ESTRESSE_HID")
+  RISK_IND("Índice de risco de impacto da instabilidade na disponibilidade de alimentos para o acesso e consumo","Risco disp. alimentos","I_RISCO_DISP_ALIMENT"),
+  RISK_IND("Índice de risco para ocorrência das arboviroses dengue, zika e chikungunya","Risco dengue/zika/chik.","I_RISCO_DENGUE"),
+  RISK_IND("Índice de risco para ocorrência de malária","Risco malária","I_RISCO_MALARIA"),
+  RISK_IND("Índice de risco para deslizamento de terra","Risco deslizamento","I_RISCO_DESLIZA"),
+  RISK_IND("Índice de risco para inundações, enxurradas e alagamentos","Risco inundações","I_RISCO_INUNDA"),
+  RISK_IND("Índice de risco à integridade do bioma","Risco integridade bioma","I_RISCO_INTEG_BIOMA"),
+  RISK_IND("Índice de risco de impacto do estresse hídrico","Risco estresse hídrico","I_RISCO_ESTRESSE_HID")
 ];
 
 const TERR_DEMO_INDS=[
