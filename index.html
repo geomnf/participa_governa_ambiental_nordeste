@@ -523,13 +523,13 @@ body.rank-closed .sheet{right:14px}
       </div>
     </div>
 
-    <!-- 1. Indicador + Métrica (Média CTA / CPR) -->
+    <!-- 1. Indicador + Métrica -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
 
       <div id="measureBox" class="sub-vars">
-        <span class="lab" id="measureLabel">Capacidade Média (média entre CTA e CPR)</span>
+        <span class="lab" id="measureLabel">Métrica</span>
         <div class="seg w" id="measure">
           <button data-v="pct" class="on">Pontuação %</button>
           <button data-v="pts">Pontos</button>
@@ -537,7 +537,7 @@ body.rank-closed .sheet{right:14px}
           <button data-v="ns">% Não sabe</button>
           <button data-v="sr">% Sem resp.</button>
         </div>
-        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco. As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
+        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco (ou média das capacidades quando aplicável). As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
       </div>
     </div>
 
@@ -629,7 +629,7 @@ body.rank-closed .sheet{right:14px}
   <h3>Dataset</h3>
   <dl id="aStats"></dl>
   <h3>Como ler o mapa</h3>
-  <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas de quesitos mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
+  <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo ou média das capacidades), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas de quesitos mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
   <h3>Fontes</h3>
   <p><span class="ph">[listar as fontes dos dados, ex.: IBGE, bases municipais, sensoriamento remoto]</span></p>
   <h3>Contato e código</h3>
@@ -641,7 +641,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado4.geojson";
+const GEOJSON_URL="./Consolidado3.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -656,7 +656,7 @@ const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,di
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 
 const BL={
-  MEDIA:Object.assign(S("Capacidade Média (CTA e CPR)","MEDIA",{pts:"SOMA_PONTOS",max:"SOMA_TOTAL",sim:"MEDIA_SIM",nao:"MEDIA_NAO",ns:"MEDIA_NAOSABE",sr:"MEDIA_SEMRESPOSTA"}),{preferSim:true}),
+  MEDIA:Object.assign(S("Média geral","MEDIA",{pts:"SOMA_PONTOS",max:"SOMA_TOTAL",sim:"MEDIA_SIM",nao:"MEDIA_NAO",ns:"MEDIA_NAOSABE",sr:"MEDIA_SEMRESPOSTA"}),{preferSim:true}),
   CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
   CPR:S("CPR · Capacidade político-relacional","CPR"),
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
@@ -838,6 +838,14 @@ const CONTEXT_GROUPS=[
 /* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
 const MAIN_INDICATORS=[
   {
+    id:"media",
+    label:"Média geral",
+    tag:"Média",
+    themes:[
+      {id:"media_geral",label:"Índice geral (CTA e CPR)",block:BL.MEDIA}
+    ]
+  },
+  {
     id:"cta",
     label:"1. Capacidade Técnico-Administrativa",
     tag:"CTA",
@@ -916,7 +924,7 @@ function paletteDescription(){
   return {low:"Menor valor",high:"Maior valor"};
 }
 const $=id=>document.getElementById(id);
-let allF=[],filtF=[],sel=null,mainInd=null,activeTheme=null,detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
+let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
@@ -1027,9 +1035,7 @@ function syncMapControlsVisibility(){
   $("measureBox").classList.toggle("hidden",cat||single);
   $("methodBox").classList.toggle("hidden",cat);
   $("measureNote").classList.toggle("hidden",cat||single);
-  $("measureLabel").textContent=ind===BL.MEDIA
-    ?"Capacidade Média (média entre CTA e CPR)"
-    :"Variável apresentada ("+(ind?ind.label:"indicador")+")";
+  $("measureLabel").textContent="Métrica";
 }
 
 function resolveActiveIndicator(){
@@ -1058,21 +1064,12 @@ function resolveActiveIndicator(){
 
 function drawInds(){
   const list=availableMainIndicators();
-  $("indCount").textContent=mainInd?list.length+" disponíveis":"Média geral";
+  $("indCount").textContent=list.length+" disponíveis";
   $("inds").innerHTML=list.map((m,n)=>`<button class="ind ${m===mainInd?"on":""}" data-i="${n}"><span>${esc(m.label)}</span><span class="ind-tag">${esc(m.tag)}</span></button>`).join("")
     ||'<p style="color:var(--mute)">Nenhum indicador encontrado na base.</p>';
   $("inds").querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const chosen=list[+b.dataset.i];
     if(!chosen)return;
-    if(mainInd===chosen){
-      mainInd=null;
-      activeTheme=null;
-      detailMode="block";
-      ind=BL.MEDIA;
-      activeClass=null;
-      drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
-      return;
-    }
     mainInd=chosen;
     activeTheme=availableThemesFor(mainInd)[0]||null;
     detailMode="block";
@@ -1082,25 +1079,22 @@ function drawInds(){
 }
 
 function drawDims(){
-  const themeSec=$("themeSec");
-  if(!mainInd){
-    themeSec.classList.add("hidden");
-    $("detailSec").classList.add("hidden");
-    resolveActiveIndicator();
-    return;
-  }
-  themeSec.classList.remove("hidden");
   const themes=availableThemesFor(mainInd);
-  $("dimHint").textContent=themes.length+(themes.length===1?" tema":" temas");
-  $("dims").innerHTML=themes.map((t,n)=>`<button class="chip ${t===activeTheme?"on":""}" data-t="${n}">${esc(t.label)}</button>`).join("")
-    ||'<p style="color:var(--mute)">Nenhum tema disponível.</p>';
-  $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{
-    const chosen=themes[+b.dataset.t];
-    if(!chosen)return;
-    activeTheme=chosen;
-    activeClass=null;
-    drawDims();syncMeasure();syncMapControlsVisibility();refresh();
-  });
+  const themeSec=$("themeSec");
+  const hideThemes=!mainInd||mainInd.id==="media"||themes.length<=1;
+  themeSec.classList.toggle("hidden",hideThemes);
+
+  if(!hideThemes){
+    $("dimHint").textContent=themes.length+" temas";
+    $("dims").innerHTML=themes.map((t,n)=>`<button class="chip ${t===activeTheme?"on":""}" data-t="${n}">${esc(t.label)}</button>`).join("");
+    $("dims").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+      const chosen=themes[+b.dataset.t];
+      if(!chosen)return;
+      activeTheme=chosen;
+      activeClass=null;
+      drawDims();syncMeasure();syncMapControlsVisibility();refresh();
+    });
+  }
 
   resolveActiveIndicator();
   drawDetail();
@@ -1535,7 +1529,7 @@ function buildMunicipalReport(){
     <p>As recomendações abaixo são orientativas e condicionadas às respostas registradas no levantamento. Uma resposta negativa identifica um tema para verificação e possível aperfeiçoamento; não constitui, isoladamente, avaliação conclusiva da qualidade da política pública ou do desempenho da administração.</p>
     ${recHTML}${dataQuality}
     <h2>4. Considerações metodológicas</h2>
-    <p>As pontuações percentuais dos blocos correspondem à relação entre os pontos obtidos e a pontuação máxima prevista na estrutura do indicador. As respostas dos quesitos são apresentadas conforme os registros associados ao município na base de dados. As variáveis territoriais e socioeconômicas mantêm as unidades e categorias disponibilizadas no conjunto de dados; não se deve presumir equivalência entre indicadores com escalas ou metodologias distintas.</p>
+    <p>As pontuações percentuais dos blocos correspondem à relação entre os pontos obtidos e a pontuação máxima prevista na estrutura do indicador (ou à média das capacidades no indicador geral). As respostas dos quesitos são apresentadas conforme os registros associados ao município na base de dados. As variáveis territoriais e socioeconômicas mantêm as unidades e categorias disponibilizadas no conjunto de dados; não se deve presumir equivalência entre indicadores com escalas ou metodologias distintas.</p>
     <p>A análise é descritiva e exploratória. As recomendações decorrem de respostas explicitamente classificadas como “Não” e devem ser validadas pelos gestores e equipes locais, considerando competências legais, disponibilidade orçamentária, arranjos institucionais e especificidades territoriais.</p>
     <div class="report-footer">Fonte: base de dados do projeto “Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil”. Relatório gerado a partir do município selecionado no WebGIS.</div>`;
   return true;
@@ -1916,7 +1910,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado4_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado3_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
@@ -1943,10 +1937,10 @@ async function load(){
     const mc={};allF.forEach(f=>{const m=uf(f)||"—";mc[m]=(mc[m]||0)+1});
     $("aStats").innerHTML=`<dt>Arquivo</dt><dd>${esc(GEOJSON_URL.replace("./",""))}</dd><dt>Total</dt><dd>${allF.length.toLocaleString("pt-BR")} municípios</dd><dt>Estados</dt><dd>${Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+" ("+v+")").join(" · ")}</dd>`;
     filtF=[...allF];
-    mainInd=null;
-    activeTheme=null;
+    const availMain=availableMainIndicators();
+    mainInd=availMain[0]||MAIN_INDICATORS[0];
+    activeTheme=availableThemesFor(mainInd)[0]||null;
     detailMode="block";
-    ind=BL.MEDIA;
     fillFilters();fillContextVars();syncContextControls(true);drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
@@ -1962,3 +1956,4 @@ load();
 </script>
 </body>
 </html>
+```[cite: 1]
