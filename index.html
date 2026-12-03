@@ -656,7 +656,7 @@ const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,di
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 
 const BL={
-  MEDIA:S("Capacidade Média (CTA e CPR)","MEDIA",{pts:"SOMA_PONTOS",max:"SOMA_TOTAL",sim:"MEDIA_SIM",nao:"MEDIA_NAO",ns:"MEDIA_NAOSABE",sr:"MEDIA_SEMRESPOSTA"}),
+  MEDIA:Object.assign(S("Capacidade Média (CTA e CPR)","MEDIA",{pts:"SOMA_PONTOS",max:"SOMA_TOTAL",sim:"MEDIA_SIM",nao:"MEDIA_NAO",ns:"MEDIA_NAOSABE",sr:"MEDIA_SEMRESPOSTA"}),{preferSim:true}),
   CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
   CPR:S("CPR · Capacidade político-relacional","CPR"),
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
@@ -990,7 +990,13 @@ const availableMainIndicators=()=>MAIN_INDICATORS.filter(m=>availableThemesFor(m
 
 function sv(f,i,m){
   if(i&&i.val)return val(f,i.val);
-  const F=i.f;if(m==="pct"){const a=val(f,F.pts),b=val(f,F.max);return a!==null&&b>0?a/b*100:val(f,F.sim)}return val(f,m==="pts"?F.pts:F[m])
+  const F=i.f;
+  if(m==="pct"){
+    if(i.preferSim&&val(f,F.sim)!==null)return val(f,F.sim);
+    const a=val(f,F.pts),b=val(f,F.max);
+    return a!==null&&b>0?a/b*100:val(f,F.sim);
+  }
+  return val(f,m==="pts"?F.pts:F[m]);
 }
 const getV=f=>ind&&!ind.cat?sv(f,ind,measure):null;
 const CATPAL=["#2f9488","#e5865a","#5b8fd9","#d9a13b","#9b6ec2","#58b368","#d9637e","#4ba3c7","#b88a58","#8fa0a2"];
