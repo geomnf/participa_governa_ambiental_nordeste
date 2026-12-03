@@ -1289,7 +1289,8 @@ function select(f,zoom){
   const metaItems=[
     ["UF",uf(f)||"—"],["Região intermediária",p.NM_RGINT||"—"],["Região imediata",p.NM_RGI||"—"],
     ["Área (km²)",fmt(p.AREA_KM2,1)],
-    ["Tipo de secretaria",p["Tipo Secretaria"]||"—"],["Imóvel da sede",p["Imóvel da Sede"]||"—"],
+    
+    ["Imóvel da sede",p["Imóvel da Sede"]||"—"],
     ["% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022)],["Índice de Vulnerabilidade Climática",fmt(p.IVClimatica,2)],
     ["IVCAD",fmt(p.IVCAD,2)],
     ["Nível de desenvolvimento sustentável",cVal("N_DESEN_SUSTEN")],["Região Turística",cVal("REG_TUR")],
