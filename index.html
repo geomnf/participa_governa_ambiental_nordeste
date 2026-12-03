@@ -263,7 +263,6 @@ body.rank-closed .sheet{right:14px}
   max-width:860px;width:100%;max-height:90vh;overflow:auto;
   padding:30px 34px;border-radius:24px;
 }
-/* Cabeçalho da tela inicial: logo à esquerda e identificação à direita */
 .intro-head{
   display:flex;
   align-items:center;
@@ -304,7 +303,6 @@ body.rank-closed .sheet{right:14px}
   margin-top:2px;
 }
 
-/* Adaptação para telas menores */
 @media(max-width:520px){
   .intro-head{
     gap:12px;
@@ -428,8 +426,8 @@ body.rank-closed .sheet{right:14px}
     </div>
 
     <p class="intro-lead">
-      Esta plataforma reúne e espacializa dados sobre a participação social e a governança ambiental dos municípios costeiros da região Nordeste do Brasil, avaliando as 
-      as capacidades institucionais a partir de entrevistas com as secretarias municipais, cruzadas com indicadores territoriais e socioambientais.
+      Esta plataforma reúne e espacializa dados sobre a participação social e a governança ambiental dos municípios costeiros da região Nordeste do Brasil, avaliando as
+      capacidades institucionais a partir de entrevistas com as secretarias municipais, cruzadas com indicadores territoriais e socioambientais.
     </p>
 
     <div class="intro-grid">
@@ -439,7 +437,7 @@ body.rank-closed .sheet{right:14px}
       </div>
       <div class="intro-box">
         <h3>Como navegar</h3>
-        <p>Escolha um indicador, filtre por UF, região intermediária ou recortes socioambientais (Semiárido, Caatinga, IVClimatica, demografia e defesa civil), clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking.</p>
+        <p>Escolha um indicador, filtre por UF, município ou recortes socioambientais (Semiárido, Caatinga, vulnerabilidade, riscos socioambientais e defesa civil), clique em classes na legenda ou nas barras do gráfico para isolar grupos e selecione um município no mapa ou no ranking.</p>
       </div>
       <div class="intro-box">
         <h3>Equipe e transparência</h3>
@@ -454,7 +452,7 @@ body.rank-closed .sheet{right:14px}
         <a href="./repositorio.html">Repositório de dados</a>
       </div>
     </div>
-   
+
   </div>
 </section>
 
@@ -501,9 +499,6 @@ body.rank-closed .sheet{right:14px}
     <!-- Filtros territoriais + filtro contextual dinâmico -->
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
-      
-      
-      
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
 
       <div class="ctx-box">
@@ -515,9 +510,9 @@ body.rank-closed .sheet{right:14px}
           <select id="ctxCatVal" aria-label="Categoria da variável de contexto"></select>
         </div>
 
-        <!-- Controle para variável numérica: faixas dos próprios dados ou intervalo -->
+        <!-- Controle para variável numérica: faixas na escala de 100% / faixas dos dados ou intervalo -->
         <div id="ctxNumWrap" class="hidden" style="margin-top:7px">
-          <select id="ctxNumRange" aria-label="Faixa nos dados"></select>
+          <select id="ctxNumRange" aria-label="Faixa de classificação"></select>
           <div id="ctxCustomWrap" class="ctx-row hidden">
             <input id="ctxMin" type="number" step="any" placeholder="Mínimo" aria-label="Valor mínimo">
             <input id="ctxMax" type="number" step="any" placeholder="Máximo" aria-label="Valor máximo">
@@ -644,13 +639,17 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado2.geojson";
+const GEOJSON_URL="./Consolidado3.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
 const REG_TUR_ORDER=["Município turístico","Município com oferta turística complementar","Município de apoio ao turismo","Não"];
 const SUSTEN_ORDER=["Baixo","Médio"];
 const CAPAG_ORDER=["A","B","C","D","n.d.","n.e"];
+const RISK_ORDER=["Muito alto","Alto","Médio","Baixo","Muito baixo"];
+const RISK_COLORS={"Muito alto":"#b42318","Alto":"#e76f51","Médio":"#f4d35e","Baixo":"#9bcf8a","Muito baixo":"#238b45"};
+const SCALE_100_KEYS=new Set(["IVClimatica","CADUNICO_Censo2022","DEP_FISC_UNIAO"]);
+
 const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,dict:YN,order:YNO,colors:YNC}});
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 
@@ -757,16 +756,27 @@ BL.ART.qs=QS(
 );
 
 const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
+const RISK_IND=(label,short,cat)=>({label,short,cat,order:RISK_ORDER,colors:RISK_COLORS});
 
 /* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
   {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2,polarity:"high-bad"},
-  // A presença de UCs é apresentada como contexto territorial, não como desempenho municipal.
+  {label:"IVCAD · Índice de Vulnerabilidade das Famílias do Cadastro Único",short:"IVCAD",val:"IVCAD",unit:"idx",dec:2,polarity:"high-bad"},
   {label:"Unidades de conservação existentes",short:"UCONS",val:"UCONS",unit:"pct",dec:2,polarity:"neutral"},
   {label:"Nível de desenvolvimento sustentável",short:"Desenv. sustentável",cat:"N_DESEN_SUSTEN",order:SUSTEN_ORDER},
   YN_IND("Semiárido","SEMIARIDO"),
   YN_IND("Caatinga","CAATINGA"),
   {label:"Região turística",short:"Região turística",cat:"REG_TUR",order:REG_TUR_ORDER}
+];
+
+const TERR_RISK_INDS=[
+  RISK_IND("I_RISCO_DISP_ALIMENT · Índice de risco de impacto da instabilidade na disponibilidade de alimentos para o acesso e consumo","Risco disp. alimentos","I_RISCO_DISP_ALIMENT"),
+  RISK_IND("I_RISCO_DENGUE · Índice de risco para ocorrência das arboviroses dengue, zika e chikungunya","Risco dengue/zika/chik.","I_RISCO_DENGUE"),
+  RISK_IND("I_RISCO_MALARIA · Índice de risco para ocorrência de malária","Risco malária","I_RISCO_MALARIA"),
+  RISK_IND("I_RISCO_DESLIZA · Índice de risco para deslizamento de terra","Risco deslizamento","I_RISCO_DESLIZA"),
+  RISK_IND("I_RISCO_INUNDA · Índice de risco para inundações, enxurradas e alagamentos","Risco inundações","I_RISCO_INUNDA"),
+  RISK_IND("I_RISCO_INTEG_BIOMA · Índice de risco à integridade do bioma","Risco integridade bioma","I_RISCO_INTEG_BIOMA"),
+  RISK_IND("I_RISCO_ESTRESSE_HID · Índice de risco de impacto do estresse hídrico","Risco estresse hídrico","I_RISCO_ESTRESSE_HID")
 ];
 
 const TERR_DEMO_INDS=[
@@ -800,11 +810,26 @@ const TERR_INST_INDS=[
 ];
 
 const CONTEXT_GROUPS=[
-  {group:"Vulnerabilidade e meio ambiente",items:TERR_ENV_INDS.filter(x=>x.cat!=="SEMIARIDO"&&x.cat!=="CAATINGA")},
-  {group:"Demografia e perfil racial/territorial",items:TERR_DEMO_INDS},
-  {group:"Educação, renda e finanças",items:TERR_SOCIO_INDS},
-  {group:"Proteção e defesa civil",items:TERR_DEF_INDS},
-  {group:"Secretaria e sede",items:TERR_INST_INDS.filter(x=>x.cat!=="SIGLA_UF")}
+  {
+    group:"Vulnerabilidade e meio ambiente",
+    items:TERR_ENV_INDS.filter(x=>(x.cat||x.val)!=="UCONS")
+  },
+  {
+    group:"Riscos socioambientais",
+    items:TERR_RISK_INDS
+  },
+  {
+    group:"Educação, renda e finanças",
+    items:TERR_SOCIO_INDS
+  },
+  {
+    group:"Proteção e defesa civil",
+    items:TERR_DEF_INDS
+  },
+  {
+    group:"Secretaria e sede",
+    items:TERR_INST_INDS.filter(x=>x.cat!=="SIGLA_UF")
+  }
 ];
 
 /* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
@@ -841,6 +866,7 @@ const MAIN_INDICATORS=[
     tag:"Contexto",
     themes:[
       {id:"terr_env",label:"Vulnerabilidade e meio ambiente",qs:TERR_ENV_INDS},
+      {id:"terr_risk",label:"Riscos socioambientais",qs:TERR_RISK_INDS},
       {id:"terr_demo",label:"Demografia e perfil racial/territorial",qs:TERR_DEMO_INDS},
       {id:"terr_socio",label:"Educação, renda e finanças",qs:TERR_SOCIO_INDS},
       {id:"terr_def",label:"Proteção e defesa civil (classificação)",qs:TERR_DEF_INDS},
@@ -852,28 +878,25 @@ const MAIN_INDICATORS=[
 const META=[
   "Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Quest",
   "Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR",
-  "CADUNICO_Censo2022","IVClimatica","N_DESEN_SUSTEN",
+  "CADUNICO_Censo2022","IVClimatica","IVCAD","N_DESEN_SUSTEN",
   "UCONS","BRANCO","NEGRO","AMARELO","INDIGENA","QUILOMBOLA","POP_FAVELA",
   "URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO","CAPAG",
+  "I_RISCO_DISP_ALIMENT","I_RISCO_DENGUE","I_RISCO_MALARIA","I_RISCO_DESLIZA",
+  "I_RISCO_INUNDA","I_RISCO_INTEG_BIOMA","I_RISCO_ESTRESSE_HID",
   "fid"
 ];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
 
 let NODATA="#2d434a";
-// Escalas divergentes por sentido interpretativo do indicador.
-// Verde = condição relativamente favorável; vermelho = condição desfavorável.
 const PAL_GOOD=["#b42318","#e76f51","#f4d35e","#9bcf8a","#238b45"];
 const PAL_BAD=["#238b45","#9bcf8a","#f4d35e","#e76f51","#b42318"];
-// Variáveis contextuais sem polaridade recebem uma escala sequencial azul.
 const PAL_NEUTRAL=["#eff3f8","#bdd7e7","#6baed6","#3182bd","#08519c"];
 let PAL=PAL_NEUTRAL;
 function paletteDirection(){
   if(!ind)return "neutral";
   if(ind.polarity==="high-good"||ind.polarity==="high-bad"||ind.polarity==="neutral")return ind.polarity;
-  // Nos blocos institucionais, pontuação e pontos maiores indicam maior capacidade.
   if(!isSingle(ind)&&!isCat()&&(measure==="pct"||measure==="pts"))return "high-good";
-  // Maior participação de respostas negativas ou sem informação é sinal de alerta.
   if(!isSingle(ind)&&!isCat()&&["nao","ns","sr"].includes(measure))return "high-bad";
   return "neutral";
 }
@@ -969,10 +992,22 @@ const getV=f=>ind&&!ind.cat?sv(f,ind,measure):null;
 const CATPAL=["#2f9488","#e5865a","#5b8fd9","#d9a13b","#9b6ec2","#58b368","#d9637e","#4ba3c7","#b88a58","#8fa0a2"];
 let catOrder=[];const catCol=i=>(ind&&ind.colors&&ind.colors[catOrder[i]])||CATPAL[i%CATPAL.length];
 const isCat=()=>!!(ind&&ind.cat);
-const catOf=(f,i)=>{const r=props(f)[i.cat];if(r==null)return null;const t=String(r).trim();if(t===""||t==="-")return null;
+function normalizeRiskLabel(t){
+  const norm=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+  if(norm==="muito alto")return "Muito alto";
+  if(norm==="alto")return "Alto";
+  if(norm==="medio")return "Médio";
+  if(norm==="baixo")return "Baixo";
+  if(norm==="muito baixo")return "Muito baixo";
+  return t;
+}
+const catOf=(f,i)=>{
+  const r=props(f)[i.cat];if(r==null)return null;const t=String(r).trim();if(t===""||t==="-")return null;
   const n=num(t);if(n!==null&&i.dict&&i.dict[n])return i.dict[n];
   const m=t.match(/^(?:Grupo\s*)?(\d+)\b/i);if(m&&i.dict&&i.dict[m[1]])return i.dict[m[1]];
-  return n!==null?"Código "+n:t};
+  if(i.order===RISK_ORDER)return normalizeRiskLabel(t);
+  return n!==null?"Código "+n:t;
+};
 const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
 const valText=f=>isCat()?(catOf(f,ind)||"Sem informação"):fmtInd(getV(f),ind);
 
@@ -1240,8 +1275,8 @@ function select(f,zoom){
   sel=f;const p=props(f);
   $("sCode").textContent=name(f);
   $("sCat").textContent=[uf(f),p.NM_RGINT,p.NM_RGI,code(f)].filter(Boolean).join(" · ");
-  const allTerrCat=[...TERR_ENV_INDS,...TERR_DEF_INDS,...TERR_INST_INDS];
-  const cVal=k=>catOf(f,allTerrCat.find(x=>x.cat===k)||{cat:k})||"—";
+  const allTerrCat=[...TERR_ENV_INDS,...TERR_RISK_INDS,...TERR_DEF_INDS,...TERR_INST_INDS];
+  const cVal=k=>catOf(f,allTerrCat.find(x=>x.cat===k)||{cat:k,order:k.startsWith("I_RISCO_")?RISK_ORDER:undefined})||"—";
   const ctaPct=pctNum(f,BL.CTA),cprPct=pctNum(f,BL.CPR);
 
   $("heroKpis").innerHTML=`
@@ -1255,7 +1290,8 @@ function select(f,zoom){
     ["UF",uf(f)||"—"],["Região intermediária",p.NM_RGINT||"—"],["Região imediata",p.NM_RGI||"—"],
     ["Área (km²)",fmt(p.AREA_KM2,1)],
     ["Tipo de secretaria",p["Tipo Secretaria"]||"—"],["Imóvel da sede",p["Imóvel da Sede"]||"—"],
-    ["% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022)],["Índice de Vulnerábilidade Climática",fmt(p.IVClimatica,2)],
+    ["% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022)],["Índice de Vulnerabilidade Climática",fmt(p.IVClimatica,2)],
+    ["IVCAD",fmt(p.IVCAD,2)],
     ["Nível de desenvolvimento sustentável",cVal("N_DESEN_SUSTEN")],["Região Turística",cVal("REG_TUR")],
     ["Semiárido",cVal("SEMIARIDO")], ["Caatinga",cVal("CAATINGA")]
   ];
@@ -1281,6 +1317,14 @@ function select(f,zoom){
     R("Capacidade de pagamento (CAPAG)",esc(cVal("CAPAG")))+
     R("Unidades de conservação existentes",pct(p.UCONS))+
     R("Índice de Vulnerabilidade Climática",fmt(p.IVClimatica,2))+
+    R("IVCAD · Índice de Vulnerabilidade das Famílias do Cadastro Único",fmt(p.IVCAD,2))+
+    R("I_RISCO_DISP_ALIMENT · Risco de instabilidade na disponibilidade de alimentos",esc(cVal("I_RISCO_DISP_ALIMENT")))+
+    R("I_RISCO_DENGUE · Risco para dengue, zika e chikungunya",esc(cVal("I_RISCO_DENGUE")))+
+    R("I_RISCO_MALARIA · Risco para ocorrência de malária",esc(cVal("I_RISCO_MALARIA")))+
+    R("I_RISCO_DESLIZA · Risco para deslizamento de terra",esc(cVal("I_RISCO_DESLIZA")))+
+    R("I_RISCO_INUNDA · Risco para inundações, enxurradas e alagamentos",esc(cVal("I_RISCO_INUNDA")))+
+    R("I_RISCO_INTEG_BIOMA · Risco à integridade do bioma",esc(cVal("I_RISCO_INTEG_BIOMA")))+
+    R("I_RISCO_ESTRESSE_HID · Risco de impacto do estresse hídrico",esc(cVal("I_RISCO_ESTRESSE_HID")))+
     R("Nível de desenvolvimento sustentável",esc(cVal("N_DESEN_SUSTEN")))+
     R("Região turística",esc(cVal("REG_TUR")))+
     R("Semiárido",esc(cVal("SEMIARIDO")))+
@@ -1294,11 +1338,11 @@ function select(f,zoom){
   drawRank();
 }
 $("sClose").onclick=()=>{sel=null;$("sheet").classList.remove("open");if(layer)layer.setStyle(style);drawRank()};
+
 function reportScore(f,b){
   const v=sv(f,b,"pct");
   return v===null?null:Math.max(0,Math.min(100,v));
 }
-function reportNumber(v,d=1){return num(v)===null?"não informado":fmt(v,d)}
 function reportQuestionStats(f,b){
   const qs=b.qs||[];const counts={sim:0,nao:0,ns:0,sr:0,outro:0,ausente:0};
   qs.forEach(q=>{
@@ -1345,8 +1389,22 @@ function reportTerritoryAnalysis(f){
   add("Pessoas inscritas no CADÚnico","CADUNICO_Censo2022");add("Dependência fiscal de transferências da União","DEP_FISC_UNIAO");
   add("Unidades de conservação","UCONS");
   if(num(p.IVClimatica)!==null)items.push(`Índice de Vulnerabilidade Climática: ${fmt(p.IVClimatica,2)}.`);
-  const cats=["N_DESEN_SUSTEN","SEMIARIDO","CAATINGA","REG_TUR","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","CAPAG","Tipo Secretaria","Imóvel da Sede"];
-  const labels={N_DESEN_SUSTEN:"Nível de desenvolvimento sustentável",SEMIARIDO:"Inserção no Semiárido",CAATINGA:"Presença de Caatinga",REG_TUR:"Classificação turística",MUN_PRIORIT:"Classificação de prioridade da defesa civil",MUN_NAO_PRIORIT_100K:"Classificação de defesa civil para municípios não prioritários com menos de 100 mil habitantes",CAPAG:"CAPAG","Tipo Secretaria":"Tipo de secretaria","Imóvel da Sede":"Situação do imóvel da sede"};
+  if(num(p.IVCAD)!==null)items.push(`IVCAD: ${fmt(p.IVCAD,2)}.`);
+  const cats=["N_DESEN_SUSTEN","SEMIARIDO","CAATINGA","REG_TUR","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","CAPAG","Tipo Secretaria","Imóvel da Sede",
+    "I_RISCO_DISP_ALIMENT","I_RISCO_DENGUE","I_RISCO_MALARIA","I_RISCO_DESLIZA","I_RISCO_INUNDA","I_RISCO_INTEG_BIOMA","I_RISCO_ESTRESSE_HID"];
+  const labels={
+    N_DESEN_SUSTEN:"Nível de desenvolvimento sustentável",SEMIARIDO:"Inserção no Semiárido",CAATINGA:"Presença de Caatinga",
+    REG_TUR:"Classificação turística",MUN_PRIORIT:"Classificação de prioridade da defesa civil",
+    MUN_NAO_PRIORIT_100K:"Classificação de defesa civil para municípios não prioritários com menos de 100 mil habitantes",
+    CAPAG:"CAPAG","Tipo Secretaria":"Tipo de secretaria","Imóvel da Sede":"Situação do imóvel da sede",
+    I_RISCO_DISP_ALIMENT:"Risco de instabilidade na disponibilidade de alimentos",
+    I_RISCO_DENGUE:"Risco para dengue, zika e chikungunya",
+    I_RISCO_MALARIA:"Risco para ocorrência de malária",
+    I_RISCO_DESLIZA:"Risco para deslizamento de terra",
+    I_RISCO_INUNDA:"Risco para inundações, enxurradas e alagamentos",
+    I_RISCO_INTEG_BIOMA:"Risco à integridade do bioma",
+    I_RISCO_ESTRESSE_HID:"Risco de impacto do estresse hídrico"
+  };
   cats.forEach(k=>{const v=p[k];if(v!=null&&String(v).trim()!=="")items.push(`${labels[k]}: ${String(v)}.`)});
   if(!items.length)return "As variáveis de território e contexto não apresentam valores suficientes para uma síntese neste município.";
   let text="O contexto territorial reúne características demográficas, socioeconômicas, ambientais e institucionais que devem orientar a leitura das capacidades municipais. "+items.join(" ");
@@ -1426,7 +1484,7 @@ function buildMunicipalReport(){
     <div class="report-meta">${metaHTML}</div>
     <h2>1. Síntese dos indicadores</h2>
     <div class="report-kpis">${kpiHTML}</div>
-    <p>Este relatório sistematiza os indicadores disponíveis para o município selecionado, articulando capacidades técnico-administrativas, capacidades político-relacionais e características do território. 
+    <p>Este relatório sistematiza os indicadores disponíveis para o município selecionado, articulando capacidades técnico-administrativas, capacidades político-relacionais e características do território.
     Os resultados devem ser interpretados considerando a cobertura, a natureza e as limitações das variáveis utilizadas.</p>
     <h2>2. Capacidades institucionais e participação</h2>
     ${decorateReportDetails(f)}
@@ -1449,23 +1507,26 @@ if(_expBtn)_expBtn.onclick=()=>{
   window.print();
   setTimeout(restore,1500);
 };
-/* ---------- filtros territoriais + filtro contextual dinâmico (faixas dos próprios dados) ---------- */
+
+/* ---------- filtros territoriais + filtro contextual dinâmico ---------- */
 const FILT_IDS=["fUF","fMUN"];
 const FILT_LABELS={
   fUF:"UF",
-  
-  
-  
   fMUN:"Município"
 };
 const FILT_KEYS={
   fUF:"SIGLA_UF",
-  
-  
-  
   fMUN:"_MUN"
 };
 const BIN_KEYS=new Set(["SEMIARIDO","CAATINGA"]);
+
+const SCALE_100_BANDS=[
+  {id:"b0",lo:0,hi:20,inclusiveLo:true,label:"Muito baixo (0% – 20%)"},
+  {id:"b1",lo:20,hi:40,inclusiveLo:false,label:"Baixo (20% – 40%)"},
+  {id:"b2",lo:40,hi:60,inclusiveLo:false,label:"Médio (40% – 60%)"},
+  {id:"b3",lo:60,hi:80,inclusiveLo:false,label:"Alto (60% – 80%)"},
+  {id:"b4",lo:80,hi:100,inclusiveLo:false,label:"Muito alto (80% – 100%)"}
+];
 
 let ctxItem=null;
 let ctxDataRanges=[];
@@ -1526,6 +1587,10 @@ function formatCtxNum(v,item){
 }
 
 function buildDataRanges(sortedVals,item){
+  if(item&&item.val&&SCALE_100_KEYS.has(item.val)){
+    ctxDataRanges=SCALE_100_BANDS.map(b=>({...b}));
+    return ctxDataRanges;
+  }
   ctxDataRanges=[];
   if(!sortedVals.length)return [];
   const min=sortedVals[0],max=sortedVals[sortedVals.length-1];
@@ -1576,8 +1641,10 @@ function syncContextControls(resetValues){
       $("ctxMin").value="";
       $("ctxMax").value="";
     }
+    const isScale100=SCALE_100_KEYS.has(ctxItem.val);
     const d=ctxItem.dec??2;
-    const minV=vals.length?vals[0]:null,maxV=vals.length?vals[vals.length-1]:null;
+    const minV=isScale100?0:(vals.length?vals[0]:null);
+    const maxV=isScale100?100:(vals.length?vals[vals.length-1]:null);
     $("ctxMin").placeholder=minV!==null?`Mín (${fmt(minV,d)})`:"Mínimo";
     $("ctxMax").placeholder=maxV!==null?`Máx (${fmt(maxV,d)})`:"Máximo";
 
@@ -1598,7 +1665,7 @@ function updateContextNumericBounds(sortedVals){
     return;
   }
   const s=sortedVals||geoPool().map(f=>val(f,ctxItem.val)).filter(v=>v!==null).sort((a,b)=>a-b);
-  if(!ctxDataRanges.length&&s.length)buildDataRanges(s,ctxItem);
+  if(!ctxDataRanges.length)buildDataRanges(s,ctxItem);
 
   if(mode==="custom"){
     const lo=num($("ctxMin").value),hi=num($("ctxMax").value);
@@ -1618,7 +1685,9 @@ function updateContextNumericBounds(sortedVals){
     return;
   }
   ctxBounds={lo:found.lo,hi:found.hi,label:found.label,inclusiveLo:found.inclusiveLo};
-  $("ctxNumHint").textContent=`Faixa nos dados: ${found.label}`;
+  $("ctxNumHint").textContent=SCALE_100_KEYS.has(ctxItem.val)
+    ?`Classificação (escala 0–100%): ${found.label}`
+    :`Faixa nos dados: ${found.label}`;
 }
 
 function matchesContext(f){
@@ -1804,7 +1873,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado2_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado3_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
