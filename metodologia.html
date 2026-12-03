@@ -278,7 +278,7 @@ td{color:var(--soft)}
     </ul>
 
     <h2 id="sec6">6. Controle de qualidade e tratamento de lacunas</h2>
-    <p>Durante a consolidação do arquivo <code>PART_GOVER_AMBIENTAL.geojson</code>, foram adotados os seguintes procedimentos de auditoria:</p>
+    <p>Durante a consolidação do arquivo <code>Consolidado.geojson</code>, foram adotados os seguintes procedimentos de auditoria:</p>
     <ul>
       <li><strong>Preservação explícita da não resposta:</strong> respostas <code>Não sabe</code> e <code>Sem resposta</code> não são imputadas nem convertidas automaticamente em zero sem registro; permanecem contabilizadas em colunas próprias (<code>_Naosabe</code> e <code>_Semresposta</code>) para evitar viés de subestimação ou superestimação.</li>
       <li><strong>Padronização de chaves territoriais:</strong> junção tabular realizada exclusivamente pelo geocódigo municipal oficial de 7 dígitos do IBGE (<code>CD_MUN</code>), eliminando ambiguidades de grafia ou homonímia entre municípios.</li>
@@ -305,7 +305,7 @@ td{color:var(--soft)}
         </thead>
         <tbody>
           <tr>
-            <td><code>PART_GOVER_AMBIENTAL.geojson</code></td>
+            <td><code>Consolidado.geojson</code></td>
             <td>Camada vetorial georreferenciada (WGS 84) contendo geometrias municipais, escores agregados (CTA e CPR), sub-blocos, quesitos individuais e variáveis socioambientais.</td>
           </tr>
           <tr>
