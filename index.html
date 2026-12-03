@@ -53,10 +53,10 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0}
 .err .dot{background:var(--c4)}
 
 .kpis{display:flex;flex:1;min-width:0;overflow:hidden}
-.kpi{flex:1;min-width:0;padding:0 16px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
+.kpi{flex:1;min-width:0;padding:0 11px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
 .kpi:first-child{border:0}
-.kpi small{display:block;color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi b{display:block;font:800 19px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
+.kpi small{display:block;color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi b{display:block;font:800 17px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
 .kpi b.pulse{color:var(--tide)}
 
 .tb{display:flex;align-items:center;padding:0 8px;gap:2px}
@@ -469,6 +469,7 @@ body.rank-closed .sheet{right:14px}
   </div>
   <div class="kpis">
     <div class="kpi"><small>Municípios</small><b id="kTotal">—</b></div>
+    <div class="kpi"><small>Capacidade média</small><b id="kCapMedia">—</b></div>
     <div class="kpi"><small>Capacidade técnico-administrativa média</small><b id="kCta">—</b></div>
     <div class="kpi"><small>Capacidade político-relacional média</small><b id="kCpr">—</b></div>
     <div class="kpi"><small id="kMeanL">Média do indicador</small><b id="kMean">—</b></div>
@@ -522,14 +523,26 @@ body.rank-closed .sheet{right:14px}
       </div>
     </div>
 
-    <!-- 1. Indicador -->
+    <!-- 1. Indicador + Métrica (Média CTA / CPR) -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
+
+      <div id="measureBox" class="sub-vars">
+        <span class="lab" id="measureLabel">Capacidade Média (média entre CTA e CPR)</span>
+        <div class="seg w" id="measure">
+          <button data-v="pct" class="on">Pontuação %</button>
+          <button data-v="pts">Pontos</button>
+          <button data-v="nao">% Não</button>
+          <button data-v="ns">% Não sabe</button>
+          <button data-v="sr">% Sem resp.</button>
+        </div>
+        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco. As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
+      </div>
     </div>
 
     <!-- 2. Tema -->
-    <div class="sec">
+    <div class="sec hidden" id="themeSec">
       <div class="sec-h"><h3>Tema</h3><span id="dimHint"></span></div>
       <div class="chips" id="dims"></div>
     </div>
@@ -551,16 +564,6 @@ body.rank-closed .sheet{right:14px}
       <details class="map-cfg" open>
         <summary><span>Configurações do mapa</span></summary>
         <div class="map-cfg-body">
-          <div id="measureBox">
-            <span class="lab">Variável apresentada</span>
-            <div class="seg w" id="measure">
-              <button data-v="pct" class="on">Pontuação %</button>
-              <button data-v="pts">Pontos</button>
-              <button data-v="nao">% Não</button>
-              <button data-v="ns">% Não sabe</button>
-              <button data-v="sr">% Sem resp.</button>
-            </div>
-          </div>
           <div id="methodBox">
             <span class="lab">Classificação</span>
             <div class="seg" id="method">
@@ -569,7 +572,6 @@ body.rank-closed .sheet{right:14px}
               <button data-v="continuous">Contínua</button>
             </div>
           </div>
-          <p id="measureNote" style="color:var(--mute);font-size:11px;margin:10px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco. As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
         </div>
       </details>
     </div>
@@ -639,7 +641,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado3.geojson";
+const GEOJSON_URL="./Consolidado4.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -654,6 +656,7 @@ const QS=t=>t.split("|").map(x=>{const[k,l]=x.split("=");return{label:l,cat:k,di
 const S=(label,p,f)=>({label,f:Object.assign({pts:p+"_Pontos",max:p+"_Maximo",sim:p+"_Sim",nao:p+"_Nao",ns:p+"_Naosabe",sr:p+"_Semresposta"},f||{})});
 
 const BL={
+  MEDIA:S("Capacidade Média (CTA e CPR)","MEDIA",{pts:"SOMA_PONTOS",max:"SOMA_TOTAL",sim:"MEDIA_SIM",nao:"MEDIA_NAO",ns:"MEDIA_NAOSABE",sr:"MEDIA_SEMRESPOSTA"}),
   CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
   CPR:S("CPR · Capacidade político-relacional","CPR"),
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
@@ -883,6 +886,7 @@ const META=[
   "URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO","CAPAG",
   "I_RISCO_DISP_ALIMENT","I_RISCO_DENGUE","I_RISCO_MALARIA","I_RISCO_DESLIZA",
   "I_RISCO_INUNDA","I_RISCO_INTEG_BIOMA","I_RISCO_ESTRESSE_HID",
+  "SOMA_PONTOS","SOMA_TOTAL","MEDIA_SIM","MEDIA_NAO","MEDIA_NAOSABE","MEDIA_SEMRESPOSTA",
   "fid"
 ];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
@@ -912,7 +916,7 @@ function paletteDescription(){
   return {low:"Menor valor",high:"Maior valor"};
 }
 const $=id=>document.getElementById(id);
-let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=null,measure="pct",method="quantile",
+let allF=[],filtF=[],sel=null,mainInd=null,activeTheme=null,detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
@@ -1017,9 +1021,16 @@ function syncMapControlsVisibility(){
   $("measureBox").classList.toggle("hidden",cat||single);
   $("methodBox").classList.toggle("hidden",cat);
   $("measureNote").classList.toggle("hidden",cat||single);
+  $("measureLabel").textContent=ind===BL.MEDIA
+    ?"Capacidade Média (média entre CTA e CPR)"
+    :"Variável apresentada ("+(ind?ind.label:"indicador")+")";
 }
 
 function resolveActiveIndicator(){
+  if(!mainInd||!activeTheme){
+    ind=BL.MEDIA;
+    return;
+  }
   const blk=themeBlock(activeTheme);
   const qs=themeQs(activeTheme);
   if(blk&&qs.length){
@@ -1035,18 +1046,27 @@ function resolveActiveIndicator(){
     detailMode="qs";
     if(!qs.includes(ind))ind=qs[0];
   }else{
-    ind=null;
+    ind=BL.MEDIA;
   }
 }
 
 function drawInds(){
   const list=availableMainIndicators();
-  $("indCount").textContent=list.length+" disponíveis";
+  $("indCount").textContent=mainInd?list.length+" disponíveis":"Média geral";
   $("inds").innerHTML=list.map((m,n)=>`<button class="ind ${m===mainInd?"on":""}" data-i="${n}"><span>${esc(m.label)}</span><span class="ind-tag">${esc(m.tag)}</span></button>`).join("")
     ||'<p style="color:var(--mute)">Nenhum indicador encontrado na base.</p>';
   $("inds").querySelectorAll("button").forEach(b=>b.onclick=()=>{
     const chosen=list[+b.dataset.i];
     if(!chosen)return;
+    if(mainInd===chosen){
+      mainInd=null;
+      activeTheme=null;
+      detailMode="block";
+      ind=BL.MEDIA;
+      activeClass=null;
+      drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh();
+      return;
+    }
     mainInd=chosen;
     activeTheme=availableThemesFor(mainInd)[0]||null;
     detailMode="block";
@@ -1056,6 +1076,14 @@ function drawInds(){
 }
 
 function drawDims(){
+  const themeSec=$("themeSec");
+  if(!mainInd){
+    themeSec.classList.add("hidden");
+    $("detailSec").classList.add("hidden");
+    resolveActiveIndicator();
+    return;
+  }
+  themeSec.classList.remove("hidden");
   const themes=availableThemesFor(mainInd);
   $("dimHint").textContent=themes.length+(themes.length===1?" tema":" temas");
   $("dims").innerHTML=themes.map((t,n)=>`<button class="chip ${t===activeTheme?"on":""}" data-t="${n}">${esc(t.label)}</button>`).join("")
@@ -1124,8 +1152,14 @@ function syncMeasure(){
   if(!ind||isCat()||isSingle(ind)){bs.forEach(b=>b.disabled=true);ms.forEach(b=>b.disabled=isCat());return}
   ms.forEach(b=>b.disabled=false);
   const fk=m=>ind.f[m==="pct"?"pts":m];
-  bs.forEach(b=>b.disabled=!KEYS.has(fk(b.dataset.v)));
-  if(!KEYS.has(fk(measure)))measure="pct";
+  bs.forEach(b=>{
+    const key=fk(b.dataset.v);
+    const hasField=KEYS.has(key)||(b.dataset.v==="pct"&&KEYS.has(ind.f.sim));
+    b.disabled=!hasField;
+  });
+  const activeKey=fk(measure);
+  const hasActive=KEYS.has(activeKey)||(measure==="pct"&&KEYS.has(ind.f.sim));
+  if(!hasActive)measure="pct";
   bs.forEach(b=>b.classList.toggle("on",b.dataset.v===measure));
 }
 $("measure").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;measure=b.dataset.v;activeClass=null;syncMeasure();refresh()};
@@ -1211,8 +1245,10 @@ function toggleClass(i){activeClass=activeClass===i?null:i;layer.setStyle(style)
 function setK(id,t){const e=$(id);if(e.textContent===t)return;e.textContent=t;e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),500)}
 function drawKPIs(){
   setK("kTotal",`${filtF.length.toLocaleString("pt-BR")} / ${allF.length.toLocaleString("pt-BR")}`);
-  const a=b=>avg(filtF.map(f=>sv(f,BL[b],"pct"))),c1=a("CTA"),c2=a("CPR");
-  setK("kCta",c1===null?"—":pct(c1));setK("kCpr",c2===null?"—":pct(c2));
+  const a=b=>avg(filtF.map(f=>sv(f,BL[b],"pct"))),cMed=a("MEDIA"),c1=a("CTA"),c2=a("CPR");
+  setK("kCapMedia",cMed===null?"—":pct(cMed));
+  setK("kCta",c1===null?"—":pct(c1));
+  setK("kCpr",c2===null?"—":pct(c2));
   if(isCat()){const c={};filtF.forEach(f=>{const k=catOf(f,ind);if(k)c[k]=(c[k]||0)+1});
     const n=Object.values(c).reduce((s,x)=>s+x,0),t=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
     $("kMeanL").textContent="Mais frequente · "+ind.label;setK("kMean",t?t[0]+" ("+fmt(t[1]/n*100,0)+"%)":"—");return}
@@ -1874,7 +1910,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado3_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado4_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
@@ -1901,10 +1937,10 @@ async function load(){
     const mc={};allF.forEach(f=>{const m=uf(f)||"—";mc[m]=(mc[m]||0)+1});
     $("aStats").innerHTML=`<dt>Arquivo</dt><dd>${esc(GEOJSON_URL.replace("./",""))}</dd><dt>Total</dt><dd>${allF.length.toLocaleString("pt-BR")} municípios</dd><dt>Estados</dt><dd>${Object.entries(mc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+" ("+v+")").join(" · ")}</dd>`;
     filtF=[...allF];
-    const availMain=availableMainIndicators();
-    mainInd=availMain[0]||MAIN_INDICATORS[0];
-    activeTheme=availableThemesFor(mainInd)[0]||null;
+    mainInd=null;
+    activeTheme=null;
     detailMode="block";
+    ind=BL.MEDIA;
     fillFilters();fillContextVars();syncContextControls(true);drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
