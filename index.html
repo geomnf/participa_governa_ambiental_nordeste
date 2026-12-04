@@ -53,10 +53,28 @@ h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0}
 .err .dot{background:var(--c4)}
 
 .kpis{display:flex;flex:1;min-width:0;overflow:hidden}
-.kpi{flex:1;min-width:0;padding:0 11px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
-.kpi:first-child{border:0}
-.kpi small{display:block;color:var(--mute);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi b{display:block;font:800 17px/1.15 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .35s}
+.kpi{
+  flex:1;min-width:0;padding:0 10px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;
+  border-left:1px solid var(--line);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tide) 4.5%,transparent) 0%,transparent 75%);
+  box-shadow:inset 0 2px 0 color-mix(in srgb,var(--tide) 26%,transparent);
+  transition:background .2s ease
+}
+.kpi:first-child{border-left:0}
+.kpi:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--tide) 8%,transparent) 0%,transparent 85%)}
+.kpi small{
+  display:block;width:100%;color:var(--mute);font-size:10.5px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.kpi b{
+  display:block;width:100%;
+  font:800 17.5px/1.15 "Bricolage Grotesque",sans-serif;
+  letter-spacing:-.03em;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .35s
+}
 .kpi b.pulse{color:var(--tide)}
 
 /* Barra flutuante de controles do mapa (desktop) */
