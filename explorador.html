@@ -306,7 +306,7 @@ const RISKS=[
   {key:"I_RISCO_ESTRESSE_HID",label:"Estresse Hídrico"}
 ];
 
-const nk=s=>String(s).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[\s_]+/g,"");
+const nk=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s_]+/g,"");
 const META=["Município","NM_MUN","SIGLA_UF","UF","NM_RGI","NM_RGINT","CD_MUN","AREA_KM2","Tipo Secretaria","Imóvel da Sede","POP_2022","SEMIARIDO","CAATINGA","REG_TUR","CADUNICO_Censo2022","IVClimatica","IVCAD","N_DESEN_SUSTEN","UCONS","BRANCO","NEGRO","AMARELO","INDIGENA","QUILOMBOLA","POP_FAVELA","URBANA","RURAL","MUN_PRIORIT","MUN_NAO_PRIORIT_100K","T_ALFA","DEP_FISC_UNIAO","CAPAG","I_RISCO_DISP_ALIMENT","I_RISCO_DENGUE","I_RISCO_MALARIA","I_RISCO_DESLIZA","I_RISCO_INUNDA","I_RISCO_INTEG_BIOMA","I_RISCO_ESTRESSE_HID","SOMA_PONTOS","SOMA_TOTAL","MEDIA_SIM","MEDIA_NAO","MEDIA_NAOSABE","MEDIA_SEMRESPOSTA","fid"];
 const REQ=[...META,...Object.values(BL).flatMap(b=>[...Object.values(b.f),...(b.qs||[]).map(q=>q.cat)])];
 
@@ -352,7 +352,7 @@ function ansLabel(f,k){
   return t;
 }
 function isRiskHigh(f,k){
-  const norm=String(props(f)[k]||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  const norm=String(props(f)[k]||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   return norm==="alto"||norm==="muito alto";
 }
 function isBinYes(f,k){
@@ -615,14 +615,13 @@ $("csvBtn").onclick=()=>{
   const c=v=>v==null?'""':'"'+String(v).replace(/"/g,'""')+'"';
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("
-")],{type:"text/csv;charset=utf-8;"}));
+  a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
   a.download="Explorador_Municipios_Consolidado4.csv";a.click();URL.revokeObjectURL(a.href);
 };
 
 async function init(){
   try{
-    const r=await fetch(GEOJSON_URL,{cache:"no-store"});
+    const r=await fetch(GEOJSON_URL);
     if(!r.ok)throw new Error("Erro HTTP "+r.status);
     const g=await r.json();
     allF=(g.features||[]).filter(f=>f&&f.properties);
