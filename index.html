@@ -1035,7 +1035,12 @@ function setPal(){
   PAL=direction==="high-good"?PAL_GOOD:direction==="high-bad"?PAL_BAD:PAL_NEUTRAL;
   PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
 }
-
+function paletteDescription(){
+  const direction=paletteDirection();
+  if(direction==="high-good")return {low:"Pior condição",high:"Melhor condição"};
+  if(direction==="high-bad")return {low:"Melhor condição",high:"Pior condição"};
+  return {low:"Menor valor",high:"Maior valor"};
+}
 const $=id=>document.getElementById(id);
 let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
