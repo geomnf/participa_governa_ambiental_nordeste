@@ -2242,7 +2242,7 @@ $("aboutClose").onclick=()=>$("about").classList.add("hidden");
 $("about").onclick=e=>{if(e.target.id==="about")$("about").classList.add("hidden")};
 addEventListener("keydown",e=>{if(e.key==="Escape")$("about").classList.add("hidden")});
 applyTheme(theme);
-$("fsBtn").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();setTimeout(()=>map.invalidateSize(),300)};
+
 
 /* ---------- carregamento ---------- */
 async function load(){
