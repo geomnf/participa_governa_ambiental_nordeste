@@ -185,8 +185,8 @@ tbody td{padding:9px 11px;white-space:nowrap}
 
   <section class="glass filters" aria-label="Filtros da base">
     <div class="fld">
-      <label for="qSearch">Buscar município, código IBGE ou região</label>
-      <input id="qSearch" type="search" placeholder="Ex.: Recife, Cruz, Ilhéus, 2611606…">
+      <label for="fMun">Município</label>
+      <select id="fMun"><option value="">Todos</option></select>
     </div>
     <div class="fld">
       <label for="fUf">Estado (UF)</label>
@@ -411,14 +411,11 @@ const COL_GROUPS={
 };
 
 function applyFilters(){
-  const q=$("qSearch").value.trim().toLowerCase();
-  const u=$("fUf").value;
-  const cap=$("fCapag").value;
-  const perf=$("fPerfil").value;
-  const semi=$("fSemi").value;
+  const u=$("fUf").value,m=$("fMun").value,cap=$("fCapag").value,perf=$("fPerfil").value,semi=$("fSemi").value;
 
   filtF=allF.filter(f=>{
     if(u&&uf(f)!==u)return false;
+    if(m&&String(code(f))!==m)return false;
     if(cap&&capagNorm(f)!==cap)return false;
     if(semi==="semi"&&!isBinYes(f,"SEMIARIDO"))return false;
     if(semi==="caat"&&!isBinYes(f,"CAATINGA"))return false;
@@ -430,10 +427,7 @@ function applyFilters(){
       if(perf==="baixa_cap"&&!(med!==null&&med<40))return false;
       if(perf==="risco_alto"&&!(isRiskHigh(f,"I_RISCO_INUNDA")||isRiskHigh(f,"I_RISCO_DESLIZA")))return false;
     }
-    if(q){
-      const hay=[name(f),uf(f),code(f),props(f).NM_RGINT,props(f).NM_RGI].join(" ").toLowerCase();
-      if(!hay.includes(q))return false;
-    }
+
     return true;
   });
 
@@ -602,11 +596,31 @@ $("colGroupBtns").onclick=e=>{
   [...$("colGroupBtns").children].forEach(x=>x.classList.toggle("on",x===b));
   renderTable();
 };
-["qSearch","fUf","fCapag","fPerfil","fSemi"].forEach(id=>{
-  $(id).addEventListener(id==="qSearch"?"input":"change",applyFilters);
+const munLabel=f=>`${name(f)} (${uf(f)})`;
+function populateMunOptions(selectedUf=""){
+  const pool=selectedUf?allF.filter(f=>uf(f)===selectedUf):allF;
+  const list=[...pool].sort((a,b)=>name(a).localeCompare(name(b),"pt-BR")||uf(a).localeCompare(uf(b),"pt-BR"));
+  const cur=$("fMun").value;
+  $("fMun").innerHTML='<option value="">Todos ('+list.length+')</option>'+list.map(f=>`<option value="${esc(code(f))}">${esc(munLabel(f))}</option>`).join("");
+  $("fMun").value=[...$("fMun").options].some(o=>o.value===cur)?cur:"";
+}
+$("fUf").addEventListener("change",()=>{
+  populateMunOptions($("fUf").value);
+  applyFilters();
+});
+$("fMun").addEventListener("change",()=>{
+  applyFilters();
+  if($("fMun").value){
+    const hit=allF.find(f=>String(code(f))===$("fMun").value);
+    if(hit){selF=hit;renderTable();renderFiche(hit);}
+  }
+});
+["fCapag","fPerfil","fSemi"].forEach(id=>{
+  $(id).addEventListener("change",applyFilters);
 });
 $("resetBtn").onclick=()=>{
-  $("qSearch").value="";$("fUf").value="";$("fCapag").value="";$("fPerfil").value="";$("fSemi").value="";
+  $("fUf").value="";$("fMun").value="";$("fCapag").value="";$("fPerfil").value="";$("fSemi").value="";
+  populateMunOptions("");
   applyFilters();
 };
 $("csvBtn").onclick=()=>{
@@ -632,6 +646,7 @@ async function init(){
 
     const ufs=[...new Set(allF.map(uf).filter(Boolean))].sort();
     $("fUf").innerHTML='<option value="">Todos ('+ufs.length+')</option>'+ufs.map(u=>`<option value="${esc(u)}">${esc(u)}</option>`).join("");
+    populateMunOptions();
 
     const urlMun=new URLSearchParams(location.search).get("mun");
     if(urlMun){
