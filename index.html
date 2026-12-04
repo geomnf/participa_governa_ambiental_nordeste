@@ -4,8 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#eef4f2" id="metaTheme">
-<title>Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil
-</title>
+<title>Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,7 +385,6 @@ body.rank-closed .sheet{right:14px}
   .leaflet-control-scale{margin-bottom:22px!important}
   .leaflet-control-attribution{margin-bottom:6px!important;font-size:9px!important}
 
-  /* Barra de ferramentas compacta abaixo do cabeçalho no celular */
   .mob-tools{
     display:flex;align-items:center;gap:6px;flex-wrap:wrap;
     position:fixed;z-index:690;top:92px;left:10px;right:10px;
@@ -414,7 +412,6 @@ body.rank-closed .sheet{right:14px}
     top:136px;bottom:auto;left:10px!important;right:10px!important
   }
 
-  /* Legenda visível diretamente sobre o mapa no celular */
   .mob-legend{
     display:block;position:fixed;z-index:665;right:10px;bottom:24px;
     width:135px;border-radius:14px;overflow:hidden;
@@ -451,7 +448,6 @@ body.rank-closed .sheet{right:14px}
     border-width:1px 0 0;border-radius:18px 18px 0 0;z-index:720
   }
 
-  /* Ficha do município posicionada mais acima no celular */
   .sheet{
     left:8px!important;right:8px!important;bottom:14px;max-height:72vh;
     border-radius:18px;z-index:760
@@ -469,44 +465,40 @@ body.rank-closed .sheet{right:14px}
   .intro-grid{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-  /* Relatório independente para impressão/PDF */
-  #printReport{display:none}
-  @media print{
-    @page{size:A4 portrait;margin:18mm 16mm 18mm 18mm}
-    html,body{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;color:#202b30!important}
-    body>*:not(#printReport){display:none!important}
-    #printReport{display:block!important;position:static!important;width:100%!important;color:#202b30!important;font:10.5pt/1.48 Arial,Helvetica,sans-serif!important;background:#fff!important}
-    #printReport *{box-sizing:border-box}
-    #printReport h1{font-size:21pt;line-height:1.18;margin:0 0 7mm;color:#143038}
-    #printReport h2{font-size:14pt;margin:9mm 0 3mm;padding-bottom:2mm;border-bottom:1.5px solid #56716f;color:#143038;break-after:avoid}
-    #printReport h3{font-size:11pt;margin:5mm 0 2mm;color:#244e4b;break-after:avoid}
-    #printReport p{margin:2mm 0 3mm;text-align:justify}
-    #printReport .report-kicker{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#55716d;margin-bottom:3mm}
-    #printReport .report-subtitle{font-size:10pt;color:#526368;margin:0 0 6mm}
-    #printReport .report-meta{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;padding:4mm 0;border-top:1px solid #ccd6d4;border-bottom:1px solid #ccd6d4;margin-bottom:6mm}
-    #printReport .report-meta div{font-size:9pt}
-    #printReport .report-meta b{display:block;color:#526368;font-size:8pt;text-transform:uppercase}
-    #printReport .report-kpis{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:4mm 0 7mm}
-    #printReport .report-kpi{border:1px solid #d5dfdc;padding:3mm;border-radius:2mm;break-inside:avoid}
-    #printReport .report-kpi small{display:block;color:#526368;font-size:8pt}
-    #printReport .report-kpi strong{font-size:15pt;color:#143038}
-    #printReport .report-table{width:100%;border-collapse:collapse;margin:3mm 0 4mm;font-size:8.8pt}
-    #printReport .report-table th,#printReport .report-table td{border:1px solid #d5dfdc;padding:2mm 2.5mm;text-align:left;vertical-align:top}
-    #printReport .report-table th{background:#eef3f1;color:#244e4b}
-    #printReport .report-analysis{background:#f4f7f6;border-left:3px solid #6b918a;padding:3mm 4mm;margin:3mm 0 5mm;text-align:justify;break-inside:avoid}
-    #printReport .report-recommendations li{margin:0 0 3mm;padding-left:1mm}
-    #printReport .report-priority{font-weight:bold;color:#244e4b}
-    #printReport details{display:block!important;margin:3mm 0 5mm;break-inside:auto}
-    #printReport details>summary{font-weight:bold;font-size:10pt;color:#143038;list-style:none;padding:2mm 0;border-bottom:1px solid #d5dfdc}
-    #printReport details>summary::-webkit-details-marker{display:none}
-    #printReport details details{margin-left:4mm}
-    #printReport .dr{display:flex;justify-content:space-between;gap:5mm;padding:1.5mm 2mm;border-bottom:1px solid #edf0ef;font-size:8.7pt}
-    #printReport .dr b{font-weight:600;text-align:right}
-    #printReport .sb{display:none}
-    #printReport .tg{display:inline!important;background:none!important;color:inherit!important;padding:0!important}
-    #printReport .report-method{font-size:8.7pt;color:#526368}
-    #printReport .report-footer{margin-top:10mm;padding-top:3mm;border-top:1px solid #ccd6d4;font-size:8pt;color:#667674}
-  }
+
+/* Relatório independente para impressão/PDF */
+#printReport{display:none}
+@media print{
+  @page{size:A4 portrait;margin:18mm 16mm 18mm 18mm}
+  html,body{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important;color:#202b30!important}
+  body>*:not(#printReport){display:none!important}
+  #printReport{display:block!important;position:static!important;width:100%!important;color:#202b30!important;font:10.5pt/1.48 Arial,Helvetica,sans-serif!important;background:#fff!important}
+  #printReport *{box-sizing:border-box}
+  #printReport h1{font-size:21pt;line-height:1.18;margin:0 0 7mm;color:#143038}
+  #printReport h2{font-size:14pt;margin:9mm 0 3mm;padding-bottom:2mm;border-bottom:1.5px solid #56716f;color:#143038;break-after:avoid}
+  #printReport h3{font-size:11pt;margin:5mm 0 2mm;color:#244e4b;break-after:avoid}
+  #printReport p{margin:2mm 0 3mm;text-align:justify}
+  #printReport .report-kicker{font-size:8.5pt;letter-spacing:.08em;text-transform:uppercase;color:#55716d;margin-bottom:3mm}
+  #printReport .report-subtitle{font-size:10pt;color:#526368;margin:0 0 6mm}
+  #printReport .report-meta{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;padding:4mm 0;border-top:1px solid #ccd6d4;border-bottom:1px solid #ccd6d4;margin-bottom:6mm}
+  #printReport .report-meta div{font-size:9pt}
+  #printReport .report-meta b{display:block;color:#526368;font-size:8pt;text-transform:uppercase}
+  #printReport .report-kpis{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:4mm 0 7mm}
+  #printReport .report-kpi{border:1px solid #d5dfdc;padding:3mm;border-radius:2mm;break-inside:avoid}
+  #printReport .report-kpi small{display:block;color:#526368;font-size:8pt}
+  #printReport .report-kpi strong{font-size:15pt;color:#143038}
+  #printReport .report-analysis{background:#f4f7f6;border-left:3px solid #6b918a;padding:3mm 4mm;margin:3mm 0 5mm;text-align:justify;break-inside:avoid}
+  #printReport .report-recommendations li{margin:0 0 3mm;padding-left:1mm}
+  #printReport details{display:block!important;margin:3mm 0 5mm;break-inside:auto}
+  #printReport details>summary{font-weight:bold;font-size:10pt;color:#143038;list-style:none;padding:2mm 0;border-bottom:1px solid #d5dfdc}
+  #printReport details>summary::-webkit-details-marker{display:none}
+  #printReport details details{margin-left:4mm}
+  #printReport .dr{display:flex;justify-content:space-between;gap:5mm;padding:1.5mm 2mm;border-bottom:1px solid #edf0ef;font-size:8.7pt}
+  #printReport .dr b{font-weight:600;text-align:right}
+  #printReport .sb{display:none}
+  #printReport .tg{display:inline!important;background:none!important;color:inherit!important;padding:0!important}
+  #printReport .report-footer{margin-top:10mm;padding-top:3mm;border-top:1px solid #ccd6d4;font-size:8pt;color:#667674}
+}
 
 /* Modal de Análise Comparativa e Matriz de Armadilha */
 .analytics-box{max-width:1120px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px}
@@ -565,9 +557,7 @@ body.rank-closed .sheet{right:14px}
   .risk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
   .an-chart-wrap{height:300px}
 }
-
 </style>
- <!-- Open Graph / WhatsApp / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://geomnf.github.io/participa_governa_ambiental_nordeste/index.html" />
 <meta property="og:title" content="Participação e governança ambiental municipal: territórios costeiros" />
@@ -580,7 +570,6 @@ body.rank-closed .sheet{right:14px}
 <body>
 <div id="map"></div>
 
-<!-- Barra flutuante de controles sobre o mapa (desktop) -->
 <div id="mapFloat" class="map-float" aria-label="Controles flutuantes do mapa">
   <div class="glass tb" role="toolbar" aria-label="Controles do mapa">
     <button id="tgCtrl" title="Mostrar ou ocultar painel de filtros e indicadores" aria-label="Alternar filtros"><i>☰</i><span>Filtros</span></button>
@@ -592,7 +581,6 @@ body.rank-closed .sheet{right:14px}
   </div>
 </div>
 
-<!-- Tela inicial sobre o projeto -->
 <section id="introScreen" class="intro-screen" role="dialog" aria-modal="true" aria-labelledby="introTitle">
   <div class="glass intro-card">
     <div class="intro-head">
@@ -631,7 +619,6 @@ body.rank-closed .sheet{right:14px}
         <a href="./repositorio.html">Repositório</a>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -641,8 +628,7 @@ body.rank-closed .sheet{right:14px}
       <img src="./logo-projeto.png" alt="Logo do projeto" class="brand-logo">
     </a>
     <div class="brand-text">
-      <h1>Participação e governança ambiental no Nordeste
-</h1>
+      <h1>Participação e governança ambiental no Nordeste</h1>
       <p id="status"><span class="dot"></span><span>Carregando base…</span></p>
     </div>
   </div>
@@ -664,7 +650,6 @@ body.rank-closed .sheet{right:14px}
   </nav>
 </header>
 
-<!-- Controles rápidos compactos para celular -->
 <div id="mobTools" class="mob-tools" aria-label="Controles rápidos">
   <div class="glass mob-pill-group">
     <button type="button" id="dockMap" class="on">🗺 Mapa</button>
@@ -682,7 +667,6 @@ body.rank-closed .sheet{right:14px}
 <div id="activeFilters" class="active-filters hidden" aria-label="Filtros ativos"></div>
 <div id="toast" class="glass toast hidden"></div>
 
-<!-- Legenda sempre visível no mapa (mobile) -->
 <div id="mobLegend" class="glass mob-legend" aria-label="Legenda do mapa">
   <div class="mob-legend-head">
     <span>Legenda</span>
@@ -700,7 +684,6 @@ body.rank-closed .sheet{right:14px}
     <input id="search" type="search" placeholder="Buscar município, UF ou região" aria-label="Buscar unidade territorial">
   </div>
   <div class="scroll">
-    <!-- Filtros territoriais + filtro contextual dinâmico -->
     <div class="sec">
       <span class="lab">Estado (UF)</span><select id="fUF" aria-label="UF"></select>
       <span class="lab">Município</span><select id="fMUN" aria-label="Município"></select>
@@ -709,12 +692,10 @@ body.rank-closed .sheet{right:14px}
         <span class="lab">Filtrar por contexto socioambiental</span>
         <select id="ctxVar" aria-label="Variável de contexto socioambiental"></select>
 
-        <!-- Controle para variável categórica -->
         <div id="ctxCatWrap" class="hidden" style="margin-top:7px">
           <select id="ctxCatVal" aria-label="Categoria da variável de contexto"></select>
         </div>
 
-        <!-- Controle para variável numérica: faixas na escala de 100% / faixas dos dados ou intervalo -->
         <div id="ctxNumWrap" class="hidden" style="margin-top:7px">
           <select id="ctxNumRange" aria-label="Faixa de classificação"></select>
           <div id="ctxCustomWrap" class="ctx-row hidden">
@@ -726,7 +707,6 @@ body.rank-closed .sheet{right:14px}
       </div>
     </div>
 
-    <!-- 1. Indicador + Métrica -->
     <div class="sec">
       <div class="sec-h"><h3>Indicador</h3><span id="indCount"></span></div>
       <div class="ind-list" id="inds"></div>
@@ -740,18 +720,15 @@ body.rank-closed .sheet{right:14px}
           <button data-v="ns">Não sabe</button>
           <button data-v="sr">Sem resposta</button>
         </div>
-        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Score (%) = pontos obtidos ÷ pontos máximos do bloco. 
-          As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
+        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Score (%) = pontos obtidos ÷ pontos máximos do bloco. As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
       </div>
     </div>
 
-    <!-- 2. Tema -->
     <div class="sec hidden" id="themeSec">
       <div class="sec-h"><h3>Tema</h3><span id="dimHint"></span></div>
       <div class="chips" id="dims"></div>
     </div>
 
-    <!-- 3. Detalhamento / Quesitos do tema -->
     <div class="sec hidden" id="detailSec">
       <div class="sec-h"><h3>Detalhamento</h3><span id="detailHint"></span></div>
       <div class="seg" id="detailMode">
@@ -793,7 +770,6 @@ body.rank-closed .sheet{right:14px}
     <div class="chart"><canvas id="chart"></canvas></div>
   </div>
 
-  <!-- Legenda visível entre Distribuição e Ranking -->
   <div class="sec">
     <div class="sec-h"><h3>Legenda</h3><span>clique para isolar</span></div>
     <div class="legend" id="legend"></div>
@@ -838,7 +814,6 @@ body.rank-closed .sheet{right:14px}
       <button type="button" class="an-tab" id="tabCompare" role="tab" aria-selected="false">Comparador Lado a Lado</button>
     </div>
 
-    <!-- Aba 1: Gráfico de Dispersão -->
     <div id="paneScatter" class="an-pane">
       <div class="an-bar">
         <div class="an-ctrl-group">
@@ -877,7 +852,6 @@ body.rank-closed .sheet{right:14px}
       </div>
     </div>
 
-    <!-- Aba 2: Comparador Lado a Lado -->
     <div id="paneCompare" class="an-pane hidden">
       <div class="an-bar">
         <div class="an-ctrl-group">
@@ -916,27 +890,33 @@ body.rank-closed .sheet{right:14px}
 </div>
 
 <div id="about" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutT">
- <div class="glass box">
-  <button class="x" id="aboutClose" aria-label="Fechar" style="float:right">✕</button>
-  <h2 id="aboutT">Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil
-</h2>
-  <h3>Projeto</h3>
-  <p>Painel web (WebGIS) com a pontuação de capacidades institucionais, participação e governança ambiental dos municípios costeiros:
-    capacidade técnico-administrativa (CTA: recursos humanos, instrumentos de gestão, cofinanciamento, operacionalização e execução) e
-    capacidade político-relacional (CPR), a partir de entrevistas com as secretarias municipais.</p>
-  <h3>Equipe</h3>
-  <dl><dt>Coordenação</dt><dd><span class="ph">Beatriz Mesquita Pedrosa Ferreira e Verônica Soares Fernandes</span></dd><dt>Pesquisadores</dt><dd><span class="ph">Beatriz Mesquita Pedrosa Ferreira (Fundaj), Verônica Soares Fernandes (Fundaj),
-    Edneida Rabêlo Cavalcanti (Fundaj), Maira Egito Alves de Lima (IFAL), Simone Ferreira Teixeira (UPE), Larissa Rodrigues de Menezes (Fundaj) e Murilo Noli da Fonseca (Fundaj)</span></dd>
-    <dt>Design e apoio</dt><dd><span class="ph">Murilo Noli da Fonseca (Fundaj)</span></dd></dl>
-  <h3>Dataset</h3>
-  <dl id="aStats"></dl>
-  <h3>Como ler o mapa</h3>
-  <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo ou média das capacidades), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas de quesitos mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
-  <h3>Fontes</h3>
-  <p><span class="ph">[listar as fontes dos dados, ex.: IBGE, bases municipais, sensoriamento remoto]</span></p>
-  <h3>Contato e código</h3>
-  <dl><dt>Contato</dt><dd><span class="ph">ambiental@fundaj.gov.br</span></dd><dt>Código</dt><dd><span class="ph">[repositório]</span></dd><dt>Dados originais</dt><dd><a href="./repositorio.html" style="color:var(--tide)">Repositório de dados</a></dd></dl>
- </div>
+  <div class="glass box">
+    <button class="x" id="aboutClose" aria-label="Fechar" style="float:right">✕</button>
+    <h2 id="aboutT">Participação e governança ambiental municipal em territórios costeiros na região Nordeste do Brasil</h2>
+    <h3>Projeto</h3>
+    <p>Painel web (WebGIS) com a pontuação de capacidades institucionais, participação e governança ambiental dos municípios costeiros:
+      capacidade técnico-administrativa (CTA: recursos humanos, instrumentos de gestão, cofinanciamento, operacionalização e execução) e
+      capacidade político-relacional (CPR), a partir de entrevistas com as secretarias municipais.</p>
+    <h3>Equipe</h3>
+    <dl>
+      <dt>Coordenação</dt><dd><span class="ph">Beatriz Mesquita Pedrosa Ferreira e Verônica Soares Fernandes</span></dd>
+      <dt>Pesquisadores</dt><dd><span class="ph">Beatriz Mesquita Pedrosa Ferreira (Fundaj), Verônica Soares Fernandes (Fundaj),
+        Edneida Rabêlo Cavalcanti (Fundaj), Maira Egito Alves de Lima (IFAL), Simone Ferreira Teixeira (UPE), Larissa Rodrigues de Menezes (Fundaj) e Murilo Noli da Fonseca (Fundaj)</span></dd>
+      <dt>Design e apoio</dt><dd><span class="ph">Murilo Noli da Fonseca (Fundaj)</span></dd>
+    </dl>
+    <h3>Dataset</h3>
+    <dl id="aStats"></dl>
+    <h3>Como ler o mapa</h3>
+    <p>Cada bloco pode ser visto como <b>pontuação (%)</b> (pontos ÷ máximo ou média das capacidades), <b>pontos</b> ou participação das respostas <b>Não</b>, <b>Não sabe</b> e <b>Sem resposta</b>. Os temas de quesitos mostram a resposta de cada município a cada pergunta. A classificação numérica pode ser por quantis, intervalos iguais ou contínua. Clique na legenda ou no gráfico para isolar uma classe.</p>
+    <h3>Fontes</h3>
+    <p><span class="ph">IBGE, bases municipais e sensoriamento remoto</span></p>
+    <h3>Contato e código</h3>
+    <dl>
+      <dt>Contato</dt><dd><span class="ph">ambiental@fundaj.gov.br</span></dd>
+      <dt>Código</dt><dd><a href="https://geomnf.github.io/participa_governa_ambiental_nordeste/index.html" style="color:var(--tide)">Repositório do projeto</a></dd>
+      <dt>Dados originais</dt><dd><a href="./repositorio.html" style="color:var(--tide)">Repositório de dados</a></dd>
+    </dl>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -973,7 +953,6 @@ const BL={
   ART:S("2.3 Articulação Intergovernamental e Governança Multinível","CPR_Articula")
 };
 
-/* 1.1 Recursos humanos e estrutura */
 BL.RH.qs=QS(
   "TFT=Total Força Trabalho|"+
   "SERV_CONC=Servidores Concursados|"+
@@ -983,7 +962,6 @@ BL.RH.qs=QS(
   "FORM_COMPL=Formação Complementar do Gestor"
 );
 
-/* 1.2 Instrumentos de Gestão, Planejamento e Legislação */
 BL.INSTR.qs=QS(
   "POLITICA_MA=Política de Meio Ambiente|"+
   "PLANO_DIR=Plano Diretor Municipal|"+
@@ -996,7 +974,6 @@ BL.INSTR.qs=QS(
   "AUTON_GEST_AGUA=Grau de autonomia na gestão de águas"
 );
 
-/* 1.3 Capacidade Orçamentária e Financeira (Recursos) */
 BL.COF.qs=QS(
   "RECUR_PROPR=Recurso próprio|"+
   "FUND_NAC_MA=Fundo Nacional de Meio Ambiente|"+
@@ -1008,12 +985,10 @@ BL.COF.qs=QS(
   "ST_PROP_SECRET=Setor próprio de projetos na secretaria"
 );
 
-/* 1.4 Operacionalização, execução e monitoramento */
 BL.OEM.qs=QS(
   "MEC_MONITOR=Mecanismos de Monitoramento/Avaliação Formal"
 );
 
-/* 1.4 Programas, projetos e execução */
 BL.PROG.qs=QS(
   "PROG_PROJ_VIG=Programas e Projetos em Vigência|"+
   "PROG_PROJ_VIG_V1=Detalhamento Programa/Projeto 1|"+
@@ -1022,7 +997,6 @@ BL.PROG.qs=QS(
   "ATIV_ACOES=Principais Atividades/Ações Desempenhadas"
 );
 
-/* 1.4 Fiscalização ambiental */
 BL.FISC.qs=QS(
   "FISC_AMB=Realiza Fiscalização Ambiental|"+
   "ST_FISC_PROP=Setor Próprio de Fiscalização|"+
@@ -1030,7 +1004,6 @@ BL.FISC.qs=QS(
   "PENALIDADES=Penalidades Definidas"
 );
 
-/* 1.4 Defesa civil e prevenção a riscos */
 BL.DEF.qs=QS(
   "DEF_CIV_ESTRU=Defesa Civil Estruturada|"+
   "PLAN_DEF_CIV=Plano de Defesa Civil|"+
@@ -1039,21 +1012,18 @@ BL.DEF.qs=QS(
   "PREV_AGUA_ENCH=Ações Preventivas Enchentes/Águas"
 );
 
-/* 2.1 Participação Social e Controle Democrático */
 BL.PART.qs=QS(
   "CONSEL_AMB_ATV=Conselhos Ambientais Ativos|"+
   "CONSEL_AMB=Conselho Ambiental no Município|"+
   "PAUT_AMB_CONSEL=Pautas Ambientais Tratadas no Conselho"
 );
 
-/* 2.2 Cooperação Intermunicipal e Arranjos Associativos */
 BL.COOP.qs=QS(
   "CONV_GEST_AGUA=Convênio Gestão de Águas|"+
   "CONS_PUBLICO=Inserido em Consórcio Público|"+
   "OUTRO_MUN_AMB=Outros municípios as atividades relativas às questões ambientais são tratadas"
 );
 
-/* 2.3 Articulação Intergovernamental e Governança Multinível */
 BL.ART.qs=QS(
   "ARTICULA_SECRE_MUN=Articulação com Secretarias Municipais|"+
   "ARTICULA_SECRE_EST=Articulação com Órgãos Estaduais|"+
@@ -1063,7 +1033,6 @@ BL.ART.qs=QS(
 const YN_IND=(label,cat)=>({label,cat,dict:YN,order:YN_ORDER,colors:YNC});
 const RISK_IND=(label,short,cat)=>({label,short,cat,order:RISK_ORDER,colors:RISK_COLORS});
 
-/* Variáveis de Território e contexto socioambiental organizadas por temas */
 const TERR_ENV_INDS=[
   {label:"Índice de Vulnerabilidade Climática",short:"IVClimatica",val:"IVClimatica",unit:"idx",dec:2,polarity:"high-bad"},
   {label:"Índice de Vulnerabilidade das Famílias do Cadastro Único",short:"IVCAD",val:"IVCAD",unit:"idx",dec:2,polarity:"high-bad"},
@@ -1115,37 +1084,19 @@ const TERR_INST_INDS=[
 ];
 
 const CONTEXT_GROUPS=[
-  {
-    group:"Vulnerabilidade e meio ambiente",
-    items:TERR_ENV_INDS.filter(x=>(x.cat||x.val)!=="UCONS")
-  },
-  {
-    group:"Riscos socioambientais",
-    items:TERR_RISK_INDS
-  },
-  {
-    group:"Educação, renda e finanças",
-    items:TERR_SOCIO_INDS
-  },
-  {
-    group:"Proteção e defesa civil",
-    items:TERR_DEF_INDS
-  },
-  {
-    group:"Secretaria e sede",
-    items:TERR_INST_INDS.filter(x=>x.cat!=="SIGLA_UF")
-  }
+  {group:"Vulnerabilidade e meio ambiente",items:TERR_ENV_INDS.filter(x=>(x.cat||x.val)!=="UCONS")},
+  {group:"Riscos socioambientais",items:TERR_RISK_INDS},
+  {group:"Educação, renda e finanças",items:TERR_SOCIO_INDS},
+  {group:"Proteção e defesa civil",items:TERR_DEF_INDS},
+  {group:"Secretaria e sede",items:TERR_INST_INDS.filter(x=>x.cat!=="SIGLA_UF")}
 ];
 
-/* Hierarquia em 3 níveis: Indicador -> Tema -> Detalhamento (Índice do tema | Quesitos) */
 const MAIN_INDICATORS=[
   {
     id:"media",
     label:"Média geral",
     tag:"Média",
-    themes:[
-      {id:"media_geral",label:"Índice geral (CTA e CPR)",block:BL.MEDIA}
-    ]
+    themes:[{id:"media_geral",label:"Índice geral (CTA e CPR)",block:BL.MEDIA}]
   },
   {
     id:"cta",
@@ -1207,6 +1158,7 @@ const PAL_GOOD=["#b42318","#e76f51","#f4d35e","#9bcf8a","#238b45"];
 const PAL_BAD=["#238b45","#9bcf8a","#f4d35e","#e76f51","#b42318"];
 const PAL_NEUTRAL=["#eff3f8","#bdd7e7","#6baed6","#3182bd","#08519c"];
 let PAL=PAL_NEUTRAL;
+
 function paletteDirection(){
   if(!ind)return "neutral";
   if(ind.polarity==="high-good"||ind.polarity==="high-bad"||ind.polarity==="neutral")return ind.polarity;
@@ -1219,6 +1171,7 @@ function setPal(){
   PAL=direction==="high-good"?PAL_GOOD:direction==="high-bad"?PAL_BAD:PAL_NEUTRAL;
   PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
 }
+
 const $=id=>document.getElementById(id);
 let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
     breaks=[],activeClass=null,sortDir="desc",chart=null,layer=null;
@@ -1227,20 +1180,21 @@ const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],
 L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
 const FP=()=>innerWidth>900?{paddingTopLeft:[360,96],paddingBottomRight:[360,20]}:{padding:[55,24]};
 const TILES={
- osmLight:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}),
- osmDark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO",maxZoom:20}),
- sat:L.tileLayer("https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",{subdomains:"0123",attribution:"Imagens © Google",maxZoom:20})
+  osmLight:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}),
+  osmDark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO",maxZoom:20}),
+  sat:L.tileLayer("https://mt{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}",{subdomains:"0123",attribution:"Imagens © Google",maxZoom:20})
 };
 let theme="light",baseKind="osm",baseLayer=null;
 try{theme=localStorage.getItem("ovs-theme")||"light"}catch(e){}
 const onLight=()=>theme==="light"&&baseKind==="osm";
 const LINE=()=>onLight()?"rgba(20,48,56,.42)":"rgba(255,255,255,.52)",HOV=()=>onLight()?"#143038":"#ffffff";
+
 function applyBase(){
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=baseKind==="sat"?TILES.sat:theme==="dark"?TILES.osmDark:TILES.osmLight;
   baseLayer.addTo(map).bringToBack();
   $("baseBtn").title=baseKind==="sat"?"Mapa-base: Google Satélite (clique para OpenStreetMap)":"Mapa-base: OpenStreetMap (clique para Google Satélite)";
-  if(typeof layer!=="undefined"&&layer)layer.setStyle(style);
+  if(layer)layer.setStyle(style);
 }
 function applyTheme(t){
   theme=t;document.documentElement.dataset.theme=t;
@@ -1254,7 +1208,6 @@ function applyTheme(t){
 }
 L.control.attribution({position:"bottomright",prefix:false}).addTo(map);
 
-/* ---------- utilidades ---------- */
 const props=f=>f&&f.properties||{};
 const code=f=>{const p=props(f);return p.CD_MUN??p.fid??"Sem código"};
 const name=f=>{const p=props(f);return String(p["Município"]??p.NM_MUN??"Sem nome").trim()};
@@ -1309,7 +1262,7 @@ const CATPAL=["#2f9488","#e5865a","#5b8fd9","#d9a13b","#9b6ec2","#58b368","#d963
 let catOrder=[];const catCol=i=>(ind&&ind.colors&&ind.colors[catOrder[i]])||CATPAL[i%CATPAL.length];
 const isCat=()=>!!(ind&&ind.cat);
 function normalizeRiskLabel(t){
-  const norm=t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+  const norm=String(t).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ").trim();
   if(norm==="muito alto")return "Muito alto";
   if(norm==="alto")return "Alto";
   if(norm==="medio")return "Médio";
@@ -1324,10 +1277,9 @@ const catOf=(f,i)=>{
   if(i.order===RISK_ORDER)return normalizeRiskLabel(t);
   return n!==null?"Código "+n:t;
 };
-const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,'pt-BR'))};
+const buildOrder=()=>{const o=ind.order?[...ind.order]:Object.values(ind.dict||{});allF.forEach(f=>{const c=catOf(f,ind);if(c&&!o.includes(c))o.push(c)});return ind.order||ind.dict?o:o.sort((a,b)=>a.localeCompare(b,"pt-BR"))};
 const valText=f=>isCat()?(catOf(f,ind)||"Sem informação"):fmtInd(getV(f),ind);
 
-/* ---------- controles: 1. Indicador -> 2. Tema -> 3. Detalhamento ---------- */
 function syncMapControlsVisibility(){
   const cat=isCat(),single=isSingle(ind);
   $("measureBox").classList.toggle("hidden",cat||single);
@@ -1337,24 +1289,16 @@ function syncMapControlsVisibility(){
 }
 
 function resolveActiveIndicator(){
-  if(!mainInd||!activeTheme){
-    ind=BL.MEDIA;
-    return;
-  }
+  if(!mainInd||!activeTheme){ind=BL.MEDIA;return}
   const blk=themeBlock(activeTheme);
   const qs=themeQs(activeTheme);
   if(blk&&qs.length){
-    if(detailMode==="qs"){
-      if(!qs.includes(ind))ind=qs[0];
-    }else{
-      ind=blk;
-    }
+    if(detailMode==="qs"){if(!qs.includes(ind))ind=qs[0]}
+    else ind=blk;
   }else if(blk){
-    detailMode="block";
-    ind=blk;
+    detailMode="block";ind=blk;
   }else if(qs.length){
-    detailMode="qs";
-    if(!qs.includes(ind))ind=qs[0];
+    detailMode="qs";if(!qs.includes(ind))ind=qs[0];
   }else{
     ind=BL.MEDIA;
   }
@@ -1403,10 +1347,7 @@ function drawDetail(){
   const qs=themeQs(activeTheme);
   const sec=$("detailSec"),modeBox=$("detailMode"),wrap=$("subIndWrap"),selEl=$("subIndSelect");
 
-  if((!blk&&!qs.length)||(blk&&!qs.length)){
-    sec.classList.add("hidden");
-    return;
-  }
+  if((!blk&&!qs.length)||(blk&&!qs.length)){sec.classList.add("hidden");return}
   sec.classList.remove("hidden");
 
   const hasBoth=!!(blk&&qs.length);
@@ -1466,7 +1407,6 @@ $("method").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)ret
 $("search").oninput=()=>refresh();
 $("sortBtn").onclick=()=>{sortDir=sortDir==="desc"?"asc":"desc";$("sortBtn").textContent=sortDir==="desc"?"Maior → menor":"Menor → maior";drawRank()};
 
-/* ---------- classificação e cor ---------- */
 function quant(s,p){const pos=(s.length-1)*p,b=Math.floor(pos);return s[b+1]!==undefined?s[b]+(pos-b)*(s[b+1]-s[b]):s[b]}
 function calcBreaks(values){
   const s=values.filter(v=>v!==null).sort((a,b)=>a-b);
@@ -1491,7 +1431,6 @@ function colorOf(v){
   return PAL[classOf(v)];
 }
 
-/* ---------- mapa ---------- */
 function style(f){
   const isSel=sel===f;let fill,off;
   if(isCat()){const i=catOrder.indexOf(catOf(f,ind));fill=i<0?NODATA:catCol(i);off=activeClass!==null&&i!==activeClass}
@@ -1556,8 +1495,7 @@ $("mobLegendMin").onclick=()=>{
   $("mobLegendMin").textContent=collapsed?"+":"–";
 };
 
-/* ---------- KPIs, gráfico, ranking ---------- */
-function setK(id,t){const e=$(id);if(e.textContent===t)return;e.textContent=t;e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),500)}
+function setK(id,t){const e=$(id);if(!e||e.textContent===t)return;e.textContent=t;e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),500)}
 function drawKPIs(){
   setK("kTotal",`${filtF.length.toLocaleString("pt-BR")} / ${allF.length.toLocaleString("pt-BR")}`);
   const a=b=>avg(filtF.map(f=>sv(f,BL[b],"pct"))),cMed=a("MEDIA"),c1=a("CTA"),c2=a("CPR");
@@ -1626,7 +1564,6 @@ function drawRank(){
     const f=allF.find(x=>String(code(x))===b.dataset.c);if(f)select(f,true)});
 }
 
-/* ---------- perfil hierarquizado ---------- */
 const TG=l=>`<span class="tg" style="background:${YNC[l]||"#9aa7a8"}">${esc(l)}</span>`;
 const sc=(f,b)=>{const a=val(f,b.f.pts),m=val(f,b.f.max);return a===null?"—":fmt(a,0)+"/"+fmt(m,0)+" · "+pct(sv(f,b,"pct"))};
 function pctNum(f,b){const v=sv(f,b,"pct");return v===null?0:Math.max(0,Math.min(100,v))}
@@ -1654,7 +1591,6 @@ function select(f,zoom){
   const metaItems=[
     ["UF",uf(f)||"—"],["Região intermediária",p.NM_RGINT||"—"],["Região imediata",p.NM_RGI||"—"],
     ["Área (km²)",fmt(p.AREA_KM2,1)],
-    
     ["Imóvel da sede",p["Imóvel da Sede"]||"—"],
     ["% de pessoas no CADÚnico",pct(p.CADUNICO_Censo2022)],["Índice de Vulnerabilidade Climática",fmt(p.IVClimatica,2)],
     ["IVCAD",fmt(p.IVCAD,2)],
@@ -1802,7 +1738,7 @@ function reportRecommendations(f){
     [BL.COOP,"CONS_PUBLICO","Avaliar oportunidades de cooperação intermunicipal e participação em consórcios públicos para serviços e ações ambientais."],
     [BL.ART,"ARTICULA_SECRE_MUN","Instituir rotinas de articulação intersetorial entre meio ambiente, planejamento, obras, saúde, assistência social e defesa civil."],
     [BL.ART,"ARTICULA_SECRE_EST","Ampliar a coordenação com órgãos estaduais para apoio técnico, fiscalização, financiamento e execução de políticas."],
-    [BL.ART,"ARTICULA_SECRE_FEDERAL","Fortalecer a interlocução com órgãos federais e a capacidade de acessar programas, assistência técnica e recursos." ]
+    [BL.ART,"ARTICULA_SECRE_FEDERAL","Fortalecer a interlocução com órgãos federais e a capacidade de acessar programas, assistência técnica e recursos."]
   ];
   const recs=[],seen=new Set();let unknown=0,missing=0,negative=0;
   const allBlocks=[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF,BL.PART,BL.COOP,BL.ART];
@@ -1875,16 +1811,9 @@ if(_expBtn)_expBtn.onclick=()=>{
   setTimeout(restore,1500);
 };
 
-/* ---------- filtros territoriais + filtro contextual dinâmico ---------- */
 const FILT_IDS=["fUF","fMUN"];
-const FILT_LABELS={
-  fUF:"UF",
-  fMUN:"Município"
-};
-const FILT_KEYS={
-  fUF:"SIGLA_UF",
-  fMUN:"_MUN"
-};
+const FILT_LABELS={fUF:"UF",fMUN:"Município"};
+const FILT_KEYS={fUF:"SIGLA_UF",fMUN:"_MUN"};
 const BIN_KEYS=new Set(["SEMIARIDO","CAATINGA"]);
 
 const SCALE_100_BANDS=[
@@ -2163,30 +2092,11 @@ FILT_IDS.forEach(id=>$(id).onchange=()=>{
   }
 });
 
-$("ctxVar").onchange=()=>{
-  activeClass=null;
-  syncContextControls(true);
-  refresh(true);
-};
-$("ctxCatVal").onchange=()=>{
-  activeClass=null;
-  refresh(true);
-};
-$("ctxNumRange").onchange=()=>{
-  activeClass=null;
-  updateContextNumericBounds();
-  refresh(true);
-};
-$("ctxMin").oninput=()=>{
-  activeClass=null;
-  updateContextNumericBounds();
-  refresh(true);
-};
-$("ctxMax").oninput=()=>{
-  activeClass=null;
-  updateContextNumericBounds();
-  refresh(true);
-};
+$("ctxVar").onchange=()=>{activeClass=null;syncContextControls(true);refresh(true)};
+$("ctxCatVal").onchange=()=>{activeClass=null;refresh(true)};
+$("ctxNumRange").onchange=()=>{activeClass=null;updateContextNumericBounds();refresh(true)};
+$("ctxMin").oninput=()=>{activeClass=null;updateContextNumericBounds();refresh(true)};
+$("ctxMax").oninput=()=>{activeClass=null;updateContextNumericBounds();refresh(true)};
 
 function refresh(first){
   const q=$("search").value.trim().toLowerCase();
@@ -2201,7 +2111,6 @@ function refresh(first){
   drawMap(first===true);drawKPIs();drawChart();drawRank();
 }
 
-/* ---------- tela inicial, exportação e painéis ---------- */
 function closeIntro(){
   $("introScreen").classList.add("hidden");
   setTimeout(()=>map.invalidateSize(),120);
@@ -2223,6 +2132,7 @@ function syncPanelButtons(){
   $("dockCtrl").classList.toggle("on",ctrlOpen&&!rankOpen);
   $("dockRank").classList.toggle("on",rankOpen&&!ctrlOpen);
   $("dockMap").classList.toggle("on",!ctrlOpen&&!rankOpen);
+  setTimeout(()=>map.invalidateSize(),180);
 }
 function setMobileMode(mode){
   if(mode==="ctrl"){
@@ -2273,11 +2183,14 @@ $("mobThemeBtn").onclick=()=>$("themeBtn").click();
 $("aboutBtn").onclick=()=>$("about").classList.remove("hidden");
 $("aboutClose").onclick=()=>$("about").classList.add("hidden");
 $("about").onclick=e=>{if(e.target.id==="about")$("about").classList.add("hidden")};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("about").classList.add("hidden")});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    $("about").classList.add("hidden");
+    $("analyticsModal").classList.add("hidden");
+  }
+});
 applyTheme(theme);
 
-
-/* ---------- carregamento ---------- */
 async function load(){
   try{
     const r=await fetch(GEOJSON_URL,{cache:"no-store"});
@@ -2312,7 +2225,7 @@ async function load(){
     t.innerHTML=`<b>Não foi possível abrir ${esc(GEOJSON_URL)}.</b><br>Coloque o arquivo na mesma pasta do index.html, confira o nome e abra a página por um servidor local (ex.: <code>python -m http.server</code>). Detalhe: ${esc(e.message)}`;
   }
 }
-/* ---------- Matriz de Armadilha (Dispersão) e Comparador Lado a Lado ---------- */
+
 let trapScatterChart=null,cmpRadarChart=null,cmpCodeA=null,cmpCodeB=null;
 const CAPAG_PAL={A:"#2b6e52",B:"#1f4e5f",C:"#d99000",D:"#b84a39",ND:"#8fa0a2"};
 const RISK_7=[
@@ -2332,7 +2245,7 @@ function capagNorm(f){
 }
 
 function riskBadgeClass(label){
-  const norm=String(label||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  const norm=String(label||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   if(norm==="muito alto")return "rb-ma";
   if(norm==="alto")return "rb-a";
   if(norm==="medio")return "rb-m";
@@ -2371,15 +2284,13 @@ function drawTrapScatter(){
   if(!canvas||typeof Chart==="undefined")return;
   const xMode=$("scXMode").value;
   const yMode=$("scYMode").value;
-  if(yMode==="cpr"&&xMode!=="cta")$("scXMode").value="cta";
-  const activeX=$("scXMode").value;
 
-  const xLabel=activeX==="cta"?"CTA · Capacidade Técnico-Administrativa (%)":activeX==="cpr"?"CPR · Capacidade Político-Relacional (%)":"Média Geral de Capacidade Estatal (%)";
+  const xLabel=xMode==="cta"?"CTA · Capacidade Técnico-Administrativa (%)":xMode==="cpr"?"CPR · Capacidade Político-Relacional (%)":"Média Geral de Capacidade Estatal (%)";
   const yLabel=yMode==="ivclim"?"Índice de Vulnerabilidade Climática (IVClimática)":yMode==="cadunico"?"Pressão Social · Inscritos no CadÚnico (%)":"CPR · Capacidade Político-Relacional (%)";
 
   const pts=[];
   filtF.forEach(f=>{
-    const xVal=activeX==="cta"?sv(f,BL.CTA,"pct"):activeX==="cpr"?sv(f,BL.CPR,"pct"):sv(f,BL.MEDIA,"pct");
+    const xVal=xMode==="cta"?sv(f,BL.CTA,"pct"):xMode==="cpr"?sv(f,BL.CPR,"pct"):sv(f,BL.MEDIA,"pct");
     const yVal=yMode==="ivclim"?val(f,"IVClimatica"):yMode==="cadunico"?val(f,"CADUNICO_Censo2022"):sv(f,BL.CPR,"pct");
     if(xVal===null||yVal===null)return;
     const pop=val(f,"POP_2022")||15000;
@@ -2618,7 +2529,6 @@ $("sendCmpBtn").onclick=()=>{
   cmpCodeA=String(code(sel));
   openAnalyticsModal("compare");
 };
-addEventListener("keydown",e=>{if(e.key==="Escape")$("analyticsModal").classList.add("hidden")});
 
 load();
 </script>
