@@ -486,6 +486,65 @@ body.rank-closed .sheet{right:14px}
     #printReport .report-method{font-size:8.7pt;color:#526368}
     #printReport .report-footer{margin-top:10mm;padding-top:3mm;border-top:1px solid #ccd6d4;font-size:8pt;color:#667674}
   }
+
+/* Modal de Análise Comparativa e Matriz de Armadilha */
+.analytics-box{max-width:1120px;width:100%;max-height:90vh;overflow:auto;padding:22px 26px}
+.an-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.an-head h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.an-head p{margin:4px 0 0;color:var(--mute);font-size:12.5px}
+.an-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.an-tab{padding:8px 14px;border-radius:10px;background:var(--raise);border:1px solid var(--line);font-weight:700;font-size:12px;color:var(--soft);transition:.18s}
+.an-tab:hover{border-color:var(--tide);color:var(--ink)}
+.an-tab.on{background:var(--tide);color:var(--onTide);border-color:var(--tide)}
+.an-pane{margin-top:16px}
+.an-bar{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:var(--raise);border:1px solid var(--line)}
+.an-ctrl-group{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.an-field{display:flex;flex-direction:column;gap:4px;min-width:185px}
+.an-field label{font-size:11px;color:var(--mute);font-weight:600}
+.an-chart-wrap{position:relative;height:360px;margin-top:14px;padding:14px;border-radius:14px;background:var(--raise);border:1px solid var(--line)}
+.an-legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--raise);border:1px solid var(--line);font-size:11.5px;color:var(--soft)}
+.an-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.cmp-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;margin-top:14px;align-items:stretch}
+.cmp-card{padding:15px;border-radius:14px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.cmp-card.pos{border-top:3px solid #2b6e52}
+.cmp-card.neg{border-top:3px solid #b84a39}
+.cmp-card h3{font-size:17px;font-weight:800;margin:0}
+.cmp-sub{font-size:11.5px;color:var(--mute)}
+.cmp-kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cmp-kpi{padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
+.cmp-kpi small{display:block;font-size:10px;color:var(--mute)}
+.cmp-kpi b{display:block;font-size:13.5px;font-weight:700;margin-top:2px}
+.cmp-bars{display:grid;gap:7px}
+.cmp-brow{display:grid;gap:3px;font-size:11.5px}
+.cmp-brow-top{display:flex;justify-content:space-between;gap:8px;color:var(--soft)}
+.cmp-brow-top b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cmp-track{height:6px;border-radius:99px;background:var(--panel);overflow:hidden}
+.cmp-fill-a{height:100%;background:#2b6e52}
+.cmp-fill-b{height:100%;background:#b84a39}
+.cmp-radar-card{padding:14px;border-radius:14px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column}
+.cmp-radar-wrap{position:relative;flex:1;min-height:330px}
+.risk-box{margin-top:14px;padding:14px;border-radius:14px;background:var(--raise);border:1px solid var(--line)}
+.risk-box h4{margin:0 0 10px;font-family:"Bricolage Grotesque",sans-serif;font-size:14px}
+.risk-cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.risk-item{padding:9px;border-radius:10px;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.risk-item-title{font-size:10.5px;font-weight:700;color:var(--soft);min-height:2.4em;line-height:1.25}
+.risk-item-mun{font-size:10px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.risk-badge{display:inline-block;padding:2px 6px;border-radius:6px;font-size:10.5px;font-weight:700;text-align:center}
+.rb-ma{background:rgba(180,35,24,.16);color:#b42318}
+.rb-a{background:rgba(231,111,81,.18);color:#c2492d}
+.rb-m{background:rgba(217,144,0,.18);color:#9a6700}
+.rb-b{background:rgba(43,110,82,.16);color:#2b6e52}
+.rb-na{background:var(--raise);color:var(--mute)}
+[data-theme=dark] .rb-ma{color:#f98074}
+[data-theme=dark] .rb-a{color:#f4a28c}
+[data-theme=dark] .rb-m{color:#f4d35e}
+[data-theme=dark] .rb-b{color:#7fd4ae}
+@media(max-width:960px){
+  .cmp-grid{grid-template-columns:1fr}
+  .risk-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .an-chart-wrap{height:300px}
+}
+
 </style>
  <!-- Open Graph / WhatsApp / Facebook -->
 <meta property="og:type" content="website" />
@@ -563,6 +622,7 @@ body.rank-closed .sheet{right:14px}
   <div class="tb" role="toolbar" aria-label="Controles do mapa">
     <button id="tgCtrl" title="Mostrar ou ocultar painel de filtros e indicadores" aria-label="Alternar filtros"><i>☰</i><span>Filtros</span></button>
     <button id="tgRank" title="Mostrar ou ocultar painel de distribuição e ranking" aria-label="Alternar análise"><i>▤</i><span>Análise</span></button>
+    <button id="matrixCmpBtn" title="Matriz de Armadilha e Comparador entre Municípios" aria-label="Matriz e Comparador"><i>◫</i><span>Matriz &amp; Comp.</span></button>
     <button id="fitBtn" title="Enquadrar o mapa nas unidades" aria-label="Enquadrar mapa"><i>⤢</i><span>Enquadrar</span></button>
     <button id="baseBtn" title="Mapa-base: OpenStreetMap / Google Satélite" aria-label="Alternar mapa-base"><i>🛰</i><span>Mapa-base</span></button>
     <button id="themeBtn" title="Tema claro / escuro" aria-label="Alternar tema"><i id="themeIco">☾</i><span>Tema</span></button>
@@ -583,6 +643,7 @@ body.rank-closed .sheet{right:14px}
     <button type="button" id="dockRank">▤ Análise</button>
   </div>
   <div class="glass mob-icon-group">
+    <button type="button" id="mobMatrixBtn" title="Matriz de Armadilha e Comparador" aria-label="Matriz e Comparador">◫</button>
     <button type="button" id="mobFitBtn" title="Enquadrar mapa" aria-label="Enquadrar mapa">⤢</button>
     <button type="button" id="mobBaseBtn" title="Alternar mapa-base" aria-label="Alternar mapa-base">🛰</button>
     <button type="button" id="mobThemeBtn" title="Alternar tema" aria-label="Alternar tema">☾</button>
@@ -719,7 +780,8 @@ body.rank-closed .sheet{right:14px}
 <section id="sheet" class="glass sheet" aria-live="polite">
   <div class="sheet-h">
     <div><h2 id="sCode">—</h2><small id="sCat"></small></div>
-    <button type="button" class="chip" id="exportPdfBtn" style="margin-left:auto" title="Gerar ou salvar relatório em PDF do município selecionado">⇩ Exportar PDF</button>
+    <button type="button" class="chip" id="sendCmpBtn" style="margin-left:auto" title="Abrir este município no comparador lado a lado">⇄ Comparar</button>
+    <button type="button" class="chip" id="exportPdfBtn" title="Gerar ou salvar relatório em PDF do município selecionado">⇩ Exportar PDF</button>
     <button class="x" id="sClose" aria-label="Fechar perfil" style="margin-left:0">✕</button>
   </div>
   <div class="scroll">
@@ -730,6 +792,98 @@ body.rank-closed .sheet{right:14px}
 </section>
 
 <div id="printReport" aria-hidden="true"></div>
+
+<div id="analyticsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="analyticsModalTitle">
+  <div class="glass analytics-box">
+    <div class="an-head">
+      <div>
+        <h2 id="analyticsModalTitle">Matriz de Armadilha &amp; Comparador Municipal</h2>
+        <p>Cruzamento entre capacidade estatal, saúde fiscal (CAPAG) e vulnerabilidade socioambiental, com comparação estrutural entre municípios.</p>
+      </div>
+      <button class="x" id="analyticsClose" aria-label="Fechar janela">✕</button>
+    </div>
+
+    <div class="an-tabs" role="tablist">
+      <button type="button" class="an-tab on" id="tabScatter" role="tab" aria-selected="true">1. Matriz de Armadilha (Dispersão)</button>
+      <button type="button" class="an-tab" id="tabCompare" role="tab" aria-selected="false">2. Comparador Lado a Lado</button>
+    </div>
+
+    <!-- Aba 1: Gráfico de Dispersão -->
+    <div id="paneScatter" class="an-pane">
+      <div class="an-bar">
+        <div class="an-ctrl-group">
+          <div class="an-field">
+            <label for="scXMode">Eixo X · Dimensão de Capacidade</label>
+            <select id="scXMode">
+              <option value="media">Média Geral de Capacidade (%)</option>
+              <option value="cta">CTA · Técnico-Administrativa (%)</option>
+              <option value="cpr">CPR · Político-Relacional (%)</option>
+            </select>
+          </div>
+          <div class="an-field">
+            <label for="scYMode">Eixo Y · Cruzamento Analítico</label>
+            <select id="scYMode">
+              <option value="ivclim">Vulnerabilidade Climática (IVClimática)</option>
+              <option value="cadunico">Pressão Social (CadÚnico %)</option>
+              <option value="cpr">Relação CTA × CPR (CPR % no Eixo Y)</option>
+            </select>
+          </div>
+        </div>
+        <div style="font-size:11.5px;color:var(--mute)" id="scCountInfo">Exibindo municípios filtrados · clique em um ponto para abrir a ficha</div>
+      </div>
+
+      <div class="an-chart-wrap">
+        <canvas id="trapScatterChart"></canvas>
+      </div>
+
+      <div class="an-legend">
+        <span><b>Cores por CAPAG:</b></span>
+        <span><i class="an-dot" style="background:#2b6e52"></i>CAPAG A</span>
+        <span><i class="an-dot" style="background:#1f4e5f"></i>CAPAG B</span>
+        <span><i class="an-dot" style="background:#d99000"></i>CAPAG C</span>
+        <span><i class="an-dot" style="background:#b84a39"></i>CAPAG D</span>
+        <span><i class="an-dot" style="background:#8fa0a2"></i>n.d. / n.e. / Sem nota</span>
+        <span style="margin-left:auto;color:var(--ink)"><b>Tamanho do ponto:</b> proporcional à população (Censo 2022)</span>
+      </div>
+    </div>
+
+    <!-- Aba 2: Comparador Lado a Lado -->
+    <div id="paneCompare" class="an-pane hidden">
+      <div class="an-bar">
+        <div class="an-ctrl-group">
+          <div class="an-field" style="min-width:250px">
+            <label for="cmpSelA">Município A (Referência 1)</label>
+            <select id="cmpSelA"></select>
+          </div>
+          <div class="an-field" style="min-width:250px">
+            <label for="cmpSelB">Município B (Referência 2)</label>
+            <select id="cmpSelB"></select>
+          </div>
+        </div>
+        <button type="button" class="chip" id="cmpSwapBtn">⇄ Inverter posições</button>
+      </div>
+
+      <div class="cmp-grid">
+        <div class="cmp-card pos" id="cmpCardA"></div>
+        <div class="cmp-radar-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px">
+            <h3 style="font-size:15px;font-weight:800">Perfil nos 7 Pilares (%)</h3>
+            <span style="font-size:11px;color:var(--mute)">CTA (4) + CPR (3)</span>
+          </div>
+          <div class="cmp-radar-wrap">
+            <canvas id="cmpRadarChart"></canvas>
+          </div>
+        </div>
+        <div class="cmp-card neg" id="cmpCardB"></div>
+      </div>
+
+      <div class="risk-box">
+        <h4 id="cmpRiskTitle">Matriz Comparativa dos 7 Riscos Climáticos</h4>
+        <div class="risk-cards" id="cmpRiskGrid"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div id="about" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="aboutT">
  <div class="glass box">
@@ -2116,6 +2270,314 @@ async function load(){
     t.innerHTML=`<b>Não foi possível abrir ${esc(GEOJSON_URL)}.</b><br>Coloque o arquivo na mesma pasta do index.html, confira o nome e abra a página por um servidor local (ex.: <code>python -m http.server</code>). Detalhe: ${esc(e.message)}`;
   }
 }
+/* ---------- Matriz de Armadilha (Dispersão) e Comparador Lado a Lado ---------- */
+let trapScatterChart=null,cmpRadarChart=null,cmpCodeA=null,cmpCodeB=null;
+const CAPAG_PAL={A:"#2b6e52",B:"#1f4e5f",C:"#d99000",D:"#b84a39",ND:"#8fa0a2"};
+const RISK_7=[
+  {key:"I_RISCO_DISP_ALIMENT",label:"Disp. Alimentar"},
+  {key:"I_RISCO_DENGUE",label:"Dengue / Arboviroses"},
+  {key:"I_RISCO_MALARIA",label:"Malária"},
+  {key:"I_RISCO_DESLIZA",label:"Deslizamento"},
+  {key:"I_RISCO_INUNDA",label:"Inundação"},
+  {key:"I_RISCO_INTEG_BIOMA",label:"Integridade do Bioma"},
+  {key:"I_RISCO_ESTRESSE_HID",label:"Estresse Hídrico"}
+];
+
+function capagNorm(f){
+  const raw=String(props(f).CAPAG??"").trim().toUpperCase();
+  if(["A","B","C","D"].includes(raw))return raw;
+  return "ND";
+}
+
+function riskBadgeClass(label){
+  const norm=String(label||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  if(norm==="muito alto")return "rb-ma";
+  if(norm==="alto")return "rb-a";
+  if(norm==="medio")return "rb-m";
+  if(norm==="baixo"||norm==="muito baixo")return "rb-b";
+  return "rb-na";
+}
+
+function riskText(f,key){
+  const r=props(f)[key];
+  if(r==null)return "Sem dado";
+  const t=String(r).trim();
+  if(!t||t==="-"||t==="#N/A")return "Sem dado";
+  return normalizeRiskLabel(t);
+}
+
+function openAnalyticsModal(tab){
+  $("analyticsModal").classList.remove("hidden");
+  populateCompareOptions();
+  switchAnalyticsTab(tab||"scatter");
+}
+
+function switchAnalyticsTab(tab){
+  const isSc=tab==="scatter";
+  $("tabScatter").classList.toggle("on",isSc);
+  $("tabScatter").setAttribute("aria-selected",String(isSc));
+  $("tabCompare").classList.toggle("on",!isSc);
+  $("tabCompare").setAttribute("aria-selected",String(!isSc));
+  $("paneScatter").classList.toggle("hidden",!isSc);
+  $("paneCompare").classList.toggle("hidden",isSc);
+  if(isSc)drawTrapScatter();
+  else drawCompareView();
+}
+
+function drawTrapScatter(){
+  const canvas=$("trapScatterChart");
+  if(!canvas||typeof Chart==="undefined")return;
+  const xMode=$("scXMode").value;
+  const yMode=$("scYMode").value;
+  if(yMode==="cpr"&&xMode!=="cta")$("scXMode").value="cta";
+  const activeX=$("scXMode").value;
+
+  const xLabel=activeX==="cta"?"CTA · Capacidade Técnico-Administrativa (%)":activeX==="cpr"?"CPR · Capacidade Político-Relacional (%)":"Média Geral de Capacidade Estatal (%)";
+  const yLabel=yMode==="ivclim"?"Índice de Vulnerabilidade Climática (IVClimática)":yMode==="cadunico"?"Pressão Social · Inscritos no CadÚnico (%)":"CPR · Capacidade Político-Relacional (%)";
+
+  const pts=[];
+  filtF.forEach(f=>{
+    const xVal=activeX==="cta"?sv(f,BL.CTA,"pct"):activeX==="cpr"?sv(f,BL.CPR,"pct"):sv(f,BL.MEDIA,"pct");
+    const yVal=yMode==="ivclim"?val(f,"IVClimatica"):yMode==="cadunico"?val(f,"CADUNICO_Censo2022"):sv(f,BL.CPR,"pct");
+    if(xVal===null||yVal===null)return;
+    const pop=val(f,"POP_2022")||15000;
+    const grp=capagNorm(f);
+    const isSel=sel===f;
+    pts.push({
+      x:xVal,
+      y:yVal,
+      r:isSel?10:Math.max(5,Math.min(12,Math.sqrt(pop)/32)),
+      bg:CAPAG_PAL[grp],
+      border:isSel?"#0fb5a4":(onLight()?"#ffffff":"#07151b"),
+      borderW:isSel?3:1.2,
+      f
+    });
+  });
+
+  $("scCountInfo").textContent=`${pts.length} município(s) plotado(s) do recorte atual · clique em um ponto para abrir a ficha`;
+  if(trapScatterChart)trapScatterChart.destroy();
+  const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const gridCol=cv("--line"),txtCol=cv("--mute");
+
+  trapScatterChart=new Chart(canvas,{
+    type:"scatter",
+    data:{
+      datasets:[{
+        label:"Municípios",
+        data:pts.map(p=>({x:p.x,y:p.y,f:p.f})),
+        backgroundColor:pts.map(p=>p.bg),
+        borderColor:pts.map(p=>p.border),
+        borderWidth:pts.map(p=>p.borderW),
+        pointRadius:pts.map(p=>p.r),
+        pointHoverRadius:pts.map(p=>p.r+3)
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false,
+      onClick:(e,els)=>{
+        if(els&&els.length){
+          const hit=pts[els[0].index];
+          if(hit&&hit.f){
+            $("analyticsModal").classList.add("hidden");
+            select(hit.f,true);
+          }
+        }
+      },
+      plugins:{
+        legend:{display:false},
+        tooltip:{
+          callbacks:{
+            title:items=>{
+              const f=items[0].raw.f;
+              return `${name(f)} (${uf(f)}) · CAPAG ${props(f).CAPAG||"n.d."}`;
+            },
+            label:item=>{
+              const f=item.raw.f;
+              return [
+                `Média Cap.: ${pct(sv(f,BL.MEDIA,"pct"))} (CTA ${pct(sv(f,BL.CTA,"pct"))} | CPR ${pct(sv(f,BL.CPR,"pct"))})`,
+                `IVClimática: ${fmt(val(f,"IVClimatica"),2)} | CadÚnico: ${pct(val(f,"CADUNICO_Censo2022"))}`,
+                `Deslizamento: ${riskText(f,"I_RISCO_DESLIZA")} | Inundação: ${riskText(f,"I_RISCO_INUNDA")}`
+              ];
+            }
+          }
+        }
+      },
+      scales:{
+        x:{
+          min:0,
+          max:100,
+          title:{display:true,text:xLabel,color:txtCol,font:{family:"Figtree",weight:"600",size:12}},
+          grid:{color:gridCol},
+          ticks:{color:txtCol,callback:v=>v+"%"}
+        },
+        y:{
+          title:{display:true,text:yLabel,color:txtCol,font:{family:"Figtree",weight:"600",size:12}},
+          grid:{color:gridCol},
+          ticks:{color:txtCol,callback:v=>yMode==="ivclim"?fmt(v,0):v+"%"}
+        }
+      }
+    }
+  });
+}
+
+function populateCompareOptions(){
+  if(!allF.length)return;
+  const sorted=[...allF].sort((a,b)=>name(a).localeCompare(name(b),"pt-BR"));
+  const byName=n=>sorted.find(f=>name(f).toLowerCase()===n.toLowerCase());
+  if(!cmpCodeA||!sorted.some(f=>String(code(f))===String(cmpCodeA))){
+    const defA=byName("Cruz")||sorted[0];
+    cmpCodeA=String(code(defA));
+  }
+  if(!cmpCodeB||!sorted.some(f=>String(code(f))===String(cmpCodeB))){
+    const defB=byName("Barra de Santo Antônio")||sorted[Math.min(1,sorted.length-1)];
+    cmpCodeB=String(code(defB));
+  }
+  const opts=sorted.map(f=>{
+    const c=String(code(f));
+    const med=pct(sv(f,BL.MEDIA,"pct"));
+    const cap=props(f).CAPAG||"n.d.";
+    return `<option value="${esc(c)}">${esc(name(f))} (${esc(uf(f))}) · Cap. ${esc(med)} · CAPAG ${esc(cap)}</option>`;
+  }).join("");
+  $("cmpSelA").innerHTML=opts;
+  $("cmpSelB").innerHTML=opts;
+  $("cmpSelA").value=cmpCodeA;
+  $("cmpSelB").value=cmpCodeB;
+}
+
+function renderCompareSideCard(el,f,slot){
+  const p=props(f);
+  const pillars=[
+    {label:"1.1 Recursos Humanos (RH)",val:sv(f,BL.RH,"pct")},
+    {label:"1.2 Instrumentos e Legislação",val:sv(f,BL.INSTR,"pct")},
+    {label:"1.3 Orçamento e Finanças (COF)",val:sv(f,BL.COF,"pct")},
+    {label:"1.4 Execução e Monitoramento (OEM)",val:sv(f,BL.OEM,"pct")},
+    {label:"2.1 Participação Social",val:sv(f,BL.PART,"pct")},
+    {label:"2.2 Cooperação Intermunicipal",val:sv(f,BL.COOP,"pct")},
+    {label:"2.3 Articulação Intergovernamental",val:sv(f,BL.ART,"pct")}
+  ];
+  const fillCls=slot==="A"?"cmp-fill-a":"cmp-fill-b";
+  el.innerHTML=`
+    <div>
+      <span class="ind-tag">${slot==="A"?"Município A":"Município B"} · CAPAG ${esc(p.CAPAG||"n.d.")}</span>
+      <h3 style="margin-top:6px">${esc(name(f))} (${esc(uf(f))})</h3>
+      <div class="cmp-sub">Pop. 2022: <b>${esc(fmt(p.POP_2022,0))}</b> · Urbana: <b>${esc(pct(p.URBANA))}</b> · Favelas: <b>${esc(pct(p.POP_FAVELA))}</b></div>
+    </div>
+    <div class="cmp-kpis">
+      <div class="cmp-kpi"><small>Média Capacidade</small><b>${esc(pct(sv(f,BL.MEDIA,"pct")))}</b></div>
+      <div class="cmp-kpi"><small>CTA · CPR</small><b>${esc(pct(sv(f,BL.CTA,"pct")))} · ${esc(pct(sv(f,BL.CPR,"pct")))}</b></div>
+      <div class="cmp-kpi"><small>IVClimática</small><b>${esc(fmt(p.IVClimatica,2))}</b></div>
+      <div class="cmp-kpi"><small>CadÚnico · UCs</small><b>${esc(pct(p.CADUNICO_Censo2022))} · ${esc(fmt(p.UCONS,0))}</b></div>
+    </div>
+    <div class="cmp-bars">
+      ${pillars.map(pl=>{
+        const w=pl.val===null?0:Math.max(0,Math.min(100,pl.val));
+        return `<div class="cmp-brow">
+          <div class="cmp-brow-top"><span>${esc(pl.label)}</span><b>${esc(pct(pl.val))}</b></div>
+          <div class="cmp-track"><div class="${fillCls}" style="width:${w}%"></div></div>
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+function drawCompareView(){
+  const fA=allF.find(f=>String(code(f))===String(cmpCodeA))||allF[0];
+  const fB=allF.find(f=>String(code(f))===String(cmpCodeB))||allF[1]||allF[0];
+  if(!fA||!fB)return;
+
+  renderCompareSideCard($("cmpCardA"),fA,"A");
+  renderCompareSideCard($("cmpCardB"),fB,"B");
+
+  const radarCanvas=$("cmpRadarChart");
+  if(radarCanvas&&typeof Chart!=="undefined"){
+    if(cmpRadarChart)cmpRadarChart.destroy();
+    const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const gridCol=cv("--line"),txtCol=cv("--ink");
+    const valsOf=f=>[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PART,BL.COOP,BL.ART].map(b=>sv(f,b,"pct")??0);
+    cmpRadarChart=new Chart(radarCanvas,{
+      type:"radar",
+      data:{
+        labels:["RH","Instrumentos","Finanças (COF)","Execução (OEM)","Participação","Cooperação","Articulação"],
+        datasets:[
+          {
+            label:`${name(fA)} (${uf(fA)})`,
+            data:valsOf(fA),
+            backgroundColor:"rgba(43,110,82,.20)",
+            borderColor:"#2b6e52",
+            borderWidth:2.4,
+            pointBackgroundColor:"#2b6e52",
+            pointRadius:3.5
+          },
+          {
+            label:`${name(fB)} (${uf(fB)})`,
+            data:valsOf(fB),
+            backgroundColor:"rgba(184,74,57,.20)",
+            borderColor:"#b84a39",
+            borderWidth:2.4,
+            pointBackgroundColor:"#b84a39",
+            pointRadius:3.5
+          }
+        ]
+      },
+      options:{
+        responsive:true,
+        maintainAspectRatio:false,
+        plugins:{
+          legend:{position:"bottom",labels:{color:txtCol,font:{family:"Figtree",weight:"600",size:12}}},
+          tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${pct(c.parsed.r)}`}}
+        },
+        scales:{
+          r:{
+            min:0,
+            max:100,
+            ticks:{stepSize:25,backdropColor:"transparent",color:cv("--mute"),font:{size:10}},
+            grid:{color:gridCol},
+            angleLines:{color:gridCol},
+            pointLabels:{color:txtCol,font:{family:"Figtree",weight:"600",size:11}}
+          }
+        }
+      }
+    });
+  }
+
+  $("cmpRiskTitle").textContent=`Matriz Comparativa dos 7 Riscos Climáticos · ${name(fA)} (${uf(fA)}) × ${name(fB)} (${uf(fB)})`;
+  $("cmpRiskGrid").innerHTML=RISK_7.map(rk=>{
+    const vA=riskText(fA,rk.key);
+    const vB=riskText(fB,rk.key);
+    return `<div class="risk-item">
+      <div class="risk-item-title">${esc(rk.label)}</div>
+      <div class="risk-item-mun">${esc(name(fA))}</div>
+      <span class="risk-badge ${riskBadgeClass(vA)}">${esc(vA)}</span>
+      <div class="risk-item-mun" style="margin-top:3px">${esc(name(fB))}</div>
+      <span class="risk-badge ${riskBadgeClass(vB)}">${esc(vB)}</span>
+    </div>`;
+  }).join("");
+}
+
+$("matrixCmpBtn").onclick=()=>openAnalyticsModal("scatter");
+$("mobMatrixBtn").onclick=()=>openAnalyticsModal("scatter");
+$("analyticsClose").onclick=()=>$("analyticsModal").classList.add("hidden");
+$("analyticsModal").onclick=e=>{if(e.target.id==="analyticsModal")$("analyticsModal").classList.add("hidden")};
+$("tabScatter").onclick=()=>switchAnalyticsTab("scatter");
+$("tabCompare").onclick=()=>switchAnalyticsTab("compare");
+$("scXMode").onchange=()=>drawTrapScatter();
+$("scYMode").onchange=()=>drawTrapScatter();
+$("cmpSelA").onchange=()=>{cmpCodeA=$("cmpSelA").value;drawCompareView()};
+$("cmpSelB").onchange=()=>{cmpCodeB=$("cmpSelB").value;drawCompareView()};
+$("cmpSwapBtn").onclick=()=>{
+  const tmp=cmpCodeA;cmpCodeA=cmpCodeB;cmpCodeB=tmp;
+  $("cmpSelA").value=cmpCodeA;$("cmpSelB").value=cmpCodeB;
+  drawCompareView();
+};
+$("sendCmpBtn").onclick=()=>{
+  if(!sel)return;
+  populateCompareOptions();
+  cmpCodeA=String(code(sel));
+  openAnalyticsModal("compare");
+};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("analyticsModal").classList.add("hidden")});
+
 load();
 </script>
 </body>
