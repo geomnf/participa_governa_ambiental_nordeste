@@ -159,9 +159,9 @@ select option,select optgroup{background:var(--tipbg);color:var(--ink)}
 .lg em{font-style:normal;margin-left:auto;color:var(--mute);font-size:11px;font-variant-numeric:tabular-nums}
 .grad{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5))}
 .grad+div{display:flex;justify-content:space-between;color:var(--mute);font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
-.legend-note,.grad-labels{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:10.5px;margin:3px 2px 6px;line-height:1.35}
-.legend-note span:first-child,.grad-labels span:first-child{text-align:left}
-.legend-note span:last-child,.grad-labels span:last-child{text-align:right}
+.grad-labels{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:10.5px;margin:3px 2px 6px;line-height:1.35}
+.grad-labels span:first-child{text-align:left}
+.grad-labels span:last-child{text-align:right}
 
 /* Legenda mobile e controles rápidos mobile (ocultos no desktop) */
 .mob-legend{display:none}
@@ -416,7 +416,7 @@ body.rank-closed .sheet{right:14px}
   .mob-legend.collapsed .mob-legend-body{display:none}
   .mob-legend-body .lg{padding:3px 4px;font-size:10.5px;gap:6px}
   .mob-legend-body .lg i{width:14px;height:8px}
-  .mob-legend-body .legend-note,.mob-legend-body .grad-labels{font-size:9.5px;margin:2px 0 4px}
+  .mob-legend-body .grad-labels{font-size:9.5px;margin:2px 0 4px}
 
   .side-mob-head{
     display:flex;align-items:center;justify-content:space-between;
@@ -644,14 +644,13 @@ body.rank-closed .sheet{right:14px}
       <div id="measureBox" class="sub-vars">
         <span class="lab" id="measureLabel">Métrica</span>
         <div class="seg w" id="measure">
-          <button data-v="pct" class="on">Escore (%)</button>
-          <button data-v="pts">Escore bruto</button>
-          <button data-v="nao"> Ausência</button>
-          <button data-v="ns">Não sabe</button>
-          <button data-v="sr">Sem resposta</button>
+          <button data-v="pct" class="on">Pontuação %</button>
+          <button data-v="pts">Pontos</button>
+          <button data-v="nao">% Não</button>
+          <button data-v="ns">% Não sabe</button>
+          <button data-v="sr">% Sem resp.</button>
         </div>
-        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Escore (%) = pontos obtidos ÷ pontos máximos do bloco. 
-          As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Ausência, Não sabe ou Sem resposta indica lacunas.</p>
+        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco (ou média das capacidades quando aplicável). As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
       </div>
     </div>
 
@@ -759,7 +758,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado4.geojson";
+const GEOJSON_URL="./Consolidado3.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -778,7 +777,7 @@ const BL={
   CTA:S("CTA · Capacidade técnico-administrativa","CTA"),
   CPR:S("CPR · Capacidade político-relacional","CPR"),
   RH:S("1.1 Recursos humanos e estrutura","CTA_RH"),
-  INSTR:S("1.2 Gestão, Planejamento e Legislação","CTA_INSTR"),
+  INSTR:S("1.2 Instrumentos de Gestão, Planejamento e Legislação","CTA_INSTR"),
   COF:S("1.3 Capacidade Orçamentária e Financeira (Recursos)","CTA_COF"),
   OEM:S("1.4 Operacionalização, execução e monitoramento","CTA_OEM"),
   PROG:S("1.4 Programas, projetos e execução","PROG",{pts:"Pontos",max:"Máximo",sim:"Ponto%",nao:"Não%",ns:"Não sabe%",sr:"Sem resposta%"}),
@@ -1034,10 +1033,6 @@ function setPal(){
   const direction=paletteDirection();
   PAL=direction==="high-good"?PAL_GOOD:direction==="high-bad"?PAL_BAD:PAL_NEUTRAL;
   PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
-}
-function paletteDescription(){
-  
-  return {low:"Menor valor",high:"Maior valor"};
 }
 const $=id=>document.getElementById(id);
 let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICATORS[0].themes[0],detailMode="block",ind=BL.MEDIA,measure="pct",method="quantile",
@@ -1356,16 +1351,14 @@ function drawLegend(){
     el.innerHTML=empty;mobBody.innerHTML=empty;
     return;
   }
-  const desc=paletteDescription();
   if(method==="continuous"||breaks.length<3){
-    const gradHtml=`<div class="grad"></div><div class="grad-labels"><span>${desc.low}: ${fmt(breaks[0])}</span><span>${desc.high}: ${fmt(breaks[breaks.length-1])}</span></div>`;
+    const gradHtml=`<div class="grad"></div><div class="grad-labels"><span>${fmt(breaks[0])}</span><span>${fmt(breaks[breaks.length-1])}</span></div>`;
     el.innerHTML=gradHtml;mobBody.innerHTML=gradHtml;
     return;
   }
   const counts=[0,0,0,0,0];
   filtF.forEach(f=>{const v=getV(f);if(v!==null)counts[classOf(v)]++});
-  const clsHtml=`<div class="legend-note"><span>${desc.low}</span><span>${desc.high}</span></div>`+
-    PAL.map((c,i)=>`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${c}"></i>${fmt(breaks[i])} – ${fmt(breaks[i+1])}<em>${counts[i]}</em></button>`).join("");
+  const clsHtml=PAL.map((c,i)=>`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${c}"></i>${fmt(breaks[i])} – ${fmt(breaks[i+1])}<em>${counts[i]}</em></button>`).join("");
   el.innerHTML=clsHtml;
   mobBody.innerHTML=clsHtml;
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
@@ -1416,17 +1409,24 @@ function drawChart(){
 }
 function drawRank(){
   const cat=isCat();$("sortBtn").classList.toggle("hidden",cat);
-  $("rankTitle").textContent=cat?(activeClass===null?"Unidades":"Unidades · "+catOrder[activeClass]):"Ranking";
   let rows;
   if(cat){
+    $("rankTitle").textContent=activeClass===null?"Unidades":"Unidades · "+catOrder[activeClass];
     rows=filtF.map(f=>({f,l:catOf(f,ind)})).filter(x=>x.l&&(activeClass===null||catOrder.indexOf(x.l)===activeClass)).slice(0,80)
       .map(x=>({f:x.f,t:x.l,c:catCol(catOrder.indexOf(x.l)),w:null}));
   }else{
-    const r=filtF.map(f=>({f,v:getV(f)})).filter(x=>x.v!==null).sort((a,b)=>sortDir==="desc"?b.v-a.v:a.v-b.v).slice(0,25);
+    const hasCls=activeClass!==null&&method!=="continuous"&&breaks.length>=3;
+    const clsLabel=hasCls?`${fmt(breaks[activeClass])} – ${fmt(breaks[activeClass+1])}`:"";
+    $("rankTitle").textContent=hasCls?"Ranking · "+clsLabel:"Ranking";
+    const r=filtF
+      .map(f=>({f,v:getV(f)}))
+      .filter(x=>x.v!==null&&(!hasCls||classOf(x.v)===activeClass))
+      .sort((a,b)=>sortDir==="desc"?b.v-a.v:a.v-b.v);
+    const list=hasCls?r:r.slice(0,25);
     const mx=Math.max(...r.map(x=>Math.abs(x.v)))||1;
-    rows=r.map(x=>({f:x.f,t:fmtInd(x.v,ind),c:colorOf(x.v),w:Math.abs(x.v)/mx*100}));
+    rows=list.map(x=>({f:x.f,t:fmtInd(x.v,ind),c:colorOf(x.v),w:Math.abs(x.v)/mx*100}));
   }
-  if(!rows.length){$("rows").innerHTML='<p style="padding:16px;color:var(--mute)">Não há valores disponíveis para este indicador.</p>';return}
+  if(!rows.length){$("rows").innerHTML='<p style="padding:16px;color:var(--mute)">Não há valores disponíveis para este indicador ou faixa.</p>';return}
   $("rows").innerHTML=rows.map((r,i)=>`<button class="row ${sel===r.f?"sel":""}" data-c="${esc(code(r.f))}">
     <span class="n">${i+1}</span><span><b>${esc(name(r.f))}</b> <small class="nm">${esc(uf(r.f))}</small></span>
     <span class="v" ${r.w==null?`style="color:${r.c}"`:""}>${esc(r.t)}</span>
@@ -2118,4 +2118,4 @@ async function load(){
 load();
 </script>
 </body>
-  </html>
+</html>
