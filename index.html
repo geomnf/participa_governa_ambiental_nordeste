@@ -76,6 +76,14 @@ body.rank-closed .map-float{right:12px}
   display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;
   padding:4px 6px;gap:3px;border-radius:14px;max-width:100%
 }
+.tb .tb-main{
+  display:inline-flex;align-items:center;gap:3px;
+}
+.tb .tb-icons{
+  display:inline-flex;align-items:center;gap:2px;
+  padding-left:5px;margin-left:2px;
+  border-left:1px solid var(--line);
+}
 .tb button{
   display:inline-flex;align-items:center;gap:5px;
   padding:6px 10px;border-radius:10px;
@@ -86,6 +94,9 @@ body.rank-closed .map-float{right:12px}
 .tb button:hover{background:var(--seg);color:var(--ink)}
 .tb button.active-panel{background:var(--tide-soft);color:var(--tide);font-weight:700}
 .tb button.active-panel i{color:var(--tide)}
+.tb button.tb-icon{
+  padding:6px 8px;gap:0;
+}
 
 .nav{display:flex;align-items:center;padding:0 10px;gap:2px}
 .navb{padding:8px 12px;border-radius:10px;font-weight:600;font-size:12px;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .18s}
@@ -170,6 +181,14 @@ select option,select optgroup{background:var(--tipbg);color:var(--ink)}
 .map-cfg summary::after{content:"▾";color:var(--mute);font-size:12px;transition:transform .2s}
 .map-cfg[open] summary::after{transform:rotate(180deg)}
 .map-cfg-body{margin-top:10px}
+.theme-inline-btn{
+  width:100%;margin-top:9px;padding:7px 10px;border-radius:10px;
+  background:var(--raise);border:1px solid var(--line);
+  font-size:11.5px;font-weight:600;color:var(--ink);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  transition:background .18s,border-color .18s;
+}
+.theme-inline-btn:hover{border-color:var(--tide);background:var(--tide-soft)}
 
 /* Legenda */
 .legend{display:grid;gap:3px}
@@ -278,7 +297,7 @@ body.rank-closed .sheet{right:14px}
 .box p{color:var(--soft);margin:0}.box dl{display:grid;grid-template-columns:140px 1fr;gap:6px 14px;margin:0}.box dt{color:var(--mute)}.box dd{margin:0}
 .ph{background:var(--raise);border-radius:6px;padding:0 5px;color:var(--mute)}
 
-/* Tela inicial de apresentação do projeto */
+/* Tela inicial sobre o projeto */
 .intro-screen{
   position:fixed;inset:0;z-index:980;
   display:flex;align-items:center;justify-content:center;
@@ -583,12 +602,15 @@ body.rank-closed .sheet{right:14px}
 <!-- Barra flutuante de controles sobre o mapa (desktop) -->
 <div id="mapFloat" class="map-float" aria-label="Controles flutuantes do mapa">
   <div class="glass tb" role="toolbar" aria-label="Controles do mapa">
-    <button id="tgCtrl" title="Mostrar ou ocultar painel de filtros e indicadores" aria-label="Alternar filtros"><i>☰</i><span>Filtros</span></button>
-    <button id="tgRank" title="Mostrar ou ocultar painel de distribuição e ranking" aria-label="Alternar análise"><i>▤</i><span>Análise</span></button>
-    <button id="matrixCmpBtn" title="Matriz e Comparador entre Municípios" aria-label="Matriz e Comparador"><i>◫</i><span>Matriz &amp; Comparação</span></button>
-    <button id="fitBtn" title="Enquadrar o mapa nas unidades" aria-label="Enquadrar mapa"><i>⤢</i><span>Enquadrar</span></button>
-    <button id="baseBtn" title="Mapa-base: OpenStreetMap / Google Satélite" aria-label="Alternar mapa-base"><i>🛰</i><span>Mapa-base</span></button>
-    <button id="themeBtn" title="Tema claro / escuro" aria-label="Alternar tema"><i id="themeIco">☾</i><span>Tema</span></button>
+    <div class="tb-main">
+      <button id="tgCtrl" title="Mostrar ou ocultar painel de filtros e indicadores" aria-label="Alternar filtros"><i>☰</i><span>Filtros</span></button>
+      <button id="tgRank" title="Mostrar ou ocultar painel de distribuição e ranking" aria-label="Alternar análise"><i>▤</i><span>Análise</span></button>
+      <button id="matrixCmpBtn" title="Matriz e Comparador entre Municípios" aria-label="Matriz e Comparador"><i>◫</i><span>Matriz &amp; Comparação</span></button>
+    </div>
+    <div class="tb-icons" aria-label="Mapa-base e tema">
+      <button id="baseBtn" class="tb-icon" title="Mapa-base: OpenStreetMap / Google Satélite" aria-label="Alternar mapa-base"><i>🛰</i></button>
+      <button id="themeBtn" class="tb-icon" title="Alternar tema claro / escuro" aria-label="Alternar tema"><i id="themeIco">☾</i></button>
+    </div>
   </div>
 </div>
 
@@ -673,7 +695,6 @@ body.rank-closed .sheet{right:14px}
   </div>
   <div class="glass mob-icon-group">
     <button type="button" id="mobMatrixBtn" title="Matriz e Comparador" aria-label="Matriz e Comparador">◫</button>
-    <button type="button" id="mobFitBtn" title="Enquadrar mapa" aria-label="Enquadrar mapa">⤢</button>
     <button type="button" id="mobBaseBtn" title="Alternar mapa-base" aria-label="Alternar mapa-base">🛰</button>
     <button type="button" id="mobThemeBtn" title="Alternar tema" aria-label="Alternar tema">☾</button>
   </div>
@@ -776,6 +797,10 @@ body.rank-closed .sheet{right:14px}
               <button data-v="continuous">Contínua</button>
             </div>
           </div>
+          <button type="button" class="theme-inline-btn" id="cfgThemeBtn">
+            <span>Tema da interface</span>
+            <span id="cfgThemeLabel">Claro (☾)</span>
+          </button>
         </div>
       </details>
     </div>
@@ -1242,12 +1267,17 @@ function applyBase(){
   $("baseBtn").title=baseKind==="sat"?"Mapa-base: Google Satélite (clique para OpenStreetMap)":"Mapa-base: OpenStreetMap (clique para Google Satélite)";
   if(typeof layer!=="undefined"&&layer)layer.setStyle(style);
 }
+function syncThemeLabels(){
+  const isLight=theme==="light";
+  $("themeIco").textContent=isLight?"☾":"☀";
+  $("mobThemeBtn").textContent=isLight?"☾":"☀";
+  if($("cfgThemeLabel"))$("cfgThemeLabel").textContent=isLight?"Claro (☾)":"Escuro (☀)";
+}
 function applyTheme(t){
   theme=t;document.documentElement.dataset.theme=t;
   try{localStorage.setItem("ovs-theme",t)}catch(e){}
   $("metaTheme").content=t==="light"?"#eef4f2":"#07151b";
-  $("themeIco").textContent=t==="light"?"☾":"☀";
-  $("mobThemeBtn").textContent=t==="light"?"☾":"☀";
+  syncThemeLabels();
   NODATA=t==="light"?"#d2dedb":"#2d434a";
   applyBase();
   if(chart){drawChart();drawLegend()}
@@ -2223,6 +2253,7 @@ function syncPanelButtons(){
   $("dockCtrl").classList.toggle("on",ctrlOpen&&!rankOpen);
   $("dockRank").classList.toggle("on",rankOpen&&!ctrlOpen);
   $("dockMap").classList.toggle("on",!ctrlOpen&&!rankOpen);
+  setTimeout(()=>map.invalidateSize(),180);
 }
 function setMobileMode(mode){
   if(mode==="ctrl"){
@@ -2264,16 +2295,20 @@ $("exportBtn").onclick=()=>{
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
   a.download="Consolidado4_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
-$("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
-$("mobFitBtn").onclick=()=>$("fitBtn").click();
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
 $("mobBaseBtn").onclick=()=>$("baseBtn").click();
 $("themeBtn").onclick=()=>applyTheme(theme==="light"?"dark":"light");
 $("mobThemeBtn").onclick=()=>$("themeBtn").click();
+if($("cfgThemeBtn"))$("cfgThemeBtn").onclick=()=>applyTheme(theme==="light"?"dark":"light");
 $("aboutBtn").onclick=()=>$("about").classList.remove("hidden");
 $("aboutClose").onclick=()=>$("about").classList.add("hidden");
 $("about").onclick=e=>{if(e.target.id==="about")$("about").classList.add("hidden")};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("about").classList.add("hidden")});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    $("about").classList.add("hidden");
+    $("analyticsModal").classList.add("hidden");
+  }
+});
 applyTheme(theme);
 
 
@@ -2332,7 +2367,7 @@ function capagNorm(f){
 }
 
 function riskBadgeClass(label){
-  const norm=String(label||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  const norm=String(label||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
   if(norm==="muito alto")return "rb-ma";
   if(norm==="alto")return "rb-a";
   if(norm==="medio")return "rb-m";
@@ -2371,15 +2406,13 @@ function drawTrapScatter(){
   if(!canvas||typeof Chart==="undefined")return;
   const xMode=$("scXMode").value;
   const yMode=$("scYMode").value;
-  if(yMode==="cpr"&&xMode!=="cta")$("scXMode").value="cta";
-  const activeX=$("scXMode").value;
 
-  const xLabel=activeX==="cta"?"CTA · Capacidade Técnico-Administrativa (%)":activeX==="cpr"?"CPR · Capacidade Político-Relacional (%)":"Média Geral de Capacidade Estatal (%)";
+  const xLabel=xMode==="cta"?"CTA · Capacidade Técnico-Administrativa (%)":xMode==="cpr"?"CPR · Capacidade Político-Relacional (%)":"Média Geral de Capacidade Estatal (%)";
   const yLabel=yMode==="ivclim"?"Índice de Vulnerabilidade Climática (IVClimática)":yMode==="cadunico"?"Pressão Social · Inscritos no CadÚnico (%)":"CPR · Capacidade Político-Relacional (%)";
 
   const pts=[];
   filtF.forEach(f=>{
-    const xVal=activeX==="cta"?sv(f,BL.CTA,"pct"):activeX==="cpr"?sv(f,BL.CPR,"pct"):sv(f,BL.MEDIA,"pct");
+    const xVal=xMode==="cta"?sv(f,BL.CTA,"pct"):xMode==="cpr"?sv(f,BL.CPR,"pct"):sv(f,BL.MEDIA,"pct");
     const yVal=yMode==="ivclim"?val(f,"IVClimatica"):yMode==="cadunico"?val(f,"CADUNICO_Censo2022"):sv(f,BL.CPR,"pct");
     if(xVal===null||yVal===null)return;
     const pop=val(f,"POP_2022")||15000;
@@ -2618,7 +2651,6 @@ $("sendCmpBtn").onclick=()=>{
   cmpCodeA=String(code(sel));
   openAnalyticsModal("compare");
 };
-addEventListener("keydown",e=>{if(e.key==="Escape")$("analyticsModal").classList.add("hidden")});
 
 load();
 </script>
