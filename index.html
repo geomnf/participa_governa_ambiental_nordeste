@@ -37,12 +37,6 @@ button{cursor:pointer;border:0;background:none}
 .leaflet-control-scale{margin-left:14px!important;margin-bottom:14px!important}
 .leaflet-control-scale-line{background:var(--panel)!important;backdrop-filter:var(--blur);color:var(--ink)!important;border:1px solid var(--line)!important;border-top:0!important;border-radius:0 0 8px 8px;padding:2px 7px;font-size:10px;font-weight:600}
 
-/* Máscara SVG para recortar o mapa-base na área do Nordeste */
-#neClipSvg{
-  position:fixed;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:-1;opacity:0
-}
-
 .glass{background:var(--panel);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
 h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0}
 
@@ -504,14 +498,6 @@ body.rank-closed .sheet{right:14px}
 <meta property="og:image:height" content="630" />
 </head>
 <body>
-<svg id="neClipSvg" aria-hidden="true">
-  <defs>
-    <clipPath id="neBaseClip">
-      <path id="neBaseClipPath" d=""></path>
-    </clipPath>
-  </defs>
-</svg>
-
 <div id="map"></div>
 
 <!-- Tela inicial sobre o projeto -->
@@ -658,13 +644,14 @@ body.rank-closed .sheet{right:14px}
       <div id="measureBox" class="sub-vars">
         <span class="lab" id="measureLabel">Métrica</span>
         <div class="seg w" id="measure">
-          <button data-v="pct" class="on">Pontuação %</button>
-          <button data-v="pts">Pontos</button>
-          <button data-v="nao">% Não</button>
-          <button data-v="ns">% Não sabe</button>
-          <button data-v="sr">% Sem resp.</button>
+          <button data-v="pct" class="on">Score (%)</button>
+          <button data-v="pts">Score bruto</button>
+          <button data-v="nao">Não</button>
+          <button data-v="ns">Não sabe</button>
+          <button data-v="sr">Sem resposta</button>
         </div>
-        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Pontuação (%) = pontos obtidos ÷ pontos máximos do bloco (ou média das capacidades quando aplicável). As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
+        <p id="measureNote" style="color:var(--mute);font-size:11px;margin:8px 0 0">Score (%) = pontos obtidos ÷ pontos máximos do bloco. 
+          As demais medidas mostram a participação de cada resposta nos quesitos. Maior pontuação indica maior capacidade; mais Não, Não sabe ou Sem resposta indica mais lacunas.</p>
       </div>
     </div>
 
@@ -1064,54 +1051,11 @@ let theme="light",baseKind="osm",baseLayer=null;
 try{theme=localStorage.getItem("ovs-theme")||"light"}catch(e){}
 const onLight=()=>theme==="light"&&baseKind==="osm";
 const LINE=()=>onLight()?"rgba(20,48,56,.42)":"rgba(255,255,255,.52)",HOV=()=>onLight()?"#143038":"#ffffff";
-
-/* Recorte visual (clipping) do mapa-base na área carregada */
-function ringsFromGeometry(geom){
-  if(!geom)return [];
-  if(geom.type==="Polygon")return geom.coordinates||[];
-  if(geom.type==="MultiPolygon")return (geom.coordinates||[]).flat();
-  return [];
-}
-function updateBaseClipPath(){
-  const pathEl=$("neBaseClipPath");
-  const tilePane=map.getPane("tilePane");
-  if(!pathEl||!tilePane||!allF.length)return;
-
-  const panePos=L.DomUtil.getPosition(tilePane)||{x:0,y:0};
-  const dParts=[];
-
-  allF.forEach(f=>{
-    const rings=ringsFromGeometry(f.geometry);
-    rings.forEach(ring=>{
-      if(!Array.isArray(ring)||ring.length<3)return;
-      const cmds=[];
-      for(let i=0;i<ring.length;i++){
-        const coord=ring[i];
-        if(!Array.isArray(coord)||coord.length<2)continue;
-        const pt=map.latLngToLayerPoint([coord[1],coord[0]]);
-        const x=(pt.x-panePos.x).toFixed(1);
-        const y=(pt.y-panePos.y).toFixed(1);
-        cmds.push((i===0?"M":"L")+x+" "+y);
-      }
-      if(cmds.length>=3){
-        cmds.push("Z");
-        dParts.push(cmds.join(" "));
-      }
-    });
-  });
-
-  pathEl.setAttribute("d",dParts.join(" "));
-  tilePane.style.clipPath="url(#neBaseClip)";
-  tilePane.style.webkitClipPath="url(#neBaseClip)";
-}
-map.on("move moveend zoom zoomend viewreset resize",updateBaseClipPath);
-
 function applyBase(){
   if(baseLayer)map.removeLayer(baseLayer);
   baseLayer=baseKind==="sat"?TILES.sat:theme==="dark"?TILES.osmDark:TILES.osmLight;
   baseLayer.addTo(map).bringToBack();
   $("baseBtn").title=baseKind==="sat"?"Mapa-base: Google Satélite (clique para OpenStreetMap)":"Mapa-base: OpenStreetMap (clique para Google Satélite)";
-  updateBaseClipPath();
   if(typeof layer!=="undefined"&&layer)layer.setStyle(style);
 }
 function applyTheme(t){
@@ -1388,7 +1332,6 @@ function drawMap(first){
     }
   }).addTo(map);
   if(first&&layer.getLayers().length)map.fitBounds(layer.getBounds(),{...FP(),maxZoom:15});
-  updateBaseClipPath();
   drawLegend();
 }
 function drawLegend(){
@@ -2070,7 +2013,7 @@ function refresh(first){
 /* ---------- tela inicial, exportação e painéis ---------- */
 function closeIntro(){
   $("introScreen").classList.add("hidden");
-  setTimeout(()=>{map.invalidateSize();updateBaseClipPath()},120);
+  setTimeout(()=>map.invalidateSize(),120);
 }
 $("enterMapBtn").onclick=closeIntro;
 $("introMoreBtn").onclick=()=>{
@@ -2141,7 +2084,7 @@ $("aboutClose").onclick=()=>$("about").classList.add("hidden");
 $("about").onclick=e=>{if(e.target.id==="about")$("about").classList.add("hidden")};
 addEventListener("keydown",e=>{if(e.key==="Escape")$("about").classList.add("hidden")});
 applyTheme(theme);
-$("fsBtn").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();setTimeout(()=>{map.invalidateSize();updateBaseClipPath()},300)};
+$("fsBtn").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();setTimeout(()=>map.invalidateSize(),300)};
 
 /* ---------- carregamento ---------- */
 async function load(){
