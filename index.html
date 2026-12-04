@@ -594,6 +594,7 @@ body.rank-closed .sheet{right:14px}
       <button type="button" id="enterMapBtn" class="intro-cta">Acesse o mapa</button>
       <div class="intro-secondary">
         <button type="button" id="introMoreBtn">Equipe, fontes e metodologia</button>
+        <a href="./explorador.html">Explorador de dados</a>
         <a href="./repositorio.html">Repositório de dados</a>
       </div>
     </div>
@@ -630,6 +631,7 @@ body.rank-closed .sheet{right:14px}
   </div>
   <nav class="nav" aria-label="Projeto">
     <button class="navb" id="aboutBtn">ⓘ Sobre o projeto</button>
+    <a class="navb" href="./explorador.html">📊 Explorador</a>
     <a class="navb" href="./metodologia.html">📄 Metodologia</a>
     <a class="navb" href="./repositorio.html">⇩ Repositório de dados</a>
   </nav>
@@ -780,7 +782,8 @@ body.rank-closed .sheet{right:14px}
 <section id="sheet" class="glass sheet" aria-live="polite">
   <div class="sheet-h">
     <div><h2 id="sCode">—</h2><small id="sCat"></small></div>
-    <button type="button" class="chip" id="sendCmpBtn" style="margin-left:auto" title="Abrir este município no comparador lado a lado">⇄ Comparar</button>
+    <a class="chip" id="openExplorerSheetBtn" href="./explorador.html" style="margin-left:auto;text-decoration:none" title="Abrir ficha técnica completa no Explorador">↗ Ficha completa</a>
+    <button type="button" class="chip" id="sendCmpBtn" title="Abrir este município no comparador lado a lado">⇄ Comparar</button>
     <button type="button" class="chip" id="exportPdfBtn" title="Gerar ou salvar relatório em PDF do município selecionado">⇩ Exportar PDF</button>
     <button class="x" id="sClose" aria-label="Fechar perfil" style="margin-left:0">✕</button>
   </div>
@@ -1602,6 +1605,7 @@ function dist(f,b){
 function select(f,zoom){
   sel=f;const p=props(f);
   $("sCode").textContent=name(f);
+  if($("openExplorerSheetBtn"))$("openExplorerSheetBtn").href="./explorador.html?mun="+encodeURIComponent(code(f));
   $("sCat").textContent=[uf(f),p.NM_RGINT,p.NM_RGI,code(f)].filter(Boolean).join(" · ");
   const allTerrCat=[...TERR_ENV_INDS,...TERR_RISK_INDS,...TERR_DEF_INDS,...TERR_INST_INDS];
   const cVal=k=>catOf(f,allTerrCat.find(x=>x.cat===k)||{cat:k,order:k.startsWith("I_RISCO_")?RISK_ORDER:undefined})||"—";
@@ -2262,6 +2266,11 @@ async function load(){
     fillFilters();fillContextVars();syncContextControls(true);drawInds();drawDims();syncMeasure();syncMapControlsVisibility();refresh(true);
     $("status").className="ok";
     $("status").innerHTML=`<span class="dot"></span><span>${Object.keys(mc).length} UF · ${allF.length.toLocaleString("pt-BR")} municípios</span>`;
+    const urlMun=new URLSearchParams(location.search).get("mun");
+    if(urlMun){
+      const hit=allF.find(f=>String(code(f))===String(urlMun)||name(f).toLowerCase()===String(urlMun).toLowerCase());
+      if(hit){closeIntro();select(hit,true);}
+    }
   }catch(e){
     console.error(e);
     $("status").className="err";
