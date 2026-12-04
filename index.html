@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -102,6 +103,10 @@ body.rank-closed .active-filters{right:14px}
 #ctrl.closed{transform:translateX(calc(-100% - 8px))}
 #rank.closed{transform:translateX(calc(100% + 8px))}
 
+.side-mob-head{display:none}
+.side-mob-close{width:28px;height:28px;border-radius:50%;background:var(--raise);font-size:13px;display:grid;place-items:center;color:var(--ink)}
+.side-mob-close:hover{background:var(--seg)}
+
 .sec{padding:13px 16px;border-bottom:1px solid var(--line)}
 .sec:last-child{border:0}
 .sec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;gap:8px}
@@ -158,6 +163,10 @@ select option,select optgroup{background:var(--tipbg);color:var(--ink)}
 .legend-note,.grad-labels{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:10.5px;margin:3px 2px 6px;line-height:1.35}
 .legend-note span:first-child,.grad-labels span:first-child{text-align:left}
 .legend-note span:last-child,.grad-labels span:last-child{text-align:right}
+
+/* Legenda suspensa e dock mobile (ocultos no desktop) */
+.mob-legend{display:none}
+.mob-dock{display:none}
 
 /* Ranking */
 .chart{height:165px;position:relative}
@@ -315,7 +324,8 @@ body.rank-closed .sheet{right:14px}
   }
 
   .intro-card h2{
-    font-size:19px;
+    font-size:17.5px;
+    line-height:1.18;
   }
 
   .intro-eyebrow{
@@ -344,21 +354,75 @@ body.rank-closed .sheet{right:14px}
 @media(max-width:900px){
   .top{height:auto;flex-wrap:wrap}
   .top>*+*{border-left:0;border-top:1px solid var(--line)}
-  .brand{flex:1 1 100%;min-width:0;max-width:none;padding:8px 14px}
-  .brand h1{font-size:14px}
+  .brand{flex:1 1 100%;min-width:0;max-width:none;padding:7px 12px;gap:9px}
+  .brand-logo{width:34px;height:34px}
+  .brand h1{font-size:12px;line-height:1.15}
+  .brand p{font-size:10.5px;margin-top:2px}
   .kpis{display:none}
-  .tb,.nav{flex:1 1 auto;justify-content:center;padding:4px 6px}
-  .tb button{min-width:48px;padding:6px 5px}
-  .navb{padding:6px 10px;font-size:11px}
-  .active-filters{top:auto;bottom:calc(52vh + 10px);left:10px!important;right:10px!important}
-  body.ctrl-closed .active-filters,body.rank-closed .active-filters{bottom:12px}
-  .side{top:auto;bottom:0;left:0!important;right:0!important;width:auto;height:52vh;border-width:1px 0 0;border-radius:18px 18px 0 0;z-index:720}
-  .sheet{left:0!important;right:0!important;bottom:0;max-height:64vh;border-radius:18px 18px 0 0;z-index:750}
+  .tb{display:none}
+  .nav{flex:1 1 100%;justify-content:space-around;padding:3px 6px;gap:2px}
+  .navb{padding:5px 7px;font-size:10.5px}
+
+  .leaflet-control-scale{margin-bottom:58px!important}
+  .leaflet-control-attribution{margin-bottom:54px!important;font-size:9px!important}
+
+  .active-filters{
+    top:auto;bottom:62px;left:10px!important;right:10px!important;
+    transition:bottom .28s ease
+  }
+  body.panel-open .active-filters{bottom:calc(46vh + 10px)}
+
+  /* Legenda suspensa sobre o mapa no celular */
+  .mob-legend{
+    display:block;position:fixed;z-index:665;right:10px;bottom:62px;
+    max-width:215px;border-radius:14px;overflow:hidden;
+    transition:bottom .28s ease
+  }
+  body.panel-open .mob-legend{bottom:calc(46vh + 10px)}
+  .mob-legend-btn{
+    display:flex;align-items:center;gap:7px;padding:7px 11px;width:100%;
+    font-size:11px;font-weight:700;color:var(--ink)
+  }
+  .mob-legend-swatches{display:inline-flex;align-items:center;gap:2px;margin-left:auto}
+  .mob-legend-swatches span{width:9px;height:9px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+  .mob-legend-body{
+    padding:4px 10px 9px;border-top:1px solid var(--line);
+    max-height:165px;overflow:auto
+  }
+  .mob-legend-body .lg{padding:3px 4px;font-size:11px;gap:6px}
+  .mob-legend-body .lg i{width:16px;height:8px}
+  .mob-legend-body .legend-note,.mob-legend-body .grad-labels{font-size:9.5px;margin:2px 0 4px}
+
+  /* Barra inferior dedicada para Filtros / Análise / Mapa no celular */
+  .mob-dock{
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
+    position:fixed;z-index:740;left:10px;right:10px;bottom:8px;
+    padding:5px;border-radius:15px
+  }
+  .mob-dock button{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:8px 8px;border-radius:11px;font-size:11.5px;font-weight:700;
+    color:var(--soft);background:transparent;transition:.16s
+  }
+  .mob-dock button.on{background:var(--tide);color:var(--onTide)}
+
+  .side-mob-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:9px 14px;border-bottom:1px solid var(--line);
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;
+    background:color-mix(in srgb,var(--panel) 96%,transparent)
+  }
+
+  .side{
+    top:auto;bottom:58px;left:0!important;right:0!important;width:auto;height:46vh;
+    border-width:1px 0 0;border-radius:18px 18px 0 0;z-index:720
+  }
+  .sheet{left:0!important;right:0!important;bottom:58px;max-height:56vh;border-radius:18px 18px 0 0;z-index:750}
   .hero-kpis{grid-template-columns:repeat(2,1fr);gap:7px;padding:10px 12px 6px}
   .meta-strip{grid-template-columns:repeat(2,1fr);gap:6px;padding:0 12px 10px}
-  .toast{top:auto;bottom:12px;left:10px;right:10px;transform:none;max-width:none}
+  .toast{top:auto;bottom:64px;left:10px;right:10px;transform:none;max-width:none}
   .intro-card{padding:22px 20px}
-  .intro-card h2{font-size:21px}
+  .intro-card h2{font-size:19px}
   .intro-grid{grid-template-columns:1fr;gap:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -492,7 +556,27 @@ body.rank-closed .sheet{right:14px}
 <div id="activeFilters" class="active-filters hidden" aria-label="Filtros ativos"></div>
 <div id="toast" class="glass toast hidden"></div>
 
+<!-- Legenda suspensa sobre o mapa (mobile) -->
+<div id="mobLegend" class="glass mob-legend" aria-label="Legenda do mapa">
+  <button type="button" id="mobLegendToggle" class="mob-legend-btn" aria-expanded="false">
+    <span>Legenda</span>
+    <span id="mobLegendSwatches" class="mob-legend-swatches"></span>
+  </button>
+  <div id="mobLegendBody" class="mob-legend-body hidden"></div>
+</div>
+
+<!-- Dock inferior mobile para Filtros / Análise / Mapa -->
+<nav id="mobDock" class="glass mob-dock" aria-label="Navegação rápida">
+  <button type="button" id="dockCtrl">☰ Filtros</button>
+  <button type="button" id="dockRank">▤ Análise</button>
+  <button type="button" id="dockMap" class="on">🗺 Mapa</button>
+</nav>
+
 <aside id="ctrl" class="glass side" aria-label="Filtros e indicadores">
+  <div class="side-mob-head">
+    <span>Filtros e indicadores</span>
+    <button type="button" class="side-mob-close" id="closeCtrlMob" aria-label="Fechar filtros">✕</button>
+  </div>
   <div class="sec">
     <input id="search" type="search" placeholder="Buscar município, UF ou região" aria-label="Buscar unidade territorial">
   </div>
@@ -580,6 +664,10 @@ body.rank-closed .sheet{right:14px}
 </aside>
 
 <aside id="rank" class="glass side" aria-label="Análise">
+  <div class="side-mob-head">
+    <span>Distribuição e ranking</span>
+    <button type="button" class="side-mob-close" id="closeRankMob" aria-label="Fechar análise">✕</button>
+  </div>
   <div class="sec">
     <div class="sec-h"><h3 id="chartTitle">Distribuição</h3><span>clique numa barra para isolar</span></div>
     <div class="chart"><canvas id="chart"></canvas></div>
@@ -641,7 +729,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado4.geojson";
+const GEOJSON_URL="./Consolidado3.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -929,7 +1017,7 @@ let allF=[],filtF=[],sel=null,mainInd=MAIN_INDICATORS[0],activeTheme=MAIN_INDICA
 
 const map=L.map("map",{zoomControl:false,preferCanvas:true}).setView([-8.2,-36],6);
 L.control.scale({imperial:false,position:"bottomleft"}).addTo(map);
-const FP=()=>innerWidth>900?{paddingTopLeft:[360,96],paddingBottomRight:[360,20]}:{padding:[60,60]};
+const FP=()=>innerWidth>900?{paddingTopLeft:[360,96],paddingBottomRight:[360,20]}:{padding:[55,24]};
 const TILES={
  osmLight:L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:"© OpenStreetMap",maxZoom:19}),
  osmDark:L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap © CARTO",maxZoom:20}),
@@ -1222,24 +1310,46 @@ function drawMap(first){
 }
 function drawLegend(){
   const el=$("legend");
+  const mobBody=$("mobLegendBody");
+  const mobSwatches=$("mobLegendSwatches");
+
   if(isCat()){
     const n=catOrder.map(()=>0);filtF.forEach(f=>{const i=catOrder.indexOf(catOf(f,ind));if(i>=0)n[i]++});
-    el.innerHTML=catOrder.map((c,i)=>n[i]?`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${catCol(i)}"></i>${esc(c)}<em>${n[i]}</em></button>`:"").join("")||'<p style="color:var(--mute)">Sem valores para classificar.</p>';
-    el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));return;
+    const html=catOrder.map((c,i)=>n[i]?`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${catCol(i)}"></i>${esc(c)}<em>${n[i]}</em></button>`:"").join("")||'<p style="color:var(--mute)">Sem valores para classificar.</p>';
+    el.innerHTML=html;
+    mobBody.innerHTML=html;
+    mobSwatches.innerHTML=catOrder.map((c,i)=>n[i]?`<span style="background:${catCol(i)}"></span>`:"").slice(0,5).join("");
+    el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
+    mobBody.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
+    return;
   }
-  if(!breaks.length){el.innerHTML='<p style="color:var(--mute)">Sem valores para classificar.</p>';return}
+  if(!breaks.length){
+    const empty='<p style="color:var(--mute)">Sem valores para classificar.</p>';
+    el.innerHTML=empty;mobBody.innerHTML=empty;mobSwatches.innerHTML="";
+    return;
+  }
   const desc=paletteDescription();
+  mobSwatches.innerHTML=PAL.map(c=>`<span style="background:${c}"></span>`).join("");
   if(method==="continuous"||breaks.length<3){
-    el.innerHTML=`<div class="grad"></div><div class="grad-labels"><span>${desc.low}: ${fmt(breaks[0])}</span><span>${desc.high}: ${fmt(breaks[breaks.length-1])}</span></div>`;
+    const gradHtml=`<div class="grad"></div><div class="grad-labels"><span>${desc.low}: ${fmt(breaks[0])}</span><span>${desc.high}: ${fmt(breaks[breaks.length-1])}</span></div>`;
+    el.innerHTML=gradHtml;mobBody.innerHTML=gradHtml;
     return;
   }
   const counts=[0,0,0,0,0];
   filtF.forEach(f=>{const v=getV(f);if(v!==null)counts[classOf(v)]++});
-  el.innerHTML=`<div class="legend-note"><span>${desc.low}</span><span>${desc.high}</span></div>`+
+  const clsHtml=`<div class="legend-note"><span>${desc.low}</span><span>${desc.high}</span></div>`+
     PAL.map((c,i)=>`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${c}"></i>${fmt(breaks[i])} – ${fmt(breaks[i+1])}<em>${counts[i]}</em></button>`).join("");
+  el.innerHTML=clsHtml;
+  mobBody.innerHTML=clsHtml;
   el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
+  mobBody.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
 }
 function toggleClass(i){activeClass=activeClass===i?null:i;layer.setStyle(style);drawLegend();drawChart();drawRank()}
+
+$("mobLegendToggle").onclick=()=>{
+  const open=$("mobLegendBody").classList.toggle("hidden");
+  $("mobLegendToggle").setAttribute("aria-expanded",String(!open));
+};
 
 /* ---------- KPIs, gráfico, ranking ---------- */
 function setK(id,t){const e=$(id);if(e.textContent===t)return;e.textContent=t;e.classList.add("pulse");setTimeout(()=>e.classList.remove("pulse"),500)}
@@ -1887,19 +1997,39 @@ function syncPanelButtons(){
   const rankOpen=!$("rank").classList.contains("closed");
   document.body.classList.toggle("ctrl-closed",!ctrlOpen);
   document.body.classList.toggle("rank-closed",!rankOpen);
+  document.body.classList.toggle("panel-open",innerWidth<=900&&(ctrlOpen||rankOpen));
   $("tgCtrl").classList.toggle("active-panel",ctrlOpen);
   $("tgRank").classList.toggle("active-panel",rankOpen);
+  $("dockCtrl").classList.toggle("on",ctrlOpen&&!rankOpen);
+  $("dockRank").classList.toggle("on",rankOpen&&!ctrlOpen);
+  $("dockMap").classList.toggle("on",!ctrlOpen&&!rankOpen);
+}
+function setMobileMode(mode){
+  if(mode==="ctrl"){
+    $("ctrl").classList.remove("closed");
+    $("rank").classList.add("closed");
+  }else if(mode==="rank"){
+    $("rank").classList.remove("closed");
+    $("ctrl").classList.add("closed");
+  }else{
+    $("ctrl").classList.add("closed");
+    $("rank").classList.add("closed");
+  }
+  syncPanelButtons();
 }
 $("tgCtrl").onclick=()=>{
-  $("ctrl").classList.toggle("closed");
-  if(innerWidth<=900)$("rank").classList.add("closed");
-  syncPanelButtons();
+  if(innerWidth<=900)setMobileMode($("ctrl").classList.contains("closed")?"ctrl":"map");
+  else{$("ctrl").classList.toggle("closed");syncPanelButtons()}
 };
 $("tgRank").onclick=()=>{
-  $("rank").classList.toggle("closed");
-  if(innerWidth<=900)$("ctrl").classList.add("closed");
-  syncPanelButtons();
+  if(innerWidth<=900)setMobileMode($("rank").classList.contains("closed")?"rank":"map");
+  else{$("rank").classList.toggle("closed");syncPanelButtons()}
 };
+$("dockCtrl").onclick=()=>setMobileMode("ctrl");
+$("dockRank").onclick=()=>setMobileMode("rank");
+$("dockMap").onclick=()=>setMobileMode("map");
+$("closeCtrlMob").onclick=()=>setMobileMode("map");
+$("closeRankMob").onclick=()=>setMobileMode("map");
 if(innerWidth<=900){$("ctrl").classList.add("closed");$("rank").classList.add("closed")}
 syncPanelButtons();
 
@@ -1910,7 +2040,7 @@ $("exportBtn").onclick=()=>{
   const lines=[keys.map(c).join(";"),...filtF.map(f=>keys.map(k=>c(props(f)[k])).join(";"))];
   const a=document.createElement("a");
   a.href=URL.createObjectURL(new Blob(["\uFEFF"+lines.join("\r\n")],{type:"text/csv;charset=utf-8;"}));
-  a.download="Consolidado4_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
+  a.download="Consolidado3_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
@@ -1955,5 +2085,4 @@ async function load(){
 load();
 </script>
 </body>
-</html>
-```[cite: 1]
+  </html> 
