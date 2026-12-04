@@ -1036,9 +1036,7 @@ function setPal(){
   PAL.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
 }
 function paletteDescription(){
-  const direction=paletteDirection();
-  if(direction==="high-good")return {low:"Pior condição",high:"Melhor condição"};
-  if(direction==="high-bad")return {low:"Melhor condição",high:"Pior condição"};
+  
   return {low:"Menor valor",high:"Maior valor"};
 }
 const $=id=>document.getElementById(id);
