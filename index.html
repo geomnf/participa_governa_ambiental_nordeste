@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -164,9 +163,9 @@ select option,select optgroup{background:var(--tipbg);color:var(--ink)}
 .legend-note span:first-child,.grad-labels span:first-child{text-align:left}
 .legend-note span:last-child,.grad-labels span:last-child{text-align:right}
 
-/* Legenda suspensa e dock mobile (ocultos no desktop) */
+/* Legenda mobile e controles rápidos mobile (ocultos no desktop) */
 .mob-legend{display:none}
-.mob-dock{display:none}
+.mob-tools{display:none}
 
 /* Ranking */
 .chart{height:165px;position:relative}
@@ -363,64 +362,87 @@ body.rank-closed .sheet{right:14px}
   .nav{flex:1 1 100%;justify-content:space-around;padding:3px 6px;gap:2px}
   .navb{padding:5px 7px;font-size:10.5px}
 
-  .leaflet-control-scale{margin-bottom:58px!important}
-  .leaflet-control-attribution{margin-bottom:54px!important;font-size:9px!important}
+  .leaflet-control-scale{margin-bottom:22px!important}
+  .leaflet-control-attribution{margin-bottom:6px!important;font-size:9px!important}
+
+  /* Barra de ferramentas compacta abaixo do cabeçalho no celular */
+  .mob-tools{
+    display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+    position:fixed;z-index:690;top:92px;left:10px;right:10px;
+    pointer-events:none
+  }
+  .mob-tools>*{pointer-events:auto}
+  .mob-pill-group{
+    display:inline-flex;align-items:center;gap:3px;padding:4px;border-radius:13px
+  }
+  .mob-pill-group button{
+    padding:6px 10px;border-radius:9px;font-size:11.5px;font-weight:700;
+    color:var(--ink);transition:.15s;white-space:nowrap
+  }
+  .mob-pill-group button.on{background:var(--tide);color:var(--onTide)}
+  .mob-icon-group{
+    display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:13px;margin-left:auto
+  }
+  .mob-icon-group button{
+    width:30px;height:28px;border-radius:8px;display:grid;place-items:center;
+    font-size:13px;color:var(--ink)
+  }
+  .mob-icon-group button:hover{background:var(--raise)}
 
   .active-filters{
-    top:auto;bottom:62px;left:10px!important;right:10px!important;
-    transition:bottom .28s ease
+    top:136px;bottom:auto;left:10px!important;right:10px!important
   }
-  body.panel-open .active-filters{bottom:calc(46vh + 10px)}
 
-  /* Legenda suspensa sobre o mapa no celular */
+  /* Legenda visível diretamente sobre o mapa no celular */
   .mob-legend{
-    display:block;position:fixed;z-index:665;right:10px;bottom:62px;
-    max-width:215px;border-radius:14px;overflow:hidden;
+    display:block;position:fixed;z-index:665;right:10px;bottom:24px;
+    width:205px;border-radius:14px;overflow:hidden;
     transition:bottom .28s ease
   }
-  body.panel-open .mob-legend{bottom:calc(46vh + 10px)}
-  .mob-legend-btn{
-    display:flex;align-items:center;gap:7px;padding:7px 11px;width:100%;
+  body.panel-open .mob-legend{bottom:calc(52vh + 10px)}
+  .mob-legend-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:6px 10px;border-bottom:1px solid var(--line);
     font-size:11px;font-weight:700;color:var(--ink)
   }
-  .mob-legend-swatches{display:inline-flex;align-items:center;gap:2px;margin-left:auto}
-  .mob-legend-swatches span{width:9px;height:9px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+  .mob-legend.collapsed .mob-legend-head{border-bottom:0}
+  .mob-legend-min{
+    width:20px;height:20px;border-radius:50%;background:var(--raise);
+    display:grid;place-items:center;font-size:11px;color:var(--mute)
+  }
   .mob-legend-body{
-    padding:4px 10px 9px;border-top:1px solid var(--line);
-    max-height:165px;overflow:auto
+    padding:4px 8px 7px;max-height:175px;overflow:auto
   }
-  .mob-legend-body .lg{padding:3px 4px;font-size:11px;gap:6px}
-  .mob-legend-body .lg i{width:16px;height:8px}
+  .mob-legend.collapsed .mob-legend-body{display:none}
+  .mob-legend-body .lg{padding:3px 4px;font-size:10.5px;gap:6px}
+  .mob-legend-body .lg i{width:14px;height:8px}
   .mob-legend-body .legend-note,.mob-legend-body .grad-labels{font-size:9.5px;margin:2px 0 4px}
-
-  /* Barra inferior dedicada para Filtros / Análise / Mapa no celular */
-  .mob-dock{
-    display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;
-    position:fixed;z-index:740;left:10px;right:10px;bottom:8px;
-    padding:5px;border-radius:15px
-  }
-  .mob-dock button{
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:8px 8px;border-radius:11px;font-size:11.5px;font-weight:700;
-    color:var(--soft);background:transparent;transition:.16s
-  }
-  .mob-dock button.on{background:var(--tide);color:var(--onTide)}
 
   .side-mob-head{
     display:flex;align-items:center;justify-content:space-between;
-    padding:9px 14px;border-bottom:1px solid var(--line);
-    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13px;
+    padding:10px 14px;border-bottom:1px solid var(--line);
+    font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:13.5px;
     background:color-mix(in srgb,var(--panel) 96%,transparent)
   }
 
   .side{
-    top:auto;bottom:58px;left:0!important;right:0!important;width:auto;height:46vh;
+    top:auto;bottom:0;left:0!important;right:0!important;width:auto;height:52vh;
     border-width:1px 0 0;border-radius:18px 18px 0 0;z-index:720
   }
-  .sheet{left:0!important;right:0!important;bottom:58px;max-height:56vh;border-radius:18px 18px 0 0;z-index:750}
-  .hero-kpis{grid-template-columns:repeat(2,1fr);gap:7px;padding:10px 12px 6px}
+
+  /* Ficha do município posicionada mais acima no celular */
+  .sheet{
+    left:8px!important;right:8px!important;bottom:14px;max-height:72vh;
+    border-radius:18px;z-index:760
+  }
+  .sheet-h{padding:10px 14px}
+  .sheet-h h2{font-size:16px}
+  .hero-kpis{grid-template-columns:repeat(2,1fr);gap:6px;padding:8px 12px 6px}
+  .hk{padding:8px 10px}
+  .hk b{font-size:14.5px}
   .meta-strip{grid-template-columns:repeat(2,1fr);gap:6px;padding:0 12px 10px}
-  .toast{top:auto;bottom:64px;left:10px;right:10px;transform:none;max-width:none}
+  .sheet details{margin:0 12px 8px}
+  .toast{top:auto;bottom:24px;left:10px;right:10px;transform:none;max-width:none}
   .intro-card{padding:22px 20px}
   .intro-card h2{font-size:19px}
   .intro-grid{grid-template-columns:1fr;gap:10px}
@@ -553,24 +575,31 @@ body.rank-closed .sheet{right:14px}
   </nav>
 </header>
 
+<!-- Controles rápidos compactos para celular -->
+<div id="mobTools" class="mob-tools" aria-label="Controles rápidos">
+  <div class="glass mob-pill-group">
+    <button type="button" id="dockMap" class="on">🗺 Mapa</button>
+    <button type="button" id="dockCtrl">☰ Filtros</button>
+    <button type="button" id="dockRank">▤ Análise</button>
+  </div>
+  <div class="glass mob-icon-group">
+    <button type="button" id="mobFitBtn" title="Enquadrar mapa" aria-label="Enquadrar mapa">⤢</button>
+    <button type="button" id="mobBaseBtn" title="Alternar mapa-base" aria-label="Alternar mapa-base">🛰</button>
+    <button type="button" id="mobThemeBtn" title="Alternar tema" aria-label="Alternar tema">☾</button>
+  </div>
+</div>
+
 <div id="activeFilters" class="active-filters hidden" aria-label="Filtros ativos"></div>
 <div id="toast" class="glass toast hidden"></div>
 
-<!-- Legenda suspensa sobre o mapa (mobile) -->
+<!-- Legenda sempre visível no mapa (mobile) -->
 <div id="mobLegend" class="glass mob-legend" aria-label="Legenda do mapa">
-  <button type="button" id="mobLegendToggle" class="mob-legend-btn" aria-expanded="false">
+  <div class="mob-legend-head">
     <span>Legenda</span>
-    <span id="mobLegendSwatches" class="mob-legend-swatches"></span>
-  </button>
-  <div id="mobLegendBody" class="mob-legend-body hidden"></div>
+    <button type="button" id="mobLegendMin" class="mob-legend-min" title="Minimizar ou expandir legenda" aria-label="Minimizar ou expandir legenda">–</button>
+  </div>
+  <div id="mobLegendBody" class="mob-legend-body"></div>
 </div>
-
-<!-- Dock inferior mobile para Filtros / Análise / Mapa -->
-<nav id="mobDock" class="glass mob-dock" aria-label="Navegação rápida">
-  <button type="button" id="dockCtrl">☰ Filtros</button>
-  <button type="button" id="dockRank">▤ Análise</button>
-  <button type="button" id="dockMap" class="on">🗺 Mapa</button>
-</nav>
 
 <aside id="ctrl" class="glass side" aria-label="Filtros e indicadores">
   <div class="side-mob-head">
@@ -729,7 +758,7 @@ body.rank-closed .sheet{right:14px}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
 "use strict";
-const GEOJSON_URL="./Consolidado4.geojson";
+const GEOJSON_URL="./Consolidado3.geojson";
 
 const YN={1:"Sim",0:"Não"},YNO=["Sim","Não","Não sabe","Sem resposta"],YNC={"Sim":"#2f9488","Não":"#d9694f","Não sabe":"#e3b04b","Sem resposta":"#9aa7a8"};
 const YN_ORDER=["Sim","Não"];
@@ -1037,7 +1066,9 @@ function applyBase(){
 function applyTheme(t){
   theme=t;document.documentElement.dataset.theme=t;
   try{localStorage.setItem("ovs-theme",t)}catch(e){}
-  $("metaTheme").content=t==="light"?"#eef4f2":"#07151b";$("themeIco").textContent=t==="light"?"☾":"☀";
+  $("metaTheme").content=t==="light"?"#eef4f2":"#07151b";
+  $("themeIco").textContent=t==="light"?"☾":"☀";
+  $("mobThemeBtn").textContent=t==="light"?"☾":"☀";
   NODATA=t==="light"?"#d2dedb":"#2d434a";
   applyBase();
   if(chart){drawChart();drawLegend()}
@@ -1311,25 +1342,22 @@ function drawMap(first){
 function drawLegend(){
   const el=$("legend");
   const mobBody=$("mobLegendBody");
-  const mobSwatches=$("mobLegendSwatches");
 
   if(isCat()){
     const n=catOrder.map(()=>0);filtF.forEach(f=>{const i=catOrder.indexOf(catOf(f,ind));if(i>=0)n[i]++});
     const html=catOrder.map((c,i)=>n[i]?`<button class="lg ${activeClass!==null&&activeClass!==i?"off":""}" data-c="${i}"><i style="background:${catCol(i)}"></i>${esc(c)}<em>${n[i]}</em></button>`:"").join("")||'<p style="color:var(--mute)">Sem valores para classificar.</p>';
     el.innerHTML=html;
     mobBody.innerHTML=html;
-    mobSwatches.innerHTML=catOrder.map((c,i)=>n[i]?`<span style="background:${catCol(i)}"></span>`:"").slice(0,5).join("");
     el.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
     mobBody.querySelectorAll("button").forEach(b=>b.onclick=()=>toggleClass(+b.dataset.c));
     return;
   }
   if(!breaks.length){
     const empty='<p style="color:var(--mute)">Sem valores para classificar.</p>';
-    el.innerHTML=empty;mobBody.innerHTML=empty;mobSwatches.innerHTML="";
+    el.innerHTML=empty;mobBody.innerHTML=empty;
     return;
   }
   const desc=paletteDescription();
-  mobSwatches.innerHTML=PAL.map(c=>`<span style="background:${c}"></span>`).join("");
   if(method==="continuous"||breaks.length<3){
     const gradHtml=`<div class="grad"></div><div class="grad-labels"><span>${desc.low}: ${fmt(breaks[0])}</span><span>${desc.high}: ${fmt(breaks[breaks.length-1])}</span></div>`;
     el.innerHTML=gradHtml;mobBody.innerHTML=gradHtml;
@@ -1346,9 +1374,9 @@ function drawLegend(){
 }
 function toggleClass(i){activeClass=activeClass===i?null:i;layer.setStyle(style);drawLegend();drawChart();drawRank()}
 
-$("mobLegendToggle").onclick=()=>{
-  const open=$("mobLegendBody").classList.toggle("hidden");
-  $("mobLegendToggle").setAttribute("aria-expanded",String(!open));
+$("mobLegendMin").onclick=()=>{
+  const collapsed=$("mobLegend").classList.toggle("collapsed");
+  $("mobLegendMin").textContent=collapsed?"+":"–";
 };
 
 /* ---------- KPIs, gráfico, ranking ---------- */
@@ -1480,6 +1508,7 @@ function select(f,zoom){
     R("ICM em proteção e defesa civil · não prioritários < 100 mil hab.",esc(cVal("MUN_NAO_PRIORIT_100K")))+
     `</details>`;
   $("details").innerHTML=sub(BL.CTA,[BL.RH,BL.INSTR,BL.COF,BL.OEM])+sub(BL.CPR,[BL.PART,BL.COOP,BL.ART])+terrBlock+[BL.RH,BL.INSTR,BL.COF,BL.OEM,BL.PROG,BL.FISC,BL.DEF,BL.PART,BL.COOP,BL.ART].map(blk).join("");
+  if(innerWidth<=900)setMobileMode("map");
   $("sheet").classList.add("open");
   if(layer){layer.setStyle(style);layer.eachLayer(l=>{if(l.feature===f){l.bringToFront();if(zoom)map.flyToBounds(l.getBounds(),{padding:[80,80],maxZoom:16,duration:.9})}})}
   drawRank();
@@ -2006,9 +2035,11 @@ function syncPanelButtons(){
 }
 function setMobileMode(mode){
   if(mode==="ctrl"){
+    $("sheet").classList.remove("open");
     $("ctrl").classList.remove("closed");
     $("rank").classList.add("closed");
   }else if(mode==="rank"){
+    $("sheet").classList.remove("open");
     $("rank").classList.remove("closed");
     $("ctrl").classList.add("closed");
   }else{
@@ -2025,8 +2056,8 @@ $("tgRank").onclick=()=>{
   if(innerWidth<=900)setMobileMode($("rank").classList.contains("closed")?"rank":"map");
   else{$("rank").classList.toggle("closed");syncPanelButtons()}
 };
-$("dockCtrl").onclick=()=>setMobileMode("ctrl");
-$("dockRank").onclick=()=>setMobileMode("rank");
+$("dockCtrl").onclick=()=>setMobileMode($("ctrl").classList.contains("closed")?"ctrl":"map");
+$("dockRank").onclick=()=>setMobileMode($("rank").classList.contains("closed")?"rank":"map");
 $("dockMap").onclick=()=>setMobileMode("map");
 $("closeCtrlMob").onclick=()=>setMobileMode("map");
 $("closeRankMob").onclick=()=>setMobileMode("map");
@@ -2043,8 +2074,11 @@ $("exportBtn").onclick=()=>{
   a.download="Consolidado3_dados_filtrados.csv";a.click();URL.revokeObjectURL(a.href);
 };
 $("fitBtn").onclick=()=>{if(layer&&layer.getLayers().length)map.flyToBounds(layer.getBounds(),{...FP(),duration:.8})};
+$("mobFitBtn").onclick=()=>$("fitBtn").click();
 $("baseBtn").onclick=()=>{baseKind=baseKind==="osm"?"sat":"osm";applyBase();if(layer)layer.setStyle(style)};
+$("mobBaseBtn").onclick=()=>$("baseBtn").click();
 $("themeBtn").onclick=()=>applyTheme(theme==="light"?"dark":"light");
+$("mobThemeBtn").onclick=()=>$("themeBtn").click();
 $("aboutBtn").onclick=()=>$("about").classList.remove("hidden");
 $("aboutClose").onclick=()=>$("about").classList.add("hidden");
 $("about").onclick=e=>{if(e.target.id==="about")$("about").classList.add("hidden")};
@@ -2085,4 +2119,4 @@ async function load(){
 load();
 </script>
 </body>
-  </html> 
+  </html>
